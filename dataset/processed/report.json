@@ -1,0 +1,14 @@
+{
+ "recipes": 303,
+ "ingredient_lines": 3039,
+ "lines_with_grams": 2456,
+ "lines_without_amount": 444,
+ "distinct_ingredients_before": 685,
+ "distinct_ingredients_after": 435,
+ "main_ingredients_without_english": 0,
+ "servings_estimated": 246,
+ "servings_median": 3.0,
+ "time_median_minutes": 31,
+ "photos": 303,
+ "photos_used_twice": 0
+}

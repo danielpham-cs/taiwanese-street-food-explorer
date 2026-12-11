@@ -1,0 +1,145 @@
+"""Taiwanese Street Food Explorer: the web page and its search API (part 6).
+
+Run from the repository root:
+    dataset/.venv/bin/python -m uvicorn explorer.server:app --port 8000
+then open http://localhost:8000
+
+The page is a React app (explorer/web) built into explorer/static; every path that isn't an API or a photo gets
+its index.html, so links like /dish/oyster-omelette work when opened directly.
+"""
+from __future__ import annotations
+
+import io
+import json
+import pathlib
+import threading
+from functools import lru_cache
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
+from PIL import Image
+from pydantic import BaseModel
+
+from .engine import DATASET, DEFAULT_MODEL, MODELS, Engine
+
+HERE = pathlib.Path(__file__).resolve().parent
+STATIC = HERE / "static"
+PHOTOS = DATASET / "processed/images"
+MAX_UPLOAD = 15 * 1024 * 1024
+THUMB_WIDTHS = (160, 320)
+DAY = "public, max-age=86400"
+
+engine = Engine()
+app = FastAPI(title="Taiwanese Street Food Explorer")
+
+# Load both models in the background so the first search doesn't wait for them.
+threading.Thread(target=lambda: [engine.model(key) for key in MODELS], daemon=True).start()
+
+
+@app.get("/api/status")
+def status() -> dict:
+    return {"models": engine.ready()}
+
+
+@app.get("/api/meta")
+def meta() -> dict:
+    return {
+        "models": [{"key": "auto", "label": "Auto"}] + [{"key": key, "label": spec["label"]} for key, spec in MODELS.items()],
+        "default_model": DEFAULT_MODEL,
+        "recipes": len(engine.recipes),
+        "dishes": engine.dish_list(),
+        "ingredients": [engine.name(n) for n in sorted({name for m in engine.meta for name in m["names"]})],
+    }
+
+
+@app.get("/api/dish/{dish_id}")
+def dish(dish_id: str) -> dict:
+    if dish_id not in engine.dishes:
+        raise HTTPException(404, f"no dish {dish_id}")
+    return engine.dish(dish_id)
+
+
+@app.post("/api/search")
+async def search(
+    text: str = Form(""),
+    image: UploadFile | None = File(None),
+    photo_of: str = Form(""),
+    model: str = Form(DEFAULT_MODEL),
+    text_weight: float = Form(0.5),
+    text_photo_share: float = Form(0.5),
+    filters: str = Form("{}"),
+    ignore: str = Form("[]"),
+    group_by_dish: bool = Form(False),
+    exclude_dish_of_photo: bool = Form(False),
+    k: int = Form(24),
+) -> dict:
+    if model not in MODELS and model != "auto":
+        raise HTTPException(400, f"unknown model {model}")
+    data = None
+    if image is not None and image.filename:
+        data = await image.read()
+        if len(data) > MAX_UPLOAD:
+            raise HTTPException(413, "photo is larger than 15 MB")
+    if photo_of and photo_of not in engine.index:
+        raise HTTPException(404, f"no recipe {photo_of}")
+    try:
+        return engine.search(
+            text=text, image=data, photo_of=photo_of or None, model=model,
+            text_weight=min(max(text_weight, 0.0), 1.0), text_photo_share=min(max(text_photo_share, 0.0), 1.0),
+            filters=json.loads(filters or "{}"), ignore=json.loads(ignore or "[]"),
+            group_by_dish=group_by_dish, exclude_dish_of_photo=exclude_dish_of_photo, k=min(max(k, 1), 100),
+        )
+    except OSError as error:  # Pillow could not read the photo
+        raise HTTPException(400, f"could not read the photo: {error}") from error
+
+
+@app.get("/api/recipe/{recipe_id}")
+def recipe(recipe_id: str, model: str = DEFAULT_MODEL) -> dict:
+    if recipe_id not in engine.index:
+        raise HTTPException(404, f"no recipe {recipe_id}")
+    return engine.detail(recipe_id, model if model in MODELS else "cnclip")
+
+
+class Fridge(BaseModel):
+    ingredients: list[str]
+
+
+@app.post("/api/fridge")
+def fridge(body: Fridge) -> dict:
+    return engine.fridge(body.ingredients)
+
+
+@lru_cache(maxsize=1024)
+def thumbnail(recipe_id: str, width: int) -> bytes:
+    with Image.open(PHOTOS / f"{recipe_id}.jpg") as image:
+        image = image.convert("RGB")
+        image.thumbnail((width, width * 2))
+        buffer = io.BytesIO()
+        image.save(buffer, "JPEG", quality=82, optimize=True, progressive=True)
+    return buffer.getvalue()
+
+
+@app.get("/photos/{recipe_id}.jpg")
+def photo(recipe_id: str, w: int | None = None) -> Response:
+    """A recipe photo (longest side 512 px), or a smaller copy with ?w=160 or ?w=320 for cards."""
+    if recipe_id not in engine.index:
+        raise HTTPException(404)
+    if w is not None and w < 512:
+        width = next((size for size in THUMB_WIDTHS if size >= w), THUMB_WIDTHS[-1])
+        return Response(thumbnail(recipe_id, width), media_type="image/jpeg", headers={"Cache-Control": DAY})
+    return FileResponse(PHOTOS / f"{recipe_id}.jpg", headers={"Cache-Control": DAY})
+
+
+@app.get("/{path:path}", include_in_schema=False)
+def page(path: str) -> FileResponse:
+    if path.startswith(("api/", "photos/", "assets/")) and not (STATIC / path).is_file():
+        raise HTTPException(404)
+    target = (STATIC / path).resolve()
+    if path and target.is_file() and STATIC.resolve() in target.parents:
+        cache = "public, max-age=31536000, immutable" if path.startswith("assets/") else DAY
+        return FileResponse(target, headers={"Cache-Control": cache})
+    index = STATIC / "index.html"
+    if not index.is_file():
+        raise HTTPException(503, "the page is not built: run `npm run build` in explorer/web")
+    return FileResponse(index, headers={"Cache-Control": "no-cache"})

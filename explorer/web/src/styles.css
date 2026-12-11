@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* Design tokens. Light by default; the dark values follow the system setting below.
+   Clean and photo-led: grey canvas, white cards with large radii, near-black ink, one warm accent. */
+@theme {
+  --font-sans: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif;
+
+  --color-canvas: #f4f4f5;
+  --color-card: #ffffff;
+  --color-ink: #111113;
+  --color-ink-2: #6b6b70;
+  --color-ink-3: #a1a1a6;
+  --color-line: #e6e6e9;
+  --color-fill: #ededef;
+  --color-fill-2: #e2e2e5;
+  --color-on-ink: #ffffff;
+  --color-accent: #f2552c; /* tomato: fills, icons, large bold text */
+  --color-accent-ink: #c2401c; /* tomato for small text on light surfaces (AA) */
+  --color-accent-soft: #fdebe4;
+
+  /* the three nutrients that give calories; checked for colour blindness in both modes */
+  --color-protein: #f2552c;
+  --color-fat: #2a78d6;
+  --color-carbs: #eda100;
+
+  --radius-card: 1.75rem;
+  --radius-tile: 1.25rem;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --elev-card: 0 1px 2px rgb(17 17 19 / 0.04), 0 6px 24px rgb(17 17 19 / 0.05);
+  --elev-lift: 0 2px 6px rgb(17 17 19 / 0.06), 0 18px 44px rgb(17 17 19 / 0.11);
+  --elev-bar: 0 1px 2px rgb(17 17 19 / 0.05), 0 12px 36px rgb(17 17 19 / 0.09);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #0b0b0c;
+    --color-card: #19191b;
+    --color-ink: #f4f4f6;
+    --color-ink-2: #a1a1a7;
+    --color-ink-3: #6c6c72;
+    --color-line: #2a2a2d;
+    --color-fill: #26262a;
+    --color-fill-2: #313136;
+    --color-on-ink: #111113;
+    --color-accent: #ff6a3d;
+    --color-accent-ink: #ff8a63;
+    --color-accent-soft: #3a1e15;
+    --color-protein: #d43b28;
+    --color-fat: #3987e5;
+    --color-carbs: #c79500;
+    --elev-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+    --elev-lift: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 44px rgb(0 0 0 / 0.55);
+    --elev-bar: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 36px rgb(0 0 0 / 0.5);
+  }
+}
+
+@utility elev-card {
+  box-shadow: var(--elev-card);
+}
+@utility elev-lift {
+  box-shadow: var(--elev-lift);
+}
+@utility elev-bar {
+  box-shadow: var(--elev-bar);
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Popovers (Radix sets data-state) */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.pop[data-state="open"] {
+  animation: pop-in 160ms var(--ease-soft);
+}
+.pop[data-state="closed"] {
+  animation: pop-out 120ms ease-in;
+}
+
+/* Entrances are CSS, so content never waits on a script to become visible. ?still turns all motion off
+   (for screenshots). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.rise {
+  animation: rise 0.55s var(--ease-soft) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+html.still *,
+html.still *::before,
+html.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--color-fill) 0%, var(--color-fill-2) 50%, var(--color-fill) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

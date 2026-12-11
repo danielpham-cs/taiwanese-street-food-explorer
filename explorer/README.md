@@ -1,0 +1,77 @@
+# Taiwanese Street Food Explorer: web search
+
+Parts 4 to 6 of the final project: multimodal retrieval, nutrition, and the search page. Runs on this Mac.
+
+```bash
+# once
+dataset/.venv/bin/pip install -r requirements.txt
+# start (from the repository root), then open http://localhost:8000
+dataset/.venv/bin/python -m uvicorn explorer.server:app --port 8000
+```
+
+Needs `dataset/processed/images/` (run `dataset/scripts/preprocess.py` if missing; photos are not in git) and the
+two CLIP models, which download once (about 1.4 GB) and load in about 10 seconds at start.
+
+## What the page does
+
+The page is in Traditional Chinese and English: the 中文 / EN switch at the top right, remembered by the browser,
+or `?lang=en` in the address. The server returns language-neutral data (keys, numbers, and both names of every
+dish and ingredient) and the page writes every sentence. Recipe titles and steps stay in the original Chinese;
+in English the dish's English name leads, ingredients show their English name with the Chinese beside it, and
+queries and fridge ingredients can be typed in either language.
+
+| Course scenario | On the page |
+| --- | --- |
+| 1. Text search | Type a description in Chinese or English |
+| 2. Photo search | Drop, pick or paste a photo; also "這張照片看起來像…", the dish it most likely is |
+| 3. Cross-modal | A text query is compared with every recipe **photo** as well as its text |
+| 4. Hybrid | Text and photo together, weighted equally |
+| 5. Recipe and nutrition | Click a result: name, photo, ingredients with amounts, steps, calories, protein, fat and carbs per serving and for the whole recipe, how they were worked out, source link |
+| Bonus 1. Questions with conditions | "適合兩個人吃、含有海鮮、不超過 30 分鐘" is read into filters, shown as chips that can be switched off |
+| Bonus 2. Similar-looking dishes | "看起來很像的料理" on a dish page, or any photo upload |
+| Bonus 3. Ingredients in the fridge | 冰箱 page |
+| Bonus 4. Explainable retrieval | Each result lists why: photo/text similarity (cosine and percentile), shared ingredients, conditions met |
+
+## How a search is scored (`engine.py`)
+
+- Each recipe has a photo vector and a text vector per model (part 3). The query is encoded by the same model.
+- Text query: cosine with recipe photos (cross-modal) and with recipe texts. Photo query: cosine with recipe
+  photos and recipe texts (80/20). The four lists sit on different scales (text↔text cosines are around 0.6,
+  text↔photo around 0.4), so each is turned into z-scores over the 303 recipes before mixing.
+- Text and photo together: `w · text side + (1 − w) · photo side`, `w` = 0.5.
+- Structured data (`parse_query`): ingredients named in the query (雞肉, 蚵仔, 醬油…, matched through ingredient
+  groups built from TFDA categories) add up to +0.8 z; limits (time, people, calories per serving, protein,
+  seafood, excluded ingredients, dessert/drink/breakfast…) filter. The words that set limits are removed
+  from the text CLIP reads.
+- Model: "auto" reads Chinese text and photos with Chinese-CLIP and English text with OpenAI CLIP, which is
+  what the evaluation found best for each language.
+
+## Evaluation (`evaluate.py`)
+
+`dataset/.venv/bin/python -m explorer.evaluate` writes [eval_results.md](eval_results.md): 60 labelled text
+queries (`eval_queries.json`, 50 Chinese and 10 English descriptions that avoid the dish name), leave-one-out
+photo search over 301 photos, and photo → dish name accuracy. Metrics are Hit@1, P@5, MRR and nDCG@10.
+
+Headline numbers (site settings):
+
+| | Hit@1 | MRR | nDCG@10 |
+| --- | --- | --- | --- |
+| Chinese descriptions | 0.94 | 0.965 | 0.887 |
+| English descriptions | 0.90 | 0.925 | 0.888 |
+| Photo → recipes of the same dish | 0.817 | 0.864 | 0.724 |
+| Photo → dish name, top-1 | 0.795 | | |
+
+What it shows: mixing the photo and text sides beats either alone (Chinese queries: Hit@1 0.82 photos only,
+0.78 texts only, 0.92 both); the structured data adds a little more (0.94); OpenAI CLIP is close to useless on
+Chinese text (Hit@1 0.02) but best on English, and Chinese-CLIP is better on photos.
+
+## Files
+
+| File | |
+| --- | --- |
+| `engine.py` | Retrieval, query parsing, explanations, fridge recommendation |
+| `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/photos/…`, the page |
+| `static/` | The page, built from `web/` (React, Tailwind): `npm install && npm run build` in `explorer/web` |
+| `evaluate.py`, `eval_queries.json`, `eval_results.md` | Evaluation |
+
+Nutrition per recipe comes from `dataset/scripts/nutrition.py` (part 5), see `dataset/README.md`.

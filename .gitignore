@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+.venv/
+
+# Web build tools
+node_modules/
+explorer/static/assets/*.map
+
+# Recipe pages and photos belong to YTower: they stay on this computer
+dataset/raw/
+dataset/images/
+dataset/processed/images/
+
+.DS_Store
+*.log

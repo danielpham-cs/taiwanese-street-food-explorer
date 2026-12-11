@@ -1,0 +1,638 @@
+{
+ "about": "Which YTower recipe titles count as each dish: the title (without a trailing (n)) ends with one of `names`, with at most 4 characters before it, and contains none of `exclude` or of the foreign-style words. `drop` lists recipes left out after looking at them (the photo shows only the filling, not the dish).",
+ "foreign": [
+  "義式",
+  "匈牙利",
+  "希臘",
+  "日式",
+  "韓式",
+  "泰式",
+  "越南",
+  "南洋",
+  "星洲",
+  "星州",
+  "馬來",
+  "港式",
+  "咖啡",
+  "咖哩",
+  "法式",
+  "義大利",
+  "歐風",
+  "比亞尼",
+  "帕能",
+  "娘惹",
+  "沙嗲",
+  "味噌",
+  "椰汁",
+  "印度",
+  "墨西哥"
+ ],
+ "dishes": [
+  {
+   "id": "beef-soup",
+   "zh": "牛肉湯",
+   "en": "Tainan beef soup",
+   "names": [
+    "牛肉湯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "milkfish-belly-congee",
+   "zh": "虱目魚肚粥",
+   "en": "Milkfish belly congee",
+   "names": [
+    "虱目魚粥",
+    "虱目魚肚粥"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "milkfish-belly-soup",
+   "zh": "虱目魚肚湯",
+   "en": "Milkfish belly soup",
+   "names": [
+    "虱目魚肚湯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "savory-congee",
+   "zh": "鹹粥",
+   "en": "Tainan savory congee",
+   "names": [
+    "鹹粥"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "wa-gui",
+   "zh": "碗粿",
+   "en": "Savory rice pudding",
+   "names": [
+    "碗粿"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "ba-wan-steamed",
+   "zh": "肉圓(清蒸)",
+   "en": "Tainan steamed ba-wan",
+   "names": [
+    "清蒸肉圓",
+    "台南肉圓",
+    "屏東肉圓",
+    "蒸肉圓"
+   ],
+   "exclude": [
+    "炸",
+    "紅糟"
+   ]
+  },
+  {
+   "id": "ba-wan-fried",
+   "zh": "肉圓(油炸)",
+   "en": "Fried ba-wan",
+   "names": [
+    "油炸肉圓",
+    "炸肉圓",
+    "彰化肉圓",
+    "台中肉圓",
+    "肉圓"
+   ],
+   "exclude": [
+    "清蒸",
+    "台南",
+    "屏東",
+    "紅糟"
+   ]
+  },
+  {
+   "id": "danzai-noodles",
+   "zh": "擔仔麵",
+   "en": "Danzai noodles",
+   "names": [
+    "擔仔麵"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "eel-noodles",
+   "zh": "鱔魚意麵",
+   "en": "Stir-fried eel noodles",
+   "names": [
+    "鱔魚意麵"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "shrimp-rice",
+   "zh": "蝦仁飯",
+   "en": "Tainan shrimp rice",
+   "names": [
+    "蝦仁飯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mi-gao",
+   "zh": "米糕",
+   "en": "Tainan sticky rice cake",
+   "names": [
+    "筒仔米糕",
+    "台南米糕",
+    "米糕"
+   ],
+   "exclude": [
+    "甜",
+    "桂圓",
+    "紫米",
+    "紅豆",
+    "地瓜",
+    "八寶",
+    "糯米糕",
+    "櫻花蝦"
+   ]
+  },
+  {
+   "id": "coffin-bread",
+   "zh": "棺材板",
+   "en": "Coffin bread",
+   "names": [
+    "棺材板"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "rou-zong",
+   "zh": "肉粽",
+   "en": "Meat zongzi",
+   "names": [
+    "肉粽"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "cai-zong",
+   "zh": "菜粽",
+   "en": "Peanut zongzi",
+   "names": [
+    "菜粽",
+    "蔬菜粽子"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "shrimp-rolls",
+   "zh": "蝦捲",
+   "en": "Shrimp rolls",
+   "names": [
+    "蝦捲"
+   ],
+   "exclude": [
+    "芒果",
+    "沙拉",
+    "沙律",
+    "天婦羅",
+    "土司"
+   ]
+  },
+  {
+   "id": "guo-shao-yi-mian",
+   "zh": "鍋燒意麵",
+   "en": "Pot-stewed yi mein",
+   "names": [
+    "鍋燒意麵",
+    "海鮮鍋燒麵"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mackerel-thick-soup",
+   "zh": "土魠魚羹",
+   "en": "Spanish mackerel thick soup",
+   "names": [
+    "土魠魚羹"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "douhua",
+   "zh": "豆花",
+   "en": "Tofu pudding",
+   "names": [
+    "豆花"
+   ],
+   "exclude": [
+    "干貝",
+    "素蟹",
+    "麻婆",
+    "豆花魚"
+   ]
+  },
+  {
+   "id": "run-bing",
+   "zh": "潤餅",
+   "en": "Popiah",
+   "names": [
+    "潤餅",
+    "潤餅捲",
+    "潤餅卷"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "oyster-omelette",
+   "zh": "蚵仔煎",
+   "en": "Oyster omelette",
+   "names": [
+    "蚵仔煎"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "oyster-vermicelli",
+   "zh": "蚵仔麵線",
+   "en": "Oyster vermicelli",
+   "names": [
+    "蚵仔麵線",
+    "大腸蚵仔麵線",
+    "大腸麵線"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "lu-rou-fan",
+   "zh": "滷肉飯",
+   "en": "Braised pork rice",
+   "names": [
+    "滷肉飯",
+    "肉燥飯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "chicken-rice",
+   "zh": "雞肉飯",
+   "en": "Chicken rice",
+   "names": [
+    "雞肉飯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "kong-rou-fan",
+   "zh": "控肉飯",
+   "en": "Braised pork belly rice",
+   "names": [
+    "焢肉飯",
+    "爌肉飯",
+    "控肉飯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "pork-chop-bento",
+   "zh": "排骨便當",
+   "en": "Pork chop bento",
+   "names": [
+    "排骨便當",
+    "排骨飯"
+   ],
+   "exclude": [
+    "黃豆",
+    "蓮子",
+    "滷五花"
+   ]
+  },
+  {
+   "id": "chicken-leg-bento",
+   "zh": "雞腿便當",
+   "en": "Chicken leg bento",
+   "names": [
+    "雞腿便當",
+    "雞腿飯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "fried-rice",
+   "zh": "炒飯",
+   "en": "Fried rice",
+   "names": [
+    "蛋炒飯",
+    "肉絲炒飯",
+    "台式炒飯",
+    "炒飯"
+   ],
+   "exclude": [
+    "燕麥",
+    "起士",
+    "起司",
+    "XO",
+    "X.O"
+   ]
+  },
+  {
+   "id": "beef-noodle-soup",
+   "zh": "牛肉麵",
+   "en": "Beef noodle soup",
+   "names": [
+    "牛肉麵"
+   ],
+   "exclude": [
+    "涼瓜",
+    "奶香"
+   ]
+  },
+  {
+   "id": "yang-chun-noodles",
+   "zh": "陽春麵",
+   "en": "Plain noodle soup",
+   "names": [
+    "陽春麵"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "dry-noodles",
+   "zh": "乾麵",
+   "en": "Dry noodles with pork sauce",
+   "names": [
+    "乾麵"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "fried-rice-noodles",
+   "zh": "炒米粉",
+   "en": "Fried rice vermicelli",
+   "names": [
+    "炒米粉"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "pork-thick-soup",
+   "zh": "肉羹湯",
+   "en": "Pork thick soup",
+   "names": [
+    "肉羹湯",
+    "肉羹"
+   ],
+   "exclude": [
+    "羊肉",
+    "蟹肉",
+    "竹笙",
+    "素",
+    "牛肉",
+    "西湖"
+   ]
+  },
+  {
+   "id": "pork-thick-soup-noodles",
+   "zh": "肉羹麵",
+   "en": "Pork thick soup noodles",
+   "names": [
+    "肉羹麵"
+   ],
+   "exclude": [
+    "牛肉"
+   ]
+  },
+  {
+   "id": "pork-ball-soup",
+   "zh": "貢丸湯",
+   "en": "Pork ball soup",
+   "names": [
+    "貢丸湯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "wonton-soup",
+   "zh": "餛飩湯",
+   "en": "Wonton soup",
+   "names": [
+    "餛飩湯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "boiled-dumplings",
+   "zh": "水餃",
+   "en": "Boiled dumplings",
+   "names": [
+    "水餃"
+   ],
+   "exclude": [
+    "泡麵",
+    "梅子",
+    "韭菜豬肉",
+    "辣椒豬肉",
+    "筍絲豬肉",
+    "胡瓜豬肉"
+   ]
+  },
+  {
+   "id": "potstickers",
+   "zh": "鍋貼",
+   "en": "Potstickers",
+   "names": [
+    "鍋貼"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "fried-chicken-cutlet",
+   "zh": "雞排",
+   "en": "Fried chicken cutlet",
+   "names": [
+    "雞排"
+   ],
+   "exclude": [
+    "三明治",
+    "塔塔",
+    "宮保",
+    "新疆"
+   ]
+  },
+  {
+   "id": "popcorn-chicken",
+   "zh": "鹽酥雞",
+   "en": "Popcorn chicken",
+   "names": [
+    "鹽酥雞",
+    "鹹酥雞"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "stinky-tofu",
+   "zh": "臭豆腐",
+   "en": "Stinky tofu",
+   "names": [
+    "臭豆腐"
+   ],
+   "exclude": [
+    "焦糖",
+    "三杯",
+    "素鑲"
+   ]
+  },
+  {
+   "id": "gua-bao",
+   "zh": "刈包",
+   "en": "Gua bao",
+   "names": [
+    "刈包",
+    "割包"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "sausage-in-rice-sausage",
+   "zh": "大腸包小腸",
+   "en": "Sausage in sticky rice sausage",
+   "names": [
+    "大腸包小腸"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "scallion-pancake",
+   "zh": "蔥油餅",
+   "en": "Scallion pancake",
+   "names": [
+    "蔥油餅"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "egg-crepe",
+   "zh": "蛋餅",
+   "en": "Egg crepe",
+   "names": [
+    "蛋餅"
+   ],
+   "exclude": [
+    "西式",
+    "義大利",
+    "法式",
+    "起司"
+   ]
+  },
+  {
+   "id": "turnip-cake",
+   "zh": "蘿蔔糕",
+   "en": "Turnip cake",
+   "names": [
+    "蘿蔔糕"
+   ],
+   "exclude": [
+    "XO",
+    "炒蛋",
+    "湯"
+   ]
+  },
+  {
+   "id": "rice-ball",
+   "zh": "飯糰",
+   "en": "Taiwanese rice ball",
+   "names": [
+    "飯糰"
+   ],
+   "exclude": [
+    "三角",
+    "御飯糰",
+    "鮭魚",
+    "京醬",
+    "XO",
+    "泡菜",
+    "黑椒",
+    "燒肉",
+    "松阪",
+    "起司",
+    "熱狗",
+    "肉卷",
+    "照燒"
+   ]
+  },
+  {
+   "id": "soy-milk",
+   "zh": "豆漿",
+   "en": "Soy milk",
+   "names": [
+    "豆漿"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "shaobing-youtiao",
+   "zh": "燒餅油條",
+   "en": "Sesame flatbread with fried dough",
+   "names": [
+    "燒餅油條",
+    "燒餅",
+    "油條",
+    "蔥燒餅",
+    "芝麻燒餅"
+   ],
+   "exclude": [
+    "起司",
+    "總匯",
+    "生菜",
+    "兔寶寶"
+   ]
+  },
+  {
+   "id": "bubble-milk-tea",
+   "zh": "珍珠奶茶",
+   "en": "Bubble milk tea",
+   "names": [
+    "珍珠奶茶"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "blanched-greens",
+   "zh": "燙青菜",
+   "en": "Blanched greens",
+   "names": [
+    "燙青菜"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "braised-egg",
+   "zh": "滷蛋",
+   "en": "Braised egg",
+   "names": [
+    "滷蛋"
+   ],
+   "exclude": [
+    "咖啡",
+    "可樂"
+   ]
+  },
+  {
+   "id": "century-egg-tofu",
+   "zh": "皮蛋豆腐",
+   "en": "Century egg tofu",
+   "names": [
+    "皮蛋豆腐"
+   ],
+   "exclude": [
+    "脆皮"
+   ]
+  }
+ ],
+ "drop": [
+  "A02-0925",
+  "A02-0926",
+  "A02-0927",
+  "A02-0928",
+  "A01-0438",
+  "A04-0080"
+ ]
+}
