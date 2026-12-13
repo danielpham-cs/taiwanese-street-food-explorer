@@ -19,6 +19,7 @@
     "fiber": 0.9,
     "sodium_mg": 1473
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -151,6 +152,7 @@
     "fiber": 0.3,
     "sodium_mg": 1467
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -238,6 +240,7 @@
     "fiber": 30.4,
     "sodium_mg": 2641
    },
+   "added": [],
    "coverage": 0.998,
    "items": [
     {
@@ -245,6 +248,7 @@
      "raw": "熟牛腱 1個",
      "grams": null,
      "tfda": "牛後腿腱子心",
+     "tfda_id": "I0108301",
      "note": {
       "kind": "no_amount"
      }
@@ -409,6 +413,7 @@
     "fiber": 5.0,
     "sodium_mg": 2829
    },
+   "added": [],
    "coverage": 0.998,
    "items": [
     {
@@ -416,6 +421,7 @@
      "raw": "熟牛腱 1個",
      "grams": null,
      "tfda": "牛後腿腱子心",
+     "tfda_id": "I0108301",
      "note": {
       "kind": "no_amount"
      }
@@ -606,6 +612,7 @@
     "fiber": 1.1,
     "sodium_mg": 112
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -745,6 +752,7 @@
     "fiber": 1.0,
     "sodium_mg": 954
    },
+   "added": [],
    "coverage": 0.991,
    "items": [
     {
@@ -890,6 +898,7 @@
     "fiber": 0.7,
     "sodium_mg": 473
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1029,6 +1038,7 @@
     "fiber": 1.2,
     "sodium_mg": 655
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1133,15 +1143,16 @@
     "fiber": 1.7,
     "sodium_mg": 410
    },
-   "servings": 3,
+   "servings": 2,
    "per_serving": {
-    "kcal": 378,
-    "protein": 15.8,
-    "fat": 21.7,
-    "carbs": 27.9,
-    "fiber": 0.6,
-    "sodium_mg": 137
+    "kcal": 568,
+    "protein": 23.7,
+    "fat": 32.6,
+    "carbs": 41.8,
+    "fiber": 0.8,
+    "sodium_mg": 205
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1227,6 +1238,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -1264,6 +1276,7 @@
     "fiber": 1.5,
     "sodium_mg": 902
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1297,6 +1310,7 @@
      "raw": "魚片 1片",
      "grams": null,
      "tfda": "鬼頭刀魚片",
+     "tfda_id": "J0406401",
      "note": {
       "kind": "no_amount"
      }
@@ -1364,15 +1378,16 @@
     "fiber": 0.8,
     "sodium_mg": 190
    },
-   "servings": 5,
+   "servings": 3,
    "per_serving": {
-    "kcal": 385,
-    "protein": 15.6,
-    "fat": 26.8,
-    "carbs": 18.7,
-    "fiber": 0.2,
-    "sodium_mg": 38
+    "kcal": 642,
+    "protein": 26.0,
+    "fat": 44.7,
+    "carbs": 31.1,
+    "fiber": 0.3,
+    "sodium_mg": 63
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1393,6 +1408,7 @@
      "raw": "枸杞 少許",
      "grams": null,
      "tfda": "枸杞乾",
+     "tfda_id": "E7210101",
      "note": {
       "kind": "no_amount"
      }
@@ -1428,6 +1444,7 @@
      "raw": "酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -1437,6 +1454,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -1446,6 +1464,7 @@
      "raw": "薑片 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -1455,6 +1474,7 @@
      "raw": "薑絲 少許",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -1464,6 +1484,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -1473,6 +1494,7 @@
      "raw": "雞粉 少許",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -1490,6 +1512,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1510,6 +1533,7 @@
      "raw": "薑絲 適量",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -1519,6 +1543,7 @@
      "raw": "蔥絲 適量",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -1541,6 +1566,7 @@
      "raw": "雞粉 少許",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -1569,8 +1595,16 @@
     "fiber": 0.5,
     "sodium_mg": 934
    },
-   "servings": null,
-   "per_serving": null,
+   "servings": 2,
+   "per_serving": {
+    "kcal": 291,
+    "protein": 13.4,
+    "fat": 23.5,
+    "carbs": 3.6,
+    "fiber": 0.2,
+    "sodium_mg": 467
+   },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1643,6 +1677,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -1671,8 +1706,16 @@
     "fiber": 0.5,
     "sodium_mg": 485
    },
-   "servings": null,
-   "per_serving": null,
+   "servings": 2,
+   "per_serving": {
+    "kcal": 265,
+    "protein": 13.2,
+    "fat": 22.2,
+    "carbs": 1.5,
+    "fiber": 0.2,
+    "sodium_mg": 242
+   },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1745,6 +1788,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -1760,8 +1804,16 @@
     "fiber": 1.9,
     "sodium_mg": 939
    },
-   "servings": null,
-   "per_serving": null,
+   "servings": 4,
+   "per_serving": {
+    "kcal": 200,
+    "protein": 13.0,
+    "fat": 13.7,
+    "carbs": 5.3,
+    "fiber": 0.5,
+    "sodium_mg": 235
+   },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1808,6 +1860,7 @@
      "raw": "九層塔 少許",
      "grams": null,
      "tfda": "九層塔",
+     "tfda_id": "E2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -1843,6 +1896,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -1858,15 +1912,16 @@
     "fiber": 3.1,
     "sodium_mg": 3217
    },
-   "servings": 3,
+   "servings": 2,
    "per_serving": {
-    "kcal": 305,
-    "protein": 17.9,
-    "fat": 3.1,
-    "carbs": 49.4,
-    "fiber": 1.0,
-    "sodium_mg": 1072
+    "kcal": 458,
+    "protein": 26.8,
+    "fat": 4.6,
+    "carbs": 74.0,
+    "fiber": 1.5,
+    "sodium_mg": 1608
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -1939,6 +1994,7 @@
      "raw": "油蔥酥 適量",
      "grams": null,
      "tfda": "油蔥酥",
+     "tfda_id": "P0200601",
      "note": {
       "kind": "no_amount"
      }
@@ -1961,6 +2017,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -1970,6 +2027,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -1979,6 +2037,7 @@
      "raw": "料理米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -2014,6 +2073,7 @@
      "raw": "細砂糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -2023,6 +2083,7 @@
      "raw": "料理米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -2038,15 +2099,16 @@
     "fiber": 6.7,
     "sodium_mg": 3666
    },
-   "servings": 5,
+   "servings": 3,
    "per_serving": {
-    "kcal": 312,
-    "protein": 18.4,
-    "fat": 3.5,
-    "carbs": 48.9,
-    "fiber": 1.3,
-    "sodium_mg": 733
+    "kcal": 520,
+    "protein": 30.7,
+    "fat": 5.9,
+    "carbs": 81.6,
+    "fiber": 2.2,
+    "sodium_mg": 1222
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -2145,6 +2207,7 @@
      "raw": "芹菜末 適量",
      "grams": null,
      "tfda": "芹菜",
+     "tfda_id": "E3700202",
      "note": {
       "kind": "no_amount"
      }
@@ -2193,6 +2256,7 @@
      "raw": "地瓜粉 少許",
      "grams": null,
      "tfda": "甘藷粉",
+     "tfda_id": "B0420101",
      "note": {
       "kind": "no_amount"
      }
@@ -2228,6 +2292,7 @@
      "raw": "醬油 少許",
      "grams": null,
      "tfda": "醬油",
+     "tfda_id": "P0700101",
      "note": {
       "kind": "no_amount"
      }
@@ -2237,6 +2302,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -2261,6 +2327,7 @@
     "fiber": 1.7,
     "sodium_mg": 17
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -2294,6 +2361,7 @@
      "raw": "沙拉油 少許",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -2329,6 +2397,7 @@
      "raw": "芹菜 少許",
      "grams": null,
      "tfda": "芹菜",
+     "tfda_id": "E3700202",
      "note": {
       "kind": "no_amount"
      }
@@ -2338,6 +2407,7 @@
      "raw": "紅蔥頭 少許",
      "grams": null,
      "tfda": "紅蔥頭",
+     "tfda_id": "E2500101",
      "note": {
       "kind": "no_amount"
      }
@@ -2347,6 +2417,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -2356,6 +2427,7 @@
      "raw": "蔥花 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -2365,6 +2437,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -2374,6 +2447,7 @@
      "raw": "雞粉 少許",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -2383,6 +2457,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -2392,6 +2467,7 @@
      "raw": "麻油 少許",
      "grams": null,
      "tfda": "黑芝麻油",
+     "tfda_id": "M1500201",
      "note": {
       "kind": "no_amount"
      }
@@ -2407,15 +2483,16 @@
     "fiber": 14.4,
     "sodium_mg": 30
    },
-   "servings": 3,
+   "servings": 2,
    "per_serving": {
-    "kcal": 350,
-    "protein": 6.8,
-    "fat": 4.5,
-    "carbs": 69.1,
-    "fiber": 4.8,
-    "sodium_mg": 10
+    "kcal": 525,
+    "protein": 10.2,
+    "fat": 6.7,
+    "carbs": 103.7,
+    "fiber": 7.2,
+    "sodium_mg": 15
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -2481,15 +2558,16 @@
     "fiber": 11.0,
     "sodium_mg": 3022
    },
-   "servings": 3,
+   "servings": 2,
    "per_serving": {
-    "kcal": 185,
-    "protein": 14.2,
-    "fat": 5.0,
-    "carbs": 20.2,
-    "fiber": 3.7,
-    "sodium_mg": 1007
+    "kcal": 277,
+    "protein": 21.3,
+    "fat": 7.5,
+    "carbs": 30.3,
+    "fiber": 5.5,
+    "sodium_mg": 1511
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -2562,6 +2640,7 @@
      "raw": "沙拉油 少許",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -2659,15 +2738,16 @@
     "fiber": 2.6,
     "sodium_mg": 452
    },
-   "servings": 2,
+   "servings": 1,
    "per_serving": {
-    "kcal": 152,
-    "protein": 6.5,
-    "fat": 1.0,
-    "carbs": 28.7,
-    "fiber": 1.3,
-    "sodium_mg": 226
+    "kcal": 304,
+    "protein": 13.0,
+    "fat": 2.0,
+    "carbs": 57.5,
+    "fiber": 2.6,
+    "sodium_mg": 452
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -2753,6 +2833,7 @@
      "raw": "米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -2762,6 +2843,7 @@
      "raw": "醬油 少許",
      "grams": null,
      "tfda": "醬油",
+     "tfda_id": "P0700101",
      "note": {
       "kind": "no_amount"
      }
@@ -2771,6 +2853,7 @@
      "raw": "糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -2780,6 +2863,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -2802,6 +2886,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -2811,6 +2896,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -2835,6 +2921,7 @@
     "fiber": 0.9,
     "sodium_mg": 331
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -2933,6 +3020,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -2961,15 +3049,16 @@
     "fiber": 28.1,
     "sodium_mg": 1286
    },
-   "servings": 12,
+   "servings": 6,
    "per_serving": {
-    "kcal": 95,
-    "protein": 5.2,
-    "fat": 2.2,
-    "carbs": 13.7,
-    "fiber": 2.3,
-    "sodium_mg": 107
+    "kcal": 190,
+    "protein": 10.4,
+    "fat": 4.4,
+    "carbs": 27.4,
+    "fiber": 4.7,
+    "sodium_mg": 214
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -3055,6 +3144,7 @@
      "raw": "芹菜末 適量",
      "grams": null,
      "tfda": "芹菜",
+     "tfda_id": "E3700202",
      "note": {
       "kind": "no_amount"
      }
@@ -3077,6 +3167,7 @@
      "raw": "香菇精 少許",
      "grams": null,
      "tfda": "味精",
+     "tfda_id": "P0400101",
      "note": {
       "kind": "no_amount"
      }
@@ -3101,6 +3192,7 @@
     "fiber": 4.6,
     "sodium_mg": 2831
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -3227,6 +3319,7 @@
     "fiber": 2.9,
     "sodium_mg": 1368
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -3260,6 +3353,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -3269,6 +3363,7 @@
      "raw": "味精 少許",
      "grams": null,
      "tfda": "味精",
+     "tfda_id": "P0400101",
      "note": {
       "kind": "no_amount"
      }
@@ -3409,6 +3504,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -3442,6 +3538,7 @@
      "raw": "菜脯碎 適量",
      "grams": null,
      "tfda": "蘿蔔乾",
+     "tfda_id": "E0420101",
      "note": {
       "kind": "no_amount"
      }
@@ -3451,6 +3548,7 @@
      "raw": "香菇 適量",
      "grams": null,
      "tfda": "香菇平均值",
+     "tfda_id": "G08001",
      "note": {
       "kind": "no_amount"
      }
@@ -3460,6 +3558,7 @@
      "raw": "紅蔥頭 適量",
      "grams": null,
      "tfda": "紅蔥頭",
+     "tfda_id": "E2500101",
      "note": {
       "kind": "no_amount"
      }
@@ -3469,6 +3568,7 @@
      "raw": "鹹蛋黃 少許",
      "grams": null,
      "tfda": "鴨鹹蛋黃",
+     "tfda_id": "K0214801",
      "note": {
       "kind": "no_amount"
      }
@@ -3478,6 +3578,7 @@
      "raw": "米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -3487,6 +3588,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -3496,6 +3598,7 @@
      "raw": "沙拉油 適量",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -3505,6 +3608,7 @@
      "raw": "醬油 適量",
      "grams": null,
      "tfda": "醬油",
+     "tfda_id": "P0700101",
      "note": {
       "kind": "no_amount"
      }
@@ -3514,6 +3618,7 @@
      "raw": "五香粉 適量",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -3523,6 +3628,7 @@
      "raw": "胡椒粉 適量",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -3547,6 +3653,7 @@
     "fiber": 0.7,
     "sodium_mg": 17
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -3599,15 +3706,16 @@
     "fiber": 5.6,
     "sodium_mg": 8018
    },
-   "servings": 12,
+   "servings": 4,
    "per_serving": {
-    "kcal": 260,
-    "protein": 6.2,
-    "fat": 5.1,
-    "carbs": 46.1,
-    "fiber": 0.5,
-    "sodium_mg": 668
+    "kcal": 779,
+    "protein": 18.5,
+    "fat": 15.4,
+    "carbs": 138.2,
+    "fiber": 1.4,
+    "sodium_mg": 2004
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -3745,6 +3853,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -3754,6 +3863,7 @@
      "raw": "蒜茸 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -3847,15 +3957,16 @@
     "fiber": 5.4,
     "sodium_mg": 2000
    },
-   "servings": 12,
+   "servings": 3,
    "per_serving": {
-    "kcal": 156,
-    "protein": 5.2,
-    "fat": 3.0,
-    "carbs": 25.6,
-    "fiber": 0.4,
-    "sodium_mg": 167
+    "kcal": 623,
+    "protein": 20.8,
+    "fat": 12.1,
+    "carbs": 102.5,
+    "fiber": 1.8,
+    "sodium_mg": 667
    },
+   "added": [],
    "coverage": 0.98,
    "items": [
     {
@@ -3960,6 +4071,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -3969,6 +4081,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -3978,6 +4091,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -4026,6 +4140,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -4035,6 +4150,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -4050,15 +4166,16 @@
     "fiber": 1.6,
     "sodium_mg": 2226
    },
-   "servings": 12,
+   "servings": 2,
    "per_serving": {
-    "kcal": 101,
-    "protein": 4.5,
-    "fat": 2.0,
-    "carbs": 15.6,
-    "fiber": 0.1,
-    "sodium_mg": 186
+    "kcal": 607,
+    "protein": 27.1,
+    "fat": 11.9,
+    "carbs": 93.5,
+    "fiber": 0.8,
+    "sodium_mg": 1113
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -4144,6 +4261,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -4166,6 +4284,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -4203,6 +4322,7 @@
     "fiber": 1.7,
     "sodium_mg": 422
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -4381,6 +4501,7 @@
     "fiber": 3.5,
     "sodium_mg": 58
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -4520,6 +4641,7 @@
     "fiber": 3.2,
     "sodium_mg": 1081
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -4644,6 +4766,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -4653,6 +4776,7 @@
      "raw": "蒜茸 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -4742,6 +4866,7 @@
     "fiber": 1.2,
     "sodium_mg": 642
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -4892,6 +5017,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -4929,6 +5055,7 @@
     "fiber": 1.8,
     "sodium_mg": 3068
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -4975,6 +5102,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -5090,6 +5218,7 @@
     "fiber": 2.4,
     "sodium_mg": 1019
    },
+   "added": [],
    "coverage": 0.674,
    "items": [
     {
@@ -5287,6 +5416,7 @@
     "fiber": 0.8,
     "sodium_mg": 570
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -5385,6 +5515,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -5409,6 +5540,7 @@
     "fiber": 1.4,
     "sodium_mg": 444
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -5507,6 +5639,7 @@
      "raw": "紅蔥酥 適量",
      "grams": null,
      "tfda": "油蔥酥",
+     "tfda_id": "P0200601",
      "note": {
       "kind": "no_amount"
      }
@@ -5555,6 +5688,7 @@
      "raw": "細砂糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -5564,6 +5698,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -5588,6 +5723,7 @@
     "fiber": 3.5,
     "sodium_mg": 2089
    },
+   "added": [],
    "coverage": 0.977,
    "items": [
     {
@@ -5783,6 +5919,7 @@
      "raw": "里肌肉片 2片",
      "grams": null,
      "tfda": "豬大里肌",
+     "tfda_id": "I0304101",
      "note": {
       "kind": "no_amount"
      }
@@ -5805,6 +5942,7 @@
      "raw": "烏醋 適量",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -5842,6 +5980,7 @@
     "fiber": 1.7,
     "sodium_mg": 1142
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -5935,6 +6074,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -5942,6 +6082,7 @@
      "raw": "油麵 1人份",
      "grams": null,
      "tfda": "油麵條",
+     "tfda_id": "R2000201",
      "note": {
       "kind": "no_amount"
      }
@@ -5951,6 +6092,7 @@
      "raw": "紅糟肉 3～4片",
      "grams": null,
      "tfda": "紅麴醬",
+     "tfda_id": "P1004301",
      "note": {
       "kind": "no_amount"
      }
@@ -5999,6 +6141,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -6036,6 +6179,7 @@
     "fiber": 1.4,
     "sodium_mg": 1133
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -6136,6 +6280,7 @@
     "fiber": 8.1,
     "sodium_mg": 1154
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -6392,6 +6537,7 @@
     "fiber": 5.4,
     "sodium_mg": 2048
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -6607,6 +6753,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -6631,6 +6778,7 @@
     "fiber": 9.8,
     "sodium_mg": 1752
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -6796,6 +6944,7 @@
     "fiber": 1.5,
     "sodium_mg": 999
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -6933,6 +7082,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -6970,6 +7120,7 @@
     "fiber": 3.4,
     "sodium_mg": 933
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -7083,6 +7234,7 @@
     "fiber": 2.5,
     "sodium_mg": 663
    },
+   "added": [],
    "coverage": 0.985,
    "items": [
     {
@@ -7215,6 +7367,7 @@
     "fiber": 0.8,
     "sodium_mg": 633
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -7317,6 +7470,7 @@
      "raw": "細砂糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -7326,6 +7480,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -7361,6 +7516,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -7383,6 +7539,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -7407,6 +7564,7 @@
     "fiber": 1.5,
     "sodium_mg": 1200
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -7544,6 +7702,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -7568,6 +7727,7 @@
     "fiber": 1.3,
     "sodium_mg": 708
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -7653,6 +7813,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -7662,6 +7823,7 @@
      "raw": "甜辣醬 適量",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -7738,6 +7900,7 @@
     "fiber": 3.9,
     "sodium_mg": 1446
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -7784,6 +7947,7 @@
      "raw": "素肉燥 1包",
      "grams": null,
      "tfda": "肉燥",
+     "tfda_id": "P1000301",
      "note": {
       "kind": "no_amount"
      }
@@ -7832,6 +7996,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -7841,6 +8006,7 @@
      "raw": "花生粉 少許",
      "grams": null,
      "tfda": "花生粉",
+     "tfda_id": "C1720101",
      "note": {
       "kind": "no_amount"
      }
@@ -7850,6 +8016,7 @@
      "raw": "甜辣醬 少許",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -7874,6 +8041,7 @@
     "fiber": 1.2,
     "sodium_mg": 1050
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -7972,6 +8140,7 @@
      "raw": "鹽 適量",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -7981,6 +8150,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -7990,6 +8160,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -7999,6 +8170,7 @@
      "raw": "味精 適量",
      "grams": null,
      "tfda": "味精",
+     "tfda_id": "P0400101",
      "note": {
       "kind": "no_amount"
      }
@@ -8016,6 +8188,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -8075,6 +8248,7 @@
      "raw": "滷肉 適量",
      "grams": null,
      "tfda": "肉燥",
+     "tfda_id": "P1000301",
      "note": {
       "kind": "no_amount"
      }
@@ -8084,6 +8258,7 @@
      "raw": "小黃瓜片 適量",
      "grams": null,
      "tfda": "胡瓜",
+     "tfda_id": "E6400101",
      "note": {
       "kind": "no_amount"
      }
@@ -8093,6 +8268,7 @@
      "raw": "魚鬆 適量",
      "grams": null,
      "tfda": "旗魚鬆",
+     "tfda_id": "R6800401",
      "note": {
       "kind": "no_amount"
      }
@@ -8117,6 +8293,7 @@
     "fiber": 3.8,
     "sodium_mg": 668
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -8212,6 +8389,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -8221,6 +8399,7 @@
      "raw": "滷肉汁 適量",
      "grams": null,
      "tfda": "醬油",
+     "tfda_id": "P0700101",
      "note": {
       "kind": "no_amount"
      }
@@ -8284,6 +8463,7 @@
     "fiber": 3.3,
     "sodium_mg": 815
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -8343,6 +8523,7 @@
      "raw": "紅蟳 4隻",
      "grams": null,
      "tfda": "紅蟳",
+     "tfda_id": "J2500101",
      "note": {
       "kind": "no_amount"
      }
@@ -8432,6 +8613,7 @@
     "fiber": 2.5,
     "sodium_mg": 776
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -8610,6 +8792,7 @@
     "fiber": 3.9,
     "sodium_mg": 1756
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -8777,6 +8960,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -8801,6 +8985,7 @@
     "fiber": 2.7,
     "sodium_mg": 1072
    },
+   "added": [],
    "coverage": 0.841,
    "items": [
     {
@@ -8946,6 +9131,7 @@
     "fiber": 4.6,
     "sodium_mg": 5118
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -9187,6 +9373,7 @@
      "raw": "冰糖 少許",
      "grams": null,
      "tfda": "冰糖",
+     "tfda_id": "N0100201",
      "note": {
       "kind": "no_amount"
      }
@@ -9196,6 +9383,7 @@
      "raw": "米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -9226,6 +9414,7 @@
     "fiber": 4.8,
     "sodium_mg": 2341
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -9363,6 +9552,7 @@
      "raw": "鹹蛋黃 適量",
      "grams": null,
      "tfda": "鴨鹹蛋黃",
+     "tfda_id": "K0214801",
      "note": {
       "kind": "no_amount"
      }
@@ -9372,6 +9562,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -9513,6 +9704,7 @@
     "fiber": 1.4,
     "sodium_mg": 430
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -9613,6 +9805,7 @@
     "fiber": 4.1,
     "sodium_mg": 2043
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -9817,6 +10010,7 @@
     "fiber": 2.0,
     "sodium_mg": 1150
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -9980,6 +10174,7 @@
      "raw": "龜甲萬醬油膏 適量",
      "grams": null,
      "tfda": "醬油膏",
+     "tfda_id": "P0700701",
      "note": {
       "kind": "no_amount"
      }
@@ -10004,6 +10199,7 @@
     "fiber": 1.3,
     "sodium_mg": 784
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -10076,6 +10272,7 @@
      "raw": "糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -10085,6 +10282,7 @@
      "raw": "米酒 適量",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -10115,6 +10313,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -10122,6 +10321,7 @@
      "raw": "肉粽 2個",
      "grams": null,
      "tfda": "肉粽",
+     "tfda_id": "R0400101",
      "note": {
       "kind": "no_amount"
      }
@@ -10243,6 +10443,7 @@
     "fiber": 3.4,
     "sodium_mg": 528
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -10317,6 +10518,7 @@
     "fiber": 1.4,
     "sodium_mg": 612
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -10356,6 +10558,7 @@
      "raw": "梅花瘦肉 200",
      "grams": null,
      "tfda": "豬後腿肉",
+     "tfda_id": "I0302201",
      "note": {
       "kind": "no_amount"
      }
@@ -10482,6 +10685,7 @@
      "raw": "米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -10491,6 +10695,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -10500,6 +10705,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -10550,6 +10756,7 @@
     "fiber": 1.2,
     "sodium_mg": 721
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -10704,6 +10911,7 @@
      "raw": "胡椒 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -10793,6 +11001,7 @@
     "fiber": 2.1,
     "sodium_mg": 1162
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -10958,6 +11167,7 @@
     "fiber": 0.3,
     "sodium_mg": 368
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11017,6 +11227,7 @@
      "raw": "韭黃 3支",
      "grams": null,
      "tfda": "韮黃",
+     "tfda_id": "E2600301",
      "note": {
       "kind": "no_amount"
      }
@@ -11039,6 +11250,7 @@
      "raw": "薑 少許",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -11048,6 +11260,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -11063,6 +11276,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -11072,6 +11286,7 @@
      "raw": "料理米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -11081,6 +11296,7 @@
      "raw": "料理米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -11090,6 +11306,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -11099,6 +11316,7 @@
      "raw": "糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -11108,6 +11326,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -11117,6 +11336,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -11126,6 +11346,7 @@
      "raw": "蛋白 少許",
      "grams": null,
      "tfda": "雞水煮蛋白",
+     "tfda_id": "K0111601",
      "note": {
       "kind": "no_amount"
      }
@@ -11150,6 +11371,7 @@
     "fiber": 1.2,
     "sodium_mg": 752
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11312,6 +11534,7 @@
     "fiber": 2.0,
     "sodium_mg": 539
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11513,6 +11736,7 @@
     "fiber": 0.7,
     "sodium_mg": 513
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11546,6 +11770,7 @@
      "raw": "奶油起士 1/2塊",
      "grams": null,
      "tfda": "刨絲乾酪",
+     "tfda_id": "L0500301",
      "note": {
       "kind": "no_amount"
      }
@@ -11589,6 +11814,7 @@
     "fiber": 0.9,
     "sodium_mg": 1437
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11658,6 +11884,7 @@
      "raw": "低筋麵粉 適量",
      "grams": null,
      "tfda": "低筋麵粉",
+     "tfda_id": "A0320202",
      "note": {
       "kind": "no_amount"
      }
@@ -11760,6 +11987,7 @@
     "fiber": 0.4,
     "sodium_mg": 1089
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11819,6 +12047,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -11854,6 +12083,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -11863,6 +12093,7 @@
      "raw": "酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -11887,6 +12118,7 @@
     "fiber": 1.7,
     "sodium_mg": 1190
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -11991,6 +12223,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -12021,6 +12254,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12041,6 +12275,7 @@
      "raw": "大白菜 1/4顆",
      "grams": null,
      "tfda": "迷你竹筍白菜",
+     "tfda_id": "E3300102",
      "note": {
       "kind": "no_amount"
      }
@@ -12050,6 +12285,7 @@
      "raw": "扁魚干 4～5片",
      "grams": null,
      "tfda": "扁魚干",
+     "tfda_id": "J0800201",
      "note": {
       "kind": "no_amount"
      }
@@ -12072,6 +12308,7 @@
      "raw": "香菜末 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -12081,6 +12318,7 @@
      "raw": "烏醋 適量",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -12090,6 +12328,7 @@
      "raw": "蒜末 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -12114,6 +12353,7 @@
     "fiber": 1.6,
     "sodium_mg": 938
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12134,6 +12374,7 @@
      "raw": "大白菜 1/2顆",
      "grams": null,
      "tfda": "迷你竹筍白菜",
+     "tfda_id": "E3300102",
      "note": {
       "kind": "no_amount"
      }
@@ -12182,6 +12423,7 @@
      "raw": "九層塔 適量",
      "grams": null,
      "tfda": "九層塔",
+     "tfda_id": "E2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -12230,6 +12472,7 @@
      "raw": "油 少許",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -12265,6 +12508,7 @@
      "raw": "薑 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -12313,6 +12557,7 @@
      "raw": "薑 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -12395,6 +12640,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12415,6 +12661,7 @@
      "raw": "白菜 1/2顆",
      "grams": null,
      "tfda": "小白菜(土植)(3月取樣)",
+     "tfda_id": "E3200602",
      "note": {
       "kind": "no_amount"
      }
@@ -12469,6 +12716,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -12493,6 +12741,7 @@
     "fiber": 0.3,
     "sodium_mg": 597
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12539,6 +12788,7 @@
      "raw": "酸辣羹湯 適量",
      "grams": null,
      "tfda": "豬骨湯平均值",
+     "tfda_id": "I03214",
      "note": {
       "kind": "no_amount"
      }
@@ -12548,6 +12798,7 @@
      "raw": "香菜葉 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -12557,6 +12808,7 @@
      "raw": "蔥末 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -12626,6 +12878,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12673,6 +12926,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12714,6 +12968,7 @@
     "fiber": 21.8,
     "sodium_mg": 18
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12734,6 +12989,7 @@
      "raw": "熟花生 少許",
      "grams": null,
      "tfda": "黑金剛花生(生)",
+     "tfda_id": "C1700301",
      "note": {
       "kind": "no_amount"
      }
@@ -12764,6 +13020,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12824,6 +13081,7 @@
     "fiber": 0.9,
     "sodium_mg": 23
    },
+   "added": [],
    "coverage": 0.758,
    "items": [
     {
@@ -12871,6 +13129,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -12951,6 +13210,7 @@
     "fiber": 4.2,
     "sodium_mg": 72
    },
+   "added": [],
    "coverage": 0.938,
    "items": [
     {
@@ -12977,6 +13237,7 @@
      "raw": "大紅豆 少許",
      "grams": null,
      "tfda": "紅雲豆(大紅豆)",
+     "tfda_id": "H0505101",
      "note": {
       "kind": "no_amount"
      }
@@ -13001,6 +13262,7 @@
     "fiber": 21.9,
     "sodium_mg": 27
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -13068,6 +13330,7 @@
     "fiber": 5.0,
     "sodium_mg": 562
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -13075,6 +13338,7 @@
      "raw": "潤餅皮 適量",
      "grams": null,
      "tfda": "春捲皮",
+     "tfda_id": "R1800201",
      "note": {
       "kind": "no_amount"
      }
@@ -13188,6 +13452,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -13197,6 +13462,7 @@
      "raw": "甜辣醬 適量",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -13273,6 +13539,7 @@
     "fiber": 3.4,
     "sodium_mg": 1473
    },
+   "added": [],
    "coverage": 0.978,
    "items": [
     {
@@ -13431,6 +13698,7 @@
     "fiber": 4.7,
     "sodium_mg": 615
    },
+   "added": [],
    "coverage": 0.908,
    "items": [
     {
@@ -13464,6 +13732,7 @@
      "raw": "海苔 2片",
      "grams": null,
      "tfda": "熟紫菜",
+     "tfda_id": "F0210102",
      "note": {
       "kind": "no_amount"
      }
@@ -13552,6 +13821,7 @@
     "fiber": 3.6,
     "sodium_mg": 295
    },
+   "added": [],
    "coverage": 0.652,
    "items": [
     {
@@ -13629,6 +13899,7 @@
      "raw": "千島沙拉醬 適量",
      "grams": null,
      "tfda": "千島沙拉醬",
+     "tfda_id": "P1100301",
      "note": {
       "kind": "no_amount"
      }
@@ -13653,6 +13924,7 @@
     "fiber": 1.3,
     "sodium_mg": 231
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -13738,6 +14010,7 @@
      "raw": "鹽 適量",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -13747,6 +14020,7 @@
      "raw": "海山醬 適量",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -13771,6 +14045,7 @@
     "fiber": 3.1,
     "sodium_mg": 1940
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -13923,6 +14198,7 @@
     "fiber": 1.8,
     "sodium_mg": 232
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14008,6 +14284,7 @@
      "raw": "甜辣醬 適量",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -14017,6 +14294,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -14026,6 +14304,7 @@
      "raw": "雞粉 少許",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -14050,6 +14329,7 @@
     "fiber": 1.1,
     "sodium_mg": 1651
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14070,6 +14350,7 @@
      "raw": "小白菜 2根",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -14235,6 +14516,7 @@
      "raw": "蒜泥 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -14244,6 +14526,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -14268,6 +14551,7 @@
     "fiber": 2.0,
     "sodium_mg": 1112
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14353,6 +14637,7 @@
      "raw": "甜辣醬 適量",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -14390,6 +14675,7 @@
     "fiber": 0.8,
     "sodium_mg": 147
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14397,6 +14683,7 @@
      "raw": "鮮蚵 6顆",
      "grams": null,
      "tfda": "真牡蠣平均值",
+     "tfda_id": "J31002",
      "note": {
       "kind": "no_amount"
      }
@@ -14460,6 +14747,7 @@
     "fiber": 1.0,
     "sodium_mg": 796
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14532,6 +14820,7 @@
      "raw": "小白菜 2根",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -14541,6 +14830,7 @@
      "raw": "香菜 2根",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -14576,6 +14866,7 @@
      "raw": "魚露 數滴",
      "grams": null,
      "tfda": "魚露",
+     "tfda_id": "P0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -14585,6 +14876,7 @@
      "raw": "胡椒粉 適量",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -14608,6 +14900,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14654,6 +14947,7 @@
      "raw": "茼蒿 少許",
      "grams": null,
      "tfda": "茼蒿",
+     "tfda_id": "E4600101",
      "note": {
       "kind": "no_amount"
      }
@@ -14663,6 +14957,7 @@
      "raw": "蛋 隨意",
      "grams": null,
      "tfda": "雞蛋(白殼)",
+     "tfda_id": "K0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -14672,6 +14967,7 @@
      "raw": "地瓜粉水 適量",
      "grams": null,
      "tfda": "甘藷粉",
+     "tfda_id": "B0420101",
      "note": {
       "kind": "no_amount"
      }
@@ -14739,6 +15035,7 @@
      "raw": "海山醬 適量",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -14763,6 +15060,7 @@
     "fiber": 1.3,
     "sodium_mg": 2350
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -14809,6 +15107,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -14857,6 +15156,7 @@
      "raw": "蒜泥 適量",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -14931,6 +15231,7 @@
      "raw": "烏醋 少許",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -14940,6 +15241,7 @@
      "raw": "太白粉水 適量",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -14964,6 +15266,7 @@
     "fiber": 1.4,
     "sodium_mg": 2396
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -15062,6 +15365,7 @@
      "raw": "柴魚片 適量",
      "grams": null,
      "tfda": "柴魚片",
+     "tfda_id": "J0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -15071,6 +15375,7 @@
      "raw": "太白粉水 適量",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -15080,6 +15385,7 @@
      "raw": "薑片 適量",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -15089,6 +15395,7 @@
      "raw": "蔥段 適量",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -15137,6 +15444,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -15206,6 +15514,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -15213,6 +15522,7 @@
      "raw": "紅麵線 1把",
      "grams": null,
      "tfda": "紅麵線",
+     "tfda_id": "R1900201",
      "note": {
       "kind": "no_amount"
      }
@@ -15248,6 +15558,7 @@
      "raw": "香菜葉 1根",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -15270,6 +15581,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -15279,6 +15591,7 @@
      "raw": "白胡椒 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -15316,6 +15629,7 @@
     "fiber": 1.8,
     "sodium_mg": 1472
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -15414,6 +15728,7 @@
      "raw": "薑 5片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -15449,6 +15764,7 @@
      "raw": "蒜泥 適量",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -15458,6 +15774,7 @@
      "raw": "九層塔 適量",
      "grams": null,
      "tfda": "九層塔",
+     "tfda_id": "E2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -15480,6 +15797,7 @@
      "raw": "烏醋 適量",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -15504,6 +15822,7 @@
     "fiber": 0.7,
     "sodium_mg": 712
    },
+   "added": [],
    "coverage": 0.994,
    "items": [
     {
@@ -15511,6 +15830,7 @@
      "raw": "紅麵線 1把",
      "grams": null,
      "tfda": "紅麵線",
+     "tfda_id": "R1900201",
      "note": {
       "kind": "no_amount"
      }
@@ -15650,6 +15970,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -15698,6 +16019,7 @@
      "raw": "薑 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -15793,6 +16115,7 @@
     "fiber": 1.0,
     "sodium_mg": 1139
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -15813,6 +16136,7 @@
      "raw": "地瓜粉 適量",
      "grams": null,
      "tfda": "甘藷粉",
+     "tfda_id": "B0420101",
      "note": {
       "kind": "no_amount"
      }
@@ -15861,6 +16185,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -15948,6 +16273,7 @@
      "raw": "烏醋 適量",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -15957,6 +16283,7 @@
      "raw": "胡椒粉 適量",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -15981,6 +16308,7 @@
     "fiber": 1.1,
     "sodium_mg": 582
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -16027,6 +16355,7 @@
      "raw": "柴魚 適量",
      "grams": null,
      "tfda": "柴魚片",
+     "tfda_id": "J0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -16049,6 +16378,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -16058,6 +16388,7 @@
      "raw": "味精 少許",
      "grams": null,
      "tfda": "味精",
+     "tfda_id": "P0400101",
      "note": {
       "kind": "no_amount"
      }
@@ -16106,6 +16437,7 @@
      "raw": "蒜泥 酌量",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -16115,6 +16447,7 @@
      "raw": "白胡椒粉 酌量",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -16132,13 +16465,21 @@
    },
    "servings": 12,
    "per_serving": {
-    "kcal": 271,
-    "protein": 9.0,
-    "fat": 23.5,
-    "carbs": 4.7,
-    "fiber": 0.2,
-    "sodium_mg": 479
+    "kcal": 545,
+    "protein": 13.7,
+    "fat": 23.9,
+    "carbs": 66.2,
+    "fiber": 1.1,
+    "sodium_mg": 482
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -16211,6 +16552,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -16280,13 +16622,21 @@
    },
    "servings": 12,
    "per_serving": {
-    "kcal": 271,
-    "protein": 9.0,
-    "fat": 23.5,
-    "carbs": 4.7,
-    "fiber": 0.2,
-    "sodium_mg": 479
+    "kcal": 545,
+    "protein": 13.7,
+    "fat": 23.9,
+    "carbs": 66.2,
+    "fiber": 1.1,
+    "sodium_mg": 482
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -16359,6 +16709,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -16428,6 +16779,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -16435,6 +16787,7 @@
      "raw": "滷肉 適量",
      "grams": null,
      "tfda": "肉燥",
+     "tfda_id": "P1000301",
      "note": {
       "kind": "no_amount"
      }
@@ -16478,6 +16831,7 @@
     "fiber": 4.0,
     "sodium_mg": 9075
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -16597,13 +16951,21 @@
    },
    "servings": 12,
    "per_serving": {
-    "kcal": 269,
-    "protein": 14.6,
-    "fat": 21.2,
-    "carbs": 3.6,
-    "fiber": 0.1,
-    "sodium_mg": 477
+    "kcal": 543,
+    "protein": 19.3,
+    "fat": 21.6,
+    "carbs": 65.1,
+    "fiber": 1.0,
+    "sodium_mg": 480
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -16723,13 +17085,21 @@
    },
    "servings": 12,
    "per_serving": {
-    "kcal": 226,
-    "protein": 15.6,
-    "fat": 16.0,
-    "carbs": 3.8,
-    "fiber": 0.1,
-    "sodium_mg": 475
+    "kcal": 500,
+    "protein": 20.3,
+    "fat": 16.4,
+    "carbs": 65.3,
+    "fiber": 1.0,
+    "sodium_mg": 478
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -16841,6 +17211,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -16850,6 +17221,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -16867,13 +17239,21 @@
    },
    "servings": 12,
    "per_serving": {
-    "kcal": 272,
-    "protein": 9.1,
-    "fat": 23.5,
-    "carbs": 5.0,
-    "fiber": 0.2,
-    "sodium_mg": 479
+    "kcal": 546,
+    "protein": 13.8,
+    "fat": 23.9,
+    "carbs": 66.5,
+    "fiber": 1.1,
+    "sodium_mg": 482
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -16959,6 +17339,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -17028,13 +17409,21 @@
    },
    "servings": 12,
    "per_serving": {
-    "kcal": 241,
-    "protein": 9.4,
-    "fat": 18.5,
-    "carbs": 8.6,
-    "fiber": 1.0,
-    "sodium_mg": 1054
+    "kcal": 515,
+    "protein": 14.1,
+    "fat": 18.9,
+    "carbs": 70.1,
+    "fiber": 1.9,
+    "sodium_mg": 1057
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -17068,6 +17457,7 @@
      "raw": "老薑 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -17189,13 +17579,21 @@
    },
    "servings": 7,
    "per_serving": {
-    "kcal": 181,
-    "protein": 8.7,
-    "fat": 15.0,
-    "carbs": 2.6,
-    "fiber": 0.4,
-    "sodium_mg": 541
+    "kcal": 455,
+    "protein": 13.4,
+    "fat": 15.4,
+    "carbs": 64.1,
+    "fiber": 1.3,
+    "sodium_mg": 544
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -17216,6 +17614,7 @@
      "raw": "薑片 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -17316,6 +17715,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -17340,6 +17740,7 @@
     "fiber": 1.5,
     "sodium_mg": 3853
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -17373,6 +17774,7 @@
      "raw": "薑片 5片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -17433,6 +17835,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -17459,6 +17862,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -17483,6 +17887,7 @@
     "fiber": 4.9,
     "sodium_mg": 673
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -17516,6 +17921,7 @@
      "raw": "薑 6片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -17650,13 +18056,21 @@
    },
    "servings": 2,
    "per_serving": {
-    "kcal": 374,
-    "protein": 15.8,
-    "fat": 31.5,
-    "carbs": 6.3,
-    "fiber": 0.8,
-    "sodium_mg": 1062
+    "kcal": 648,
+    "protein": 20.5,
+    "fat": 31.9,
+    "carbs": 67.8,
+    "fiber": 1.7,
+    "sodium_mg": 1064
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 150,
+     "kcal": 274
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -17677,6 +18091,7 @@
      "raw": "薑片 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -17777,6 +18192,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -17801,6 +18217,7 @@
     "fiber": 3.4,
     "sodium_mg": 302
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -17914,6 +18331,7 @@
     "fiber": 2.7,
     "sodium_mg": 320
    },
+   "added": [],
    "coverage": 0.98,
    "items": [
     {
@@ -18059,6 +18477,7 @@
     "fiber": 2.6,
     "sodium_mg": 504
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -18183,6 +18602,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -18192,6 +18612,7 @@
      "raw": "砂糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -18201,6 +18622,7 @@
      "raw": "鹽巴 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -18210,6 +18632,7 @@
      "raw": "白胡椒 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -18227,13 +18650,21 @@
    },
    "servings": 5,
    "per_serving": {
-    "kcal": 488,
-    "protein": 19.5,
-    "fat": 40.7,
-    "carbs": 8.9,
-    "fiber": 0.3,
-    "sodium_mg": 1074
+    "kcal": 816,
+    "protein": 25.1,
+    "fat": 41.2,
+    "carbs": 82.7,
+    "fiber": 1.4,
+    "sodium_mg": 1078
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 180,
+     "kcal": 329
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -18267,6 +18698,7 @@
      "raw": "薑片 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -18328,6 +18760,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -18337,6 +18770,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -18354,13 +18788,21 @@
    },
    "servings": 5,
    "per_serving": {
-    "kcal": 491,
-    "protein": 19.7,
-    "fat": 40.7,
-    "carbs": 9.5,
-    "fiber": 0.3,
-    "sodium_mg": 1196
+    "kcal": 820,
+    "protein": 25.3,
+    "fat": 41.2,
+    "carbs": 83.3,
+    "fiber": 1.4,
+    "sodium_mg": 1199
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 180,
+     "kcal": 329
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -18381,6 +18823,7 @@
      "raw": "滷筍絲 適量",
      "grams": null,
      "tfda": "麻竹筍",
+     "tfda_id": "E1400101",
      "note": {
       "kind": "no_amount"
      }
@@ -18403,6 +18846,7 @@
      "raw": "薑片 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -18477,6 +18921,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -18486,6 +18931,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -18510,6 +18956,7 @@
     "fiber": 1.6,
     "sodium_mg": 3793
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -18543,6 +18990,7 @@
      "raw": "薑片 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -18578,6 +19026,7 @@
      "raw": "滷筍絲 少許",
      "grams": null,
      "tfda": "麻竹筍",
+     "tfda_id": "E1400101",
      "note": {
       "kind": "no_amount"
      }
@@ -18587,6 +19036,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -18692,13 +19142,21 @@
    },
    "servings": 3,
    "per_serving": {
-    "kcal": 348,
-    "protein": 10.4,
-    "fat": 16.4,
-    "carbs": 30.1,
-    "fiber": 0.6,
-    "sodium_mg": 1507
+    "kcal": 677,
+    "protein": 16.0,
+    "fat": 16.9,
+    "carbs": 103.9,
+    "fiber": 1.7,
+    "sodium_mg": 1511
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 180,
+     "kcal": 329
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -18745,6 +19203,7 @@
      "raw": "辣椒 少許",
      "grams": null,
      "tfda": "糯米椒",
+     "tfda_id": "E7500503",
      "note": {
       "kind": "no_amount"
      }
@@ -18767,6 +19226,7 @@
      "raw": "辣椒 少許",
      "grams": null,
      "tfda": "糯米椒",
+     "tfda_id": "E7500503",
      "note": {
       "kind": "no_amount"
      }
@@ -18776,6 +19236,7 @@
      "raw": "蒜頭 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -18824,6 +19285,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -18893,13 +19355,21 @@
    },
    "servings": 5,
    "per_serving": {
-    "kcal": 488,
-    "protein": 19.5,
-    "fat": 40.7,
-    "carbs": 8.9,
-    "fiber": 0.3,
-    "sodium_mg": 1074
+    "kcal": 816,
+    "protein": 25.1,
+    "fat": 41.2,
+    "carbs": 82.7,
+    "fiber": 1.4,
+    "sodium_mg": 1078
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 180,
+     "kcal": 329
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -18933,6 +19403,7 @@
      "raw": "薑片 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -18994,6 +19465,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -19003,6 +19475,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -19020,13 +19493,21 @@
    },
    "servings": 6,
    "per_serving": {
-    "kcal": 459,
-    "protein": 19.6,
-    "fat": 33.9,
-    "carbs": 17.3,
-    "fiber": 0.5,
-    "sodium_mg": 2966
+    "kcal": 788,
+    "protein": 25.2,
+    "fat": 34.4,
+    "carbs": 91.1,
+    "fiber": 1.6,
+    "sodium_mg": 2970
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 180,
+     "kcal": 329
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -19133,6 +19614,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -19166,6 +19648,7 @@
      "raw": "四季豆 少許",
      "grams": null,
      "tfda": "粉豆莢",
+     "tfda_id": "H1000101",
      "note": {
       "kind": "no_amount"
      }
@@ -19175,6 +19658,7 @@
      "raw": "紅蘿蔔 少許",
      "grams": null,
      "tfda": "黃胡蘿蔔",
+     "tfda_id": "E0200201",
      "note": {
       "kind": "no_amount"
      }
@@ -19229,6 +19713,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -19331,6 +19816,7 @@
     "fiber": 1.0,
     "sodium_mg": 841
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -19450,13 +19936,21 @@
    },
    "servings": 1,
    "per_serving": {
-    "kcal": 324,
-    "protein": 19.2,
-    "fat": 19.3,
-    "carbs": 17.6,
-    "fiber": 0.7,
-    "sodium_mg": 663
+    "kcal": 690,
+    "protein": 25.4,
+    "fat": 19.9,
+    "carbs": 99.6,
+    "fiber": 1.9,
+    "sodium_mg": 667
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 0.94,
    "items": [
     {
@@ -19621,6 +20115,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -19628,6 +20123,7 @@
      "raw": "豬大排 2片",
      "grams": null,
      "tfda": "豬大排",
+     "tfda_id": "I0304201",
      "note": {
       "kind": "no_amount"
      }
@@ -19730,6 +20226,7 @@
     "fiber": 5.1,
     "sodium_mg": 1508
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -19737,6 +20234,7 @@
      "raw": "豬肋排 1片",
      "grams": null,
      "tfda": "豬小排",
+     "tfda_id": "I0304301",
      "note": {
       "kind": "no_amount"
      }
@@ -19863,6 +20361,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -19898,6 +20397,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -19907,6 +20407,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -19924,6 +20425,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -19931,6 +20433,7 @@
      "raw": "帶骨里肌排 6片",
      "grams": null,
      "tfda": "豬大排",
+     "tfda_id": "I0304201",
      "note": {
       "kind": "no_amount"
      }
@@ -19996,6 +20499,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -20143,13 +20647,21 @@
    },
    "servings": 3,
    "per_serving": {
-    "kcal": 716,
-    "protein": 53.1,
-    "fat": 36.8,
-    "carbs": 33.1,
-    "fiber": 0.4,
-    "sodium_mg": 2640
+    "kcal": 1082,
+    "protein": 59.3,
+    "fat": 37.4,
+    "carbs": 115.1,
+    "fiber": 1.6,
+    "sodium_mg": 2644
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -20196,6 +20708,7 @@
      "raw": "薑 1塊",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -20291,13 +20804,21 @@
    },
    "servings": 1,
    "per_serving": {
-    "kcal": 806,
-    "protein": 57.8,
-    "fat": 59.6,
-    "carbs": 4.6,
-    "fiber": 0.1,
-    "sodium_mg": 290
+    "kcal": 1172,
+    "protein": 64.0,
+    "fat": 60.2,
+    "carbs": 86.6,
+    "fiber": 1.3,
+    "sodium_mg": 294
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -20357,6 +20878,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -20366,6 +20888,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -20390,6 +20913,7 @@
     "fiber": 3.8,
     "sodium_mg": 807
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -20574,6 +21098,7 @@
     "fiber": 1.0,
     "sodium_mg": 965
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -20693,13 +21218,21 @@
    },
    "servings": 2,
    "per_serving": {
-    "kcal": 569,
-    "protein": 52.1,
-    "fat": 34.0,
-    "carbs": 8.4,
-    "fiber": 0.9,
-    "sodium_mg": 1444
+    "kcal": 935,
+    "protein": 58.3,
+    "fat": 34.6,
+    "carbs": 90.4,
+    "fiber": 2.1,
+    "sodium_mg": 1448
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -20759,6 +21292,7 @@
      "raw": "糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -20768,6 +21302,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -20803,6 +21338,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -20820,13 +21356,21 @@
    },
    "servings": 2,
    "per_serving": {
-    "kcal": 638,
-    "protein": 53.5,
-    "fat": 38.6,
-    "carbs": 16.8,
-    "fiber": 3.1,
-    "sodium_mg": 1441
+    "kcal": 1004,
+    "protein": 59.7,
+    "fat": 39.2,
+    "carbs": 98.8,
+    "fiber": 4.3,
+    "sodium_mg": 1445
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 0.959,
    "items": [
     {
@@ -20952,13 +21496,21 @@
    },
    "servings": 1,
    "per_serving": {
-    "kcal": 565,
-    "protein": 34.0,
-    "fat": 45.2,
-    "carbs": 4.4,
-    "fiber": 0.4,
-    "sodium_mg": 460
+    "kcal": 931,
+    "protein": 40.2,
+    "fat": 45.8,
+    "carbs": 86.4,
+    "fiber": 1.6,
+    "sodium_mg": 464
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -21091,13 +21643,21 @@
    },
    "servings": 1,
    "per_serving": {
-    "kcal": 410,
-    "protein": 35.0,
-    "fat": 22.9,
-    "carbs": 13.3,
-    "fiber": 0.9,
-    "sodium_mg": 553
+    "kcal": 776,
+    "protein": 41.2,
+    "fat": 23.5,
+    "carbs": 95.3,
+    "fiber": 2.1,
+    "sodium_mg": 557
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -21191,13 +21751,21 @@
    },
    "servings": 1,
    "per_serving": {
-    "kcal": 857,
-    "protein": 73.5,
-    "fat": 45.2,
-    "carbs": 32.9,
-    "fiber": 0.2,
-    "sodium_mg": 4626
+    "kcal": 1223,
+    "protein": 79.7,
+    "fat": 45.8,
+    "carbs": 114.9,
+    "fiber": 1.4,
+    "sodium_mg": 4630
    },
+   "added": [
+    {
+     "name": "Cooked white rice",
+     "tfda": "白飯",
+     "grams": 200,
+     "kcal": 366
+    }
+   ],
    "coverage": 1.0,
    "items": [
     {
@@ -21298,6 +21866,7 @@
     "fiber": 2.7,
     "sodium_mg": 275
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -21331,6 +21900,7 @@
      "raw": "茴香 1/2顆",
      "grams": null,
      "tfda": "茴香",
+     "tfda_id": "E4400101",
      "note": {
       "kind": "no_amount"
      }
@@ -21353,6 +21923,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -21362,6 +21933,7 @@
      "raw": "黑胡椒 少許",
      "grams": null,
      "tfda": "黑胡椒粉",
+     "tfda_id": "P0101301",
      "note": {
       "kind": "no_amount"
      }
@@ -21411,6 +21983,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -21444,6 +22017,7 @@
      "raw": "紅蘿蔔絲 適量",
      "grams": null,
      "tfda": "黃胡蘿蔔",
+     "tfda_id": "E0200201",
      "note": {
       "kind": "no_amount"
      }
@@ -21453,6 +22027,7 @@
      "raw": "肉絲 適量",
      "grams": null,
      "tfda": "豬後腿肉",
+     "tfda_id": "I0302201",
      "note": {
       "kind": "no_amount"
      }
@@ -21462,6 +22037,7 @@
      "raw": "蔥末 適量",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -21471,6 +22047,7 @@
      "raw": "油 2滴",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -21521,6 +22098,7 @@
     "fiber": 3.1,
     "sodium_mg": 218
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -21554,6 +22132,7 @@
      "raw": "培根末 1片",
      "grams": null,
      "tfda": "培根",
+     "tfda_id": "R5100801",
      "note": {
       "kind": "no_amount"
      }
@@ -21602,6 +22181,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -21611,6 +22191,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -21635,6 +22216,7 @@
     "fiber": 3.1,
     "sodium_mg": 1940
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -21748,6 +22330,7 @@
     "fiber": 2.3,
     "sodium_mg": 1311
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -21900,6 +22483,7 @@
     "fiber": 1.0,
     "sodium_mg": 328
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -21972,6 +22556,7 @@
      "raw": "鹽 適量",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -21981,6 +22566,7 @@
      "raw": "白胡椒粉 適量",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -22005,6 +22591,7 @@
     "fiber": 3.5,
     "sodium_mg": 1902
    },
+   "added": [],
    "coverage": 0.942,
    "items": [
     {
@@ -22070,6 +22657,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -22133,6 +22721,7 @@
     "fiber": 1.5,
     "sodium_mg": 1414
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22231,6 +22820,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -22255,6 +22845,7 @@
     "fiber": 4.3,
     "sodium_mg": 340
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22374,6 +22965,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22394,6 +22986,7 @@
      "raw": "拉麵 1把",
      "grams": null,
      "tfda": "拉麵",
+     "tfda_id": "R2000901",
      "note": {
       "kind": "no_amount"
      }
@@ -22403,6 +22996,7 @@
      "raw": "小白菜 適量",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -22412,6 +23006,7 @@
      "raw": "蔥花 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -22429,6 +23024,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22449,6 +23045,7 @@
      "raw": "寬麵 1把",
      "grams": null,
      "tfda": "乾麵條",
+     "tfda_id": "R2000101",
      "note": {
       "kind": "no_amount"
      }
@@ -22458,6 +23055,7 @@
      "raw": "小白菜 適量",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -22475,6 +23073,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22495,6 +23094,7 @@
      "raw": "拉麵 1把",
      "grams": null,
      "tfda": "拉麵",
+     "tfda_id": "R2000901",
      "note": {
       "kind": "no_amount"
      }
@@ -22504,6 +23104,7 @@
      "raw": "小白菜 適量",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -22513,6 +23114,7 @@
      "raw": "蔥花 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -22530,6 +23132,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22550,6 +23153,7 @@
      "raw": "寬麵 1把",
      "grams": null,
      "tfda": "乾麵條",
+     "tfda_id": "R2000101",
      "note": {
       "kind": "no_amount"
      }
@@ -22559,6 +23163,7 @@
      "raw": "小白菜 適量",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -22568,6 +23173,7 @@
      "raw": "蔥花 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -22585,6 +23191,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22605,6 +23212,7 @@
      "raw": "寬麵 1把",
      "grams": null,
      "tfda": "乾麵條",
+     "tfda_id": "R2000101",
      "note": {
       "kind": "no_amount"
      }
@@ -22614,6 +23222,7 @@
      "raw": "小白菜 適量",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -22631,6 +23240,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22651,6 +23261,7 @@
      "raw": "拉麵 1把",
      "grams": null,
      "tfda": "拉麵",
+     "tfda_id": "R2000901",
      "note": {
       "kind": "no_amount"
      }
@@ -22660,6 +23271,7 @@
      "raw": "豆芽菜 適量",
      "grams": null,
      "tfda": "綠豆芽",
+     "tfda_id": "E7700701",
      "note": {
       "kind": "no_amount"
      }
@@ -22677,6 +23289,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22697,6 +23310,7 @@
      "raw": "寬麵 1把",
      "grams": null,
      "tfda": "乾麵條",
+     "tfda_id": "R2000101",
      "note": {
       "kind": "no_amount"
      }
@@ -22706,6 +23320,7 @@
      "raw": "蔥花 適量",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -22723,6 +23338,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22743,6 +23359,7 @@
      "raw": "板條 1把",
      "grams": null,
      "tfda": "米粄條",
+     "tfda_id": "R1100501",
      "note": {
       "kind": "no_amount"
      }
@@ -22752,6 +23369,7 @@
      "raw": "九層塔 適量",
      "grams": null,
      "tfda": "九層塔",
+     "tfda_id": "E2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -22776,6 +23394,7 @@
     "fiber": 1.5,
     "sodium_mg": 505
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22809,6 +23428,7 @@
      "raw": "蔥花 適量",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -22818,6 +23438,7 @@
      "raw": "油蔥酥 適量",
      "grams": null,
      "tfda": "油蔥酥",
+     "tfda_id": "P0200601",
      "note": {
       "kind": "no_amount"
      }
@@ -22853,6 +23474,7 @@
      "raw": "雞粉 少許",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -22870,6 +23492,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -22877,6 +23500,7 @@
      "raw": "陽春麵 1球",
      "grams": null,
      "tfda": "乾麵條",
+     "tfda_id": "R2000101",
      "note": {
       "kind": "no_amount"
      }
@@ -22912,6 +23536,7 @@
      "raw": "蔥末 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -22947,6 +23572,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -22971,6 +23597,7 @@
     "fiber": 1.7,
     "sodium_mg": 1510
    },
+   "added": [],
    "coverage": 0.919,
    "items": [
     {
@@ -23064,6 +23691,7 @@
     "fiber": 3.3,
     "sodium_mg": 1020
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -23242,6 +23870,7 @@
     "fiber": 2.9,
     "sodium_mg": 1193
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -23374,6 +24003,7 @@
     "fiber": 1.8,
     "sodium_mg": 933
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -23511,6 +24141,7 @@
      "raw": "糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -23546,6 +24177,7 @@
      "raw": "米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -23568,6 +24200,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -23577,6 +24210,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -23601,6 +24235,7 @@
     "fiber": 2.4,
     "sodium_mg": 1212
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -23699,6 +24334,7 @@
      "raw": "米酒 適量",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -23734,6 +24370,7 @@
      "raw": "芹菜末 少許",
      "grams": null,
      "tfda": "芹菜",
+     "tfda_id": "E3700202",
      "note": {
       "kind": "no_amount"
      }
@@ -23769,6 +24406,7 @@
      "raw": "雞粉 適量",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -23793,6 +24431,7 @@
     "fiber": 1.9,
     "sodium_mg": 1131
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -23988,6 +24627,7 @@
     "fiber": 2.4,
     "sodium_mg": 1872
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -24021,6 +24661,7 @@
      "raw": "四季豆 5支",
      "grams": null,
      "tfda": "粉豆莢",
+     "tfda_id": "H1000101",
      "note": {
       "kind": "no_amount"
      }
@@ -24082,6 +24723,7 @@
      "raw": "薑絲 少許",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -24236,6 +24878,7 @@
     "fiber": 2.2,
     "sodium_mg": 655
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -24386,6 +25029,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -24462,6 +25106,7 @@
     "fiber": 3.9,
     "sodium_mg": 1788
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -24469,6 +25114,7 @@
      "raw": "細米粉 1/2包",
      "grams": null,
      "tfda": "細米粉",
+     "tfda_id": "R1100301",
      "note": {
       "kind": "no_amount"
      }
@@ -24649,6 +25295,7 @@
     "fiber": 2.6,
     "sodium_mg": 1384
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -24695,6 +25342,7 @@
      "raw": "紅蘿蔔絲 少許",
      "grams": null,
      "tfda": "黃胡蘿蔔",
+     "tfda_id": "E0200201",
      "note": {
       "kind": "no_amount"
      }
@@ -24704,6 +25352,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -24778,6 +25427,7 @@
      "raw": "太白粉水 適量",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -24815,6 +25465,7 @@
     "fiber": 2.2,
     "sodium_mg": 949
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -24835,6 +25486,7 @@
      "raw": "柴魚片 適量",
      "grams": null,
      "tfda": "柴魚片",
+     "tfda_id": "J0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -24883,6 +25535,7 @@
      "raw": "太白粉水 適量",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -24983,6 +25636,7 @@
      "raw": "烏醋 少許",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -24992,6 +25646,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -25001,6 +25656,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -25025,6 +25681,7 @@
     "fiber": 1.1,
     "sodium_mg": 594
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -25084,6 +25741,7 @@
      "raw": "柴魚片 適量",
      "grams": null,
      "tfda": "柴魚片",
+     "tfda_id": "J0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -25145,6 +25803,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -25154,6 +25813,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -25163,6 +25823,7 @@
      "raw": "烏醋 少許",
      "grams": null,
      "tfda": "烏醋",
+     "tfda_id": "P0600701",
      "note": {
       "kind": "no_amount"
      }
@@ -25187,6 +25848,7 @@
     "fiber": 1.0,
     "sodium_mg": 836
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -25289,6 +25951,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -25298,6 +25961,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -25307,6 +25971,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -25331,6 +25996,7 @@
     "fiber": 3.1,
     "sodium_mg": 1739
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -25496,6 +26162,7 @@
     "fiber": 3.7,
     "sodium_mg": 1500
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -25739,6 +26406,7 @@
     "fiber": 3.1,
     "sodium_mg": 1874
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -25891,6 +26559,7 @@
     "fiber": 0.8,
     "sodium_mg": 482
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26027,6 +26696,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 0.0,
    "items": [
     {
@@ -26067,6 +26737,7 @@
     "fiber": 4.2,
     "sodium_mg": 3632
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26126,6 +26797,7 @@
      "raw": "柴魚絲 適量",
      "grams": null,
      "tfda": "柴魚片",
+     "tfda_id": "J0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -26135,6 +26807,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -26217,6 +26890,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26237,6 +26911,7 @@
      "raw": "蔥花 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -26306,6 +26981,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26339,6 +27015,7 @@
      "raw": "芹菜末 適量",
      "grams": null,
      "tfda": "芹菜",
+     "tfda_id": "E3700202",
      "note": {
       "kind": "no_amount"
      }
@@ -26374,6 +27051,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -26383,6 +27061,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -26407,6 +27086,7 @@
     "fiber": 0.2,
     "sodium_mg": 510
    },
+   "added": [],
    "coverage": 0.898,
    "items": [
     {
@@ -26459,6 +27139,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -26496,6 +27177,7 @@
     "fiber": 0.4,
     "sodium_mg": 497
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26555,6 +27237,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -26592,6 +27275,7 @@
     "fiber": 0.6,
     "sodium_mg": 1287
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26599,6 +27283,7 @@
      "raw": "餛飩 5顆",
      "grams": null,
      "tfda": "冷凍豬肉餛飩",
+     "tfda_id": "R2201101",
      "note": {
       "kind": "no_amount"
      }
@@ -26707,6 +27392,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26727,6 +27413,7 @@
      "raw": "清燉豬腳湯 適量",
      "grams": null,
      "tfda": "豬骨湯平均值",
+     "tfda_id": "I03214",
      "note": {
       "kind": "no_amount"
      }
@@ -26749,6 +27436,7 @@
      "raw": "小白菜 適量",
      "grams": null,
      "tfda": "珍珠小白菜",
+     "tfda_id": "E3200901",
      "note": {
       "kind": "no_amount"
      }
@@ -26758,6 +27446,7 @@
      "raw": "蔥末 適量",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -26767,6 +27456,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -26776,6 +27466,7 @@
      "raw": "雞粉 少許",
      "grams": null,
      "tfda": "高湯塊(排骨)",
+     "tfda_id": "P0500101",
      "note": {
       "kind": "no_amount"
      }
@@ -26785,6 +27476,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -26794,6 +27486,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -26818,6 +27511,7 @@
     "fiber": 0.8,
     "sodium_mg": 625
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -26916,6 +27610,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -27003,6 +27698,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -27012,6 +27708,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -27047,6 +27744,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -27056,6 +27754,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -27080,6 +27779,7 @@
     "fiber": 2.7,
     "sodium_mg": 765
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -27262,6 +27962,7 @@
     "fiber": 3.0,
     "sodium_mg": 1506
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -27338,6 +28039,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -27386,6 +28088,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -27395,6 +28098,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -27419,6 +28123,7 @@
     "fiber": 1.3,
     "sodium_mg": 1060
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -27584,6 +28289,7 @@
     "fiber": 1.5,
     "sodium_mg": 1314
    },
+   "added": [],
    "coverage": 0.904,
    "items": [
     {
@@ -27748,6 +28454,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 0.52,
    "items": [
     {
@@ -27832,6 +28539,7 @@
      "raw": "花椒粉 少許",
      "grams": null,
      "tfda": "花椒粉",
+     "tfda_id": "P0100801",
      "note": {
       "kind": "no_amount"
      }
@@ -27849,6 +28557,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -27955,6 +28664,7 @@
     "fiber": 3.2,
     "sodium_mg": 1840
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -28053,6 +28763,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -28062,6 +28773,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -28086,6 +28798,7 @@
     "fiber": 1.9,
     "sodium_mg": 1224
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -28184,6 +28897,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -28193,6 +28907,7 @@
      "raw": "太白粉 少許",
      "grams": null,
      "tfda": "馬鈴薯粉",
+     "tfda_id": "B0720101",
      "note": {
       "kind": "no_amount"
      }
@@ -28202,6 +28917,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -28226,6 +28942,7 @@
     "fiber": 4.0,
     "sodium_mg": 1403
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -28246,6 +28963,7 @@
      "raw": "青江菜 5顆",
      "grams": null,
      "tfda": "青江菜(土植)(3月取樣)",
+     "tfda_id": "E3201202",
      "note": {
       "kind": "no_amount"
      }
@@ -28281,6 +28999,7 @@
      "raw": "薑 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -28296,6 +29015,7 @@
      "raw": "粉絲 1/2把",
      "grams": null,
      "tfda": "冬粉",
+     "tfda_id": "R4600201",
      "note": {
       "kind": "no_amount"
      }
@@ -28372,6 +29092,7 @@
     "fiber": 3.1,
     "sodium_mg": 1202
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -28511,6 +29232,7 @@
     "fiber": 2.6,
     "sodium_mg": 977
    },
+   "added": [],
    "coverage": 0.991,
    "items": [
     {
@@ -28708,6 +29430,7 @@
     "fiber": 13.7,
     "sodium_mg": 5001
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -28873,6 +29596,7 @@
     "fiber": 4.6,
     "sodium_mg": 1282
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -28906,6 +29630,7 @@
      "raw": "炸油 適量",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -29040,6 +29765,7 @@
     "fiber": 1.7,
     "sodium_mg": 1541
    },
+   "added": [],
    "coverage": 0.998,
    "items": [
     {
@@ -29060,6 +29786,7 @@
      "raw": "蛋黃 2個",
      "grams": null,
      "tfda": "雞水煮蛋黃",
+     "tfda_id": "K0111801",
      "note": {
       "kind": "no_amount"
      }
@@ -29187,6 +29914,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 0.981,
    "items": [
     {
@@ -29233,6 +29961,7 @@
      "raw": "青椒丁 適量",
      "grams": null,
      "tfda": "甜椒平均值(青皮)",
+     "tfda_id": "E75001",
      "note": {
       "kind": "no_amount"
      }
@@ -29296,6 +30025,7 @@
      "raw": "白胡椒粉粉 適量",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -29305,6 +30035,7 @@
      "raw": "鹽 適量",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -29342,6 +30073,7 @@
     "fiber": 2.8,
     "sodium_mg": 1045
    },
+   "added": [],
    "coverage": 0.989,
    "items": [
     {
@@ -29388,6 +30120,7 @@
      "raw": "高麗菜絲 適量",
      "grams": null,
      "tfda": "甘藍(圓球形)(2021年取樣)",
+     "tfda_id": "E3000104",
      "note": {
       "kind": "no_amount"
      }
@@ -29397,6 +30130,7 @@
      "raw": "蕃茄片 適量",
      "grams": null,
      "tfda": "紅番茄",
+     "tfda_id": "E7400102",
      "note": {
       "kind": "no_amount"
      }
@@ -29531,6 +30265,7 @@
     "fiber": 4.6,
     "sodium_mg": 1282
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -29564,6 +30299,7 @@
      "raw": "炸油 適量",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -29698,6 +30434,7 @@
     "fiber": 6.4,
     "sodium_mg": 3952
    },
+   "added": [],
    "coverage": 0.886,
    "items": [
     {
@@ -29718,6 +30455,7 @@
      "raw": "炸油 適量",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -29928,6 +30666,7 @@
     "fiber": 4.6,
     "sodium_mg": 1282
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -29961,6 +30700,7 @@
      "raw": "炸油 適量",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -30095,6 +30835,7 @@
     "fiber": 4.6,
     "sodium_mg": 1282
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -30128,6 +30869,7 @@
      "raw": "烤肉醬 適量",
      "grams": null,
      "tfda": "烤肉醬",
+     "tfda_id": "P1002301",
      "note": {
       "kind": "no_amount"
      }
@@ -30137,6 +30879,7 @@
      "raw": "炸油 適量",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -30265,6 +31008,7 @@
     "fiber": 1.6,
     "sodium_mg": 1209
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -30298,6 +31042,7 @@
      "raw": "九層塔 適量",
      "grams": null,
      "tfda": "九層塔",
+     "tfda_id": "E2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -30419,6 +31164,7 @@
     "fiber": 4.6,
     "sodium_mg": 740
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -30439,6 +31185,7 @@
      "raw": "九層塔 適量",
      "grams": null,
      "tfda": "九層塔",
+     "tfda_id": "E2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -30573,6 +31320,7 @@
     "fiber": 0.8,
     "sodium_mg": 398
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -30593,6 +31341,7 @@
      "raw": "地瓜粉 適量",
      "grams": null,
      "tfda": "甘藷粉",
+     "tfda_id": "B0420101",
      "note": {
       "kind": "no_amount"
      }
@@ -30708,6 +31457,7 @@
     "fiber": 7.0,
     "sodium_mg": 1257
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -30864,6 +31614,7 @@
      "raw": "辣椒粉 適量",
      "grams": null,
      "tfda": "辣椒粉",
+     "tfda_id": "P0101801",
      "note": {
       "kind": "no_amount"
      }
@@ -30887,6 +31638,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 0.972,
    "items": [
     {
@@ -30920,6 +31672,7 @@
      "raw": "蛋液 少許",
      "grams": null,
      "tfda": "雞蛋(白殼)",
+     "tfda_id": "K0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -30942,6 +31695,7 @@
      "raw": "蕃薯粉 適量",
      "grams": null,
      "tfda": "甘藷粉",
+     "tfda_id": "B0420101",
      "note": {
       "kind": "no_amount"
      }
@@ -30996,6 +31750,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -31005,6 +31760,7 @@
      "raw": "甘草粉 少許",
      "grams": null,
      "tfda": "甘草粉",
+     "tfda_id": "P0100501",
      "note": {
       "kind": "no_amount"
      }
@@ -31014,6 +31770,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -31051,6 +31808,7 @@
     "fiber": 2.1,
     "sodium_mg": 357
    },
+   "added": [],
    "coverage": 0.99,
    "items": [
     {
@@ -31209,6 +31967,7 @@
     "fiber": 2.1,
     "sodium_mg": 357
    },
+   "added": [],
    "coverage": 0.99,
    "items": [
     {
@@ -31367,6 +32126,7 @@
     "fiber": 1.1,
     "sodium_mg": 1318
    },
+   "added": [],
    "coverage": 0.991,
    "items": [
     {
@@ -31472,6 +32232,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -31492,6 +32253,7 @@
      "raw": "台式泡菜 適量",
      "grams": null,
      "tfda": "台式泡菜",
+     "tfda_id": "R4400101",
      "note": {
       "kind": "no_amount"
      }
@@ -31501,6 +32263,7 @@
      "raw": "蒜泥 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -31536,6 +32299,7 @@
      "raw": "辣椒醬 少許",
      "grams": null,
      "tfda": "辣椒醬",
+     "tfda_id": "P1003201",
      "note": {
       "kind": "no_amount"
      }
@@ -31560,6 +32324,7 @@
     "fiber": 3.3,
     "sodium_mg": 2295
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -31699,6 +32464,7 @@
     "fiber": 3.1,
     "sodium_mg": 4505
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -31758,6 +32524,7 @@
      "raw": "蒜泥 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -31866,6 +32633,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -31886,6 +32654,7 @@
      "raw": "台式泡菜 1小包",
      "grams": null,
      "tfda": "台式泡菜",
+     "tfda_id": "R4400101",
      "note": {
       "kind": "no_amount"
      }
@@ -31975,6 +32744,7 @@
     "fiber": 3.0,
     "sodium_mg": 7
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32072,6 +32842,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -32081,6 +32852,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -32105,6 +32877,7 @@
     "fiber": 4.3,
     "sodium_mg": 2927
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32203,6 +32976,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32266,6 +33040,7 @@
     "fiber": 3.1,
     "sodium_mg": 980
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32338,6 +33113,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32373,6 +33149,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -32397,6 +33174,7 @@
     "fiber": 1.4,
     "sodium_mg": 1181
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32430,6 +33208,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32447,6 +33226,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32454,6 +33234,7 @@
      "raw": "饅頭 2個",
      "grams": null,
      "tfda": "白饅頭",
+     "tfda_id": "R2400201",
      "note": {
       "kind": "no_amount"
      }
@@ -32489,6 +33270,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32498,6 +33280,7 @@
      "raw": "苜蓿芽 適量",
      "grams": null,
      "tfda": "苜蓿芽",
+     "tfda_id": "E7700201",
      "note": {
       "kind": "no_amount"
      }
@@ -32578,15 +33361,16 @@
     "fiber": 9.1,
     "sodium_mg": 19501
    },
-   "servings": 10,
+   "servings": 6,
    "per_serving": {
-    "kcal": 427,
-    "protein": 16.0,
-    "fat": 25.8,
-    "carbs": 31.7,
-    "fiber": 0.9,
-    "sodium_mg": 1950
+    "kcal": 711,
+    "protein": 26.7,
+    "fat": 43.1,
+    "carbs": 52.8,
+    "fiber": 1.5,
+    "sodium_mg": 3250
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32646,6 +33430,7 @@
      "raw": "薑片 3片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -32685,6 +33470,7 @@
      "raw": "酸菜 適量",
      "grams": null,
      "tfda": "酸菜",
+     "tfda_id": "R4401401",
      "note": {
       "kind": "no_amount"
      }
@@ -32707,6 +33493,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32774,15 +33561,16 @@
     "fiber": 2.7,
     "sodium_mg": 1000
    },
-   "servings": 3,
+   "servings": 2,
    "per_serving": {
-    "kcal": 287,
-    "protein": 11.0,
-    "fat": 18.5,
-    "carbs": 18.7,
-    "fiber": 0.9,
-    "sodium_mg": 333
+    "kcal": 431,
+    "protein": 16.6,
+    "fat": 27.8,
+    "carbs": 28.1,
+    "fiber": 1.4,
+    "sodium_mg": 500
    },
+   "added": [],
    "coverage": 0.873,
    "items": [
     {
@@ -32816,6 +33604,7 @@
      "raw": "香菜 1撮",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32863,15 +33652,16 @@
     "fiber": 5.4,
     "sodium_mg": 2444
    },
-   "servings": 3,
+   "servings": 2,
    "per_serving": {
-    "kcal": 137,
-    "protein": 4.5,
-    "fat": 0.8,
-    "carbs": 28.0,
-    "fiber": 1.8,
-    "sodium_mg": 815
+    "kcal": 205,
+    "protein": 6.7,
+    "fat": 1.1,
+    "carbs": 42.1,
+    "fiber": 2.7,
+    "sodium_mg": 1222
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32879,6 +33669,7 @@
      "raw": "滷五花肉片 3片",
      "grams": null,
      "tfda": "豬帶皮腹脇肉",
+     "tfda_id": "I0308201",
      "note": {
       "kind": "no_amount"
      }
@@ -32933,6 +33724,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -32955,6 +33747,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -32972,6 +33765,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -32996,6 +33790,7 @@
      "raw": "滷肉 5片",
      "grams": null,
      "tfda": "肉燥",
+     "tfda_id": "P1000301",
      "note": {
       "kind": "no_amount"
      }
@@ -33005,6 +33800,7 @@
      "raw": "酸菜 適量",
      "grams": null,
      "tfda": "酸菜",
+     "tfda_id": "R4401401",
      "note": {
       "kind": "no_amount"
      }
@@ -33014,6 +33810,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -33023,6 +33820,7 @@
      "raw": "花生粉 適量",
      "grams": null,
      "tfda": "花生粉",
+     "tfda_id": "C1720101",
      "note": {
       "kind": "no_amount"
      }
@@ -33032,6 +33830,7 @@
      "raw": "甜辣醬 少許",
      "grams": null,
      "tfda": "甜辣醬",
+     "tfda_id": "P1002501",
      "note": {
       "kind": "no_amount"
      }
@@ -33049,6 +33848,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33087,6 +33887,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -33111,6 +33912,7 @@
     "fiber": 3.6,
     "sodium_mg": 1612
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33202,6 +34004,7 @@
      "raw": "香菜 適量",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -33269,6 +34072,7 @@
      "raw": "麻油 少許",
      "grams": null,
      "tfda": "黑芝麻油",
+     "tfda_id": "M1500201",
      "note": {
       "kind": "no_amount"
      }
@@ -33304,6 +34108,7 @@
      "raw": "醬油膏 適量",
      "grams": null,
      "tfda": "醬油膏",
+     "tfda_id": "P0700701",
      "note": {
       "kind": "no_amount"
      }
@@ -33328,6 +34133,7 @@
     "fiber": 2.7,
     "sodium_mg": 866
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33428,6 +34234,7 @@
     "fiber": 1.7,
     "sodium_mg": 347
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33499,6 +34306,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33506,6 +34314,7 @@
      "raw": "蔥油餅麵糰 1份",
      "grams": null,
      "tfda": "中筋麵粉",
+     "tfda_id": "A0320301",
      "note": {
       "kind": "no_amount"
      }
@@ -33569,6 +34378,7 @@
     "fiber": 2.7,
     "sodium_mg": 866
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33669,6 +34479,7 @@
     "fiber": 2.7,
     "sodium_mg": 579
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33749,6 +34560,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33756,6 +34568,7 @@
      "raw": "溫水麵糰 1份",
      "grams": null,
      "tfda": "中筋麵粉",
+     "tfda_id": "A0320301",
      "note": {
       "kind": "no_amount"
      }
@@ -33791,6 +34604,7 @@
      "raw": "鹽 適量",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -33815,6 +34629,7 @@
     "fiber": 1.4,
     "sodium_mg": 727
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -33910,6 +34725,7 @@
     "fiber": 2.8,
     "sodium_mg": 580
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34010,6 +34826,7 @@
     "fiber": 1.0,
     "sodium_mg": 55
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34047,6 +34864,7 @@
      "raw": "辣椒醬 適量",
      "grams": null,
      "tfda": "辣椒醬",
+     "tfda_id": "P1003201",
      "note": {
       "kind": "no_amount"
      }
@@ -34084,6 +34902,7 @@
     "fiber": 1.6,
     "sodium_mg": 63
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34171,6 +34990,7 @@
     "fiber": 2.8,
     "sodium_mg": 221
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34191,6 +35011,7 @@
      "raw": "培根片 2片",
      "grams": null,
      "tfda": "培根",
+     "tfda_id": "R5100801",
      "note": {
       "kind": "no_amount"
      }
@@ -34239,6 +35060,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -34263,6 +35085,7 @@
     "fiber": 1.0,
     "sodium_mg": 367
    },
+   "added": [],
    "coverage": 0.935,
    "items": [
     {
@@ -34362,6 +35185,7 @@
     "fiber": 1.5,
     "sodium_mg": 39
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34369,6 +35193,7 @@
      "raw": "鮪魚罐頭 1罐",
      "grams": null,
      "tfda": "鮪魚生魚片",
+     "tfda_id": "J0414601",
      "note": {
       "kind": "no_amount"
      }
@@ -34451,6 +35276,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34471,6 +35297,7 @@
      "raw": "水漬鮪魚罐頭 1罐",
      "grams": null,
      "tfda": "鮪魚生魚片",
+     "tfda_id": "J0414601",
      "note": {
       "kind": "no_amount"
      }
@@ -34493,6 +35320,7 @@
      "raw": "美生菜 2片",
      "grams": null,
      "tfda": "結球萵苣",
+     "tfda_id": "E5300601",
      "note": {
       "kind": "no_amount"
      }
@@ -34543,6 +35371,7 @@
     "fiber": 1.1,
     "sodium_mg": 217
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34589,6 +35418,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -34598,6 +35428,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -34607,6 +35438,7 @@
      "raw": "醬油膏 適量",
      "grams": null,
      "tfda": "醬油膏",
+     "tfda_id": "P0700701",
      "note": {
       "kind": "no_amount"
      }
@@ -34624,6 +35456,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34665,6 +35498,7 @@
     "fiber": 1.6,
     "sodium_mg": 1783
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34797,6 +35631,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 0.0,
    "items": [
     {
@@ -34825,6 +35660,7 @@
     "fiber": 1.6,
     "sodium_mg": 1786
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -34871,6 +35707,7 @@
      "raw": "沙拉油 少許",
      "grams": null,
      "tfda": "大豆油",
+     "tfda_id": "M1100101",
      "note": {
       "kind": "no_amount"
      }
@@ -35012,6 +35849,7 @@
     "fiber": 1.5,
     "sodium_mg": 1578
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -35149,6 +35987,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -35186,6 +36025,7 @@
     "fiber": 2.0,
     "sodium_mg": 508
    },
+   "added": [],
    "coverage": 0.969,
    "items": [
     {
@@ -35225,6 +36065,7 @@
      "raw": "薑 1塊",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -35301,6 +36142,7 @@
     "fiber": 1.5,
     "sodium_mg": 586
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -35373,6 +36215,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -35382,6 +36225,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -35419,6 +36263,7 @@
     "fiber": 1.4,
     "sodium_mg": 458
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -35504,6 +36349,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -35513,6 +36359,7 @@
      "raw": "白胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -35615,6 +36462,7 @@
     "fiber": 1.7,
     "sodium_mg": 212
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -35715,6 +36563,7 @@
     "fiber": 4.2,
     "sodium_mg": 1937
    },
+   "added": [],
    "coverage": 0.935,
    "items": [
     {
@@ -35847,6 +36696,7 @@
     "fiber": 1.1,
     "sodium_mg": 1326
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -35893,6 +36743,7 @@
      "raw": "薑 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -35902,6 +36753,7 @@
      "raw": "香菜 少許",
      "grams": null,
      "tfda": "芫荽",
+     "tfda_id": "E4000101",
      "note": {
       "kind": "no_amount"
      }
@@ -35989,6 +36841,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -36032,6 +36885,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36065,6 +36919,7 @@
      "raw": "白飯 適量",
      "grams": null,
      "tfda": "白飯",
+     "tfda_id": "A0550601",
      "note": {
       "kind": "no_amount"
      }
@@ -36074,6 +36929,7 @@
      "raw": "熟白芝麻 適量",
      "grams": null,
      "tfda": "白芝麻(熟)",
+     "tfda_id": "C1610101",
      "note": {
       "kind": "no_amount"
      }
@@ -36083,6 +36939,7 @@
      "raw": "海苔 適量",
      "grams": null,
      "tfda": "熟紫菜",
+     "tfda_id": "F0210102",
      "note": {
       "kind": "no_amount"
      }
@@ -36100,6 +36957,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 0.0,
    "items": [
     {
@@ -36107,6 +36965,7 @@
      "raw": "里肌肉 3條",
      "grams": null,
      "tfda": "豬大里肌",
+     "tfda_id": "I0304101",
      "note": {
       "kind": "no_amount"
      }
@@ -36116,6 +36975,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -36125,6 +36985,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -36134,6 +36995,7 @@
      "raw": "低筋麵粉 適量",
      "grams": null,
      "tfda": "低筋麵粉",
+     "tfda_id": "A0320202",
      "note": {
       "kind": "no_amount"
      }
@@ -36143,6 +37005,7 @@
      "raw": "蛋液 適量",
      "grams": null,
      "tfda": "雞蛋(白殼)",
+     "tfda_id": "K0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -36152,6 +37015,7 @@
      "raw": "麵包粉 適量",
      "grams": null,
      "tfda": "麵包粉",
+     "tfda_id": "P1500501",
      "note": {
       "kind": "no_amount"
      }
@@ -36161,6 +37025,7 @@
      "raw": "白飯 適量",
      "grams": null,
      "tfda": "白飯",
+     "tfda_id": "A0550601",
      "note": {
       "kind": "no_amount"
      }
@@ -36170,6 +37035,7 @@
      "raw": "海苔 3片",
      "grams": null,
      "tfda": "熟紫菜",
+     "tfda_id": "F0210102",
      "note": {
       "kind": "no_amount"
      }
@@ -36194,6 +37060,7 @@
     "fiber": 1.0,
     "sodium_mg": 884
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36218,6 +37085,7 @@
      "raw": "里肌肉片 2片",
      "grams": null,
      "tfda": "豬大里肌",
+     "tfda_id": "I0304101",
      "note": {
       "kind": "no_amount"
      }
@@ -36292,6 +37160,7 @@
      "raw": "薑 2片",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -36355,6 +37224,7 @@
     "fiber": 2.9,
     "sodium_mg": 1209
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36492,6 +37362,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -36516,6 +37387,7 @@
     "fiber": 1.1,
     "sodium_mg": 505
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36590,6 +37462,7 @@
     "fiber": 0.8,
     "sodium_mg": 185
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36610,6 +37483,7 @@
      "raw": "蒜末 少許",
      "grams": null,
      "tfda": "大蒜",
+     "tfda_id": "E2100101",
      "note": {
       "kind": "no_amount"
      }
@@ -36619,6 +37493,7 @@
      "raw": "薑末 少許",
      "grams": null,
      "tfda": "老薑",
+     "tfda_id": "E1900103",
      "note": {
       "kind": "no_amount"
      }
@@ -36628,6 +37503,7 @@
      "raw": "蔥末 少許",
      "grams": null,
      "tfda": "日本甜蔥",
+     "tfda_id": "E2300103",
      "note": {
       "kind": "no_amount"
      }
@@ -36650,6 +37526,7 @@
      "raw": "醬油 少許",
      "grams": null,
      "tfda": "醬油",
+     "tfda_id": "P0700101",
      "note": {
       "kind": "no_amount"
      }
@@ -36659,6 +37536,7 @@
      "raw": "米酒 少許",
      "grams": null,
      "tfda": "陳年紹興酒",
+     "tfda_id": "R9900201",
      "note": {
       "kind": "no_amount"
      }
@@ -36668,6 +37546,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -36677,6 +37556,7 @@
      "raw": "鹽 少許",
      "grams": null,
      "tfda": "岩鹽",
+     "tfda_id": "P0300101",
      "note": {
       "kind": "no_amount"
      }
@@ -36701,6 +37581,7 @@
     "fiber": 14.5,
     "sodium_mg": 12
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36721,6 +37602,7 @@
      "raw": "白糖 適量",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -36745,6 +37627,7 @@
     "fiber": 8.2,
     "sodium_mg": 7
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36765,6 +37648,7 @@
      "raw": "白砂糖 適量",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -36789,6 +37673,7 @@
     "fiber": 7.2,
     "sodium_mg": 6
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36809,6 +37694,7 @@
      "raw": "糖 適量",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -36833,6 +37719,7 @@
     "fiber": 6.2,
     "sodium_mg": 5
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36868,6 +37755,7 @@
     "fiber": 15.1,
     "sodium_mg": 4744
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -36940,6 +37828,7 @@
      "raw": "糖 少許",
      "grams": null,
      "tfda": "方糖",
+     "tfda_id": "N0100101",
      "note": {
       "kind": "no_amount"
      }
@@ -36975,6 +37864,7 @@
      "raw": "醬油 少許",
      "grams": null,
      "tfda": "醬油",
+     "tfda_id": "P0700101",
      "note": {
       "kind": "no_amount"
      }
@@ -36999,6 +37889,7 @@
     "fiber": 2.9,
     "sodium_mg": 3
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37060,6 +37951,7 @@
     "fiber": 6.2,
     "sodium_mg": 83
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37160,6 +38052,7 @@
     "fiber": 17.5,
     "sodium_mg": 2
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37208,6 +38101,7 @@
     "fiber": 1.5,
     "sodium_mg": 3
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37245,6 +38139,7 @@
      "raw": "白芝麻 適量",
      "grams": null,
      "tfda": "白芝麻(熟)",
+     "tfda_id": "C1610101",
      "note": {
       "kind": "no_amount"
      }
@@ -37269,6 +38164,7 @@
     "fiber": 1.9,
     "sodium_mg": 461
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37317,6 +38213,7 @@
     "fiber": 2.2,
     "sodium_mg": 576
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37395,6 +38292,7 @@
     "fiber": 2.2,
     "sodium_mg": 494
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37443,6 +38341,7 @@
     "fiber": 1.4,
     "sodium_mg": 1539
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37523,6 +38422,7 @@
     "fiber": 1.1,
     "sodium_mg": 1865
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37629,6 +38529,7 @@
     "fiber": 2.1,
     "sodium_mg": 249
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37653,6 +38554,7 @@
      "raw": "白芝麻 適量",
      "grams": null,
      "tfda": "白芝麻(熟)",
+     "tfda_id": "C1610101",
      "note": {
       "kind": "no_amount"
      }
@@ -37729,6 +38631,7 @@
     "fiber": 2.3,
     "sodium_mg": 718
    },
+   "added": [],
    "coverage": 0.994,
    "items": [
     {
@@ -37832,6 +38735,7 @@
      "raw": "青醬 適量",
      "grams": null,
      "tfda": "青醬",
+     "tfda_id": "P1001201",
      "note": {
       "kind": "no_amount"
      }
@@ -37841,6 +38745,7 @@
      "raw": "橄欖油 適量",
      "grams": null,
      "tfda": "橄欖油",
+     "tfda_id": "M2700101",
      "note": {
       "kind": "no_amount"
      }
@@ -37858,6 +38763,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37897,6 +38803,7 @@
      "raw": "牛奶 適量",
      "grams": null,
      "tfda": "中脂調味乳(鈣強化)",
+     "tfda_id": "L0124401",
      "note": {
       "kind": "no_amount"
      }
@@ -37914,6 +38821,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -37967,6 +38875,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38034,6 +38943,7 @@
     "fiber": 0.1,
     "sodium_mg": 39
    },
+   "added": [],
    "coverage": 0.839,
    "items": [
     {
@@ -38100,6 +39010,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38158,15 +39069,16 @@
     "fiber": 2.7,
     "sodium_mg": 1775
    },
-   "servings": 12,
+   "servings": 2,
    "per_serving": {
-    "kcal": 7,
-    "protein": 0.3,
-    "fat": 0.0,
-    "carbs": 1.5,
-    "fiber": 0.2,
-    "sodium_mg": 148
+    "kcal": 43,
+    "protein": 2.0,
+    "fat": 0.2,
+    "carbs": 9.0,
+    "fiber": 1.4,
+    "sodium_mg": 888
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38206,15 +39118,16 @@
     "fiber": 5.1,
     "sodium_mg": 12
    },
-   "servings": 12,
+   "servings": 2,
    "per_serving": {
-    "kcal": 3,
-    "protein": 0.4,
-    "fat": 0.0,
-    "carbs": 0.4,
-    "fiber": 0.4,
-    "sodium_mg": 1
+    "kcal": 16,
+    "protein": 2.2,
+    "fat": 0.1,
+    "carbs": 2.5,
+    "fiber": 2.5,
+    "sodium_mg": 6
    },
+   "added": [],
    "coverage": 0.87,
    "items": [
     {
@@ -38247,15 +39160,16 @@
     "fiber": 7.0,
     "sodium_mg": 1377
    },
-   "servings": 12,
+   "servings": 2,
    "per_serving": {
-    "kcal": 19,
-    "protein": 1.7,
-    "fat": 0.7,
-    "carbs": 1.8,
-    "fiber": 0.6,
-    "sodium_mg": 115
+    "kcal": 115,
+    "protein": 10.0,
+    "fat": 4.1,
+    "carbs": 10.7,
+    "fiber": 3.5,
+    "sodium_mg": 688
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38334,15 +39248,16 @@
     "fiber": 2.4,
     "sodium_mg": 529
    },
-   "servings": 10,
+   "servings": 1,
    "per_serving": {
-    "kcal": 20,
-    "protein": 0.7,
-    "fat": 1.7,
-    "carbs": 0.6,
-    "fiber": 0.2,
-    "sodium_mg": 53
+    "kcal": 205,
+    "protein": 6.7,
+    "fat": 17.3,
+    "carbs": 6.3,
+    "fiber": 2.4,
+    "sodium_mg": 529
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38391,6 +39306,7 @@
     "fiber": 0.0,
     "sodium_mg": 221
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38439,6 +39355,7 @@
     "fiber": 0.0,
     "sodium_mg": 393
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38513,6 +39430,7 @@
     "fiber": 0.0,
     "sodium_mg": 1023
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38565,6 +39483,7 @@
     "fiber": 0.1,
     "sodium_mg": 498
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38676,6 +39595,7 @@
      "raw": "五香粉 少許",
      "grams": null,
      "tfda": "五香粉",
+     "tfda_id": "P0100401",
      "note": {
       "kind": "no_amount"
      }
@@ -38700,6 +39620,7 @@
     "fiber": 0.0,
     "sodium_mg": 612
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -38733,6 +39654,7 @@
      "raw": "油蔥酥 適量",
      "grams": null,
      "tfda": "油蔥酥",
+     "tfda_id": "P0200601",
      "note": {
       "kind": "no_amount"
      }
@@ -38781,6 +39703,7 @@
      "raw": "胡椒粉 少許",
      "grams": null,
      "tfda": "白胡椒粉",
+     "tfda_id": "P0101101",
      "note": {
       "kind": "no_amount"
      }
@@ -38805,6 +39728,7 @@
     "fiber": 0.2,
     "sodium_mg": 2050
    },
+   "added": [],
    "coverage": 0.983,
    "items": [
     {
@@ -38956,6 +39880,7 @@
     "fiber": 0.2,
     "sodium_mg": 2970
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -39086,6 +40011,7 @@
     "fiber": 0.0,
     "sodium_mg": 3044
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -39173,6 +40099,7 @@
     "fiber": 1.5,
     "sodium_mg": 2725
    },
+   "added": [],
    "coverage": 0.929,
    "items": [
     {
@@ -39180,6 +40107,7 @@
      "raw": "嫩豆腐 1/2盒",
      "grams": null,
      "tfda": "傳統豆腐",
+     "tfda_id": "R4700901",
      "note": {
       "kind": "no_amount"
      }
@@ -39320,6 +40248,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -39353,6 +40282,7 @@
      "raw": "蝦米 數隻",
      "grams": null,
      "tfda": "蝦米",
+     "tfda_id": "J2300201",
      "note": {
       "kind": "no_amount"
      }
@@ -39362,6 +40292,7 @@
      "raw": "酸菜 1/4個",
      "grams": null,
      "tfda": "酸菜",
+     "tfda_id": "R4401401",
      "note": {
       "kind": "no_amount"
      }
@@ -39384,6 +40315,7 @@
      "raw": "白醬油 少許",
      "grams": null,
      "tfda": "淡色醬油",
+     "tfda_id": "P0700401",
      "note": {
       "kind": "no_amount"
      }
@@ -39393,6 +40325,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -39423,6 +40356,7 @@
     "fiber": 0.4,
     "sodium_mg": 2013
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -39430,6 +40364,7 @@
      "raw": "嫩豆腐 1盒",
      "grams": null,
      "tfda": "傳統豆腐",
+     "tfda_id": "R4700901",
      "note": {
       "kind": "no_amount"
      }
@@ -39465,6 +40400,7 @@
      "raw": "柴魚片 適量",
      "grams": null,
      "tfda": "柴魚片",
+     "tfda_id": "J0800401",
      "note": {
       "kind": "no_amount"
      }
@@ -39513,6 +40449,7 @@
      "raw": "香油 少許",
      "grams": null,
      "tfda": "香油",
+     "tfda_id": "P0900201",
      "note": {
       "kind": "no_amount"
      }
@@ -39537,6 +40474,7 @@
     "fiber": 0.9,
     "sodium_mg": 780
    },
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -39636,6 +40574,7 @@
    },
    "servings": null,
    "per_serving": null,
+   "added": [],
    "coverage": 1.0,
    "items": [
     {
@@ -39643,6 +40582,7 @@
      "raw": "青椒 2個",
      "grams": null,
      "tfda": "甜椒平均值(青皮)",
+     "tfda_id": "E75001",
      "note": {
       "kind": "no_amount"
      }
@@ -39652,6 +40592,7 @@
      "raw": "嫩豆腐 1盒",
      "grams": null,
      "tfda": "傳統豆腐",
+     "tfda_id": "R4700901",
      "note": {
       "kind": "no_amount"
      }
@@ -39687,6 +40628,7 @@
      "raw": "醬油膏 適量",
      "grams": null,
      "tfda": "醬油膏",
+     "tfda_id": "P0700701",
      "note": {
       "kind": "no_amount"
      }
@@ -39696,6 +40638,7 @@
      "raw": "辣椒 適量",
      "grams": null,
      "tfda": "糯米椒",
+     "tfda_id": "E7500503",
      "note": {
       "kind": "no_amount"
      }

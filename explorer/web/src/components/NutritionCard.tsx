@@ -56,6 +56,7 @@ export function NutritionCard({ recipe }: { recipe: Recipe }) {
   const own = recipe.serving.source === 'recipe'
   const sold = recipe.nutrition.dish_serving
   const whole = own && view === 'all'
+  const added = own && !whole ? recipe.nutrition.added : []
   const shown: Nutrients = whole
     ? recipe.nutrition.recipe_total
     : recipe.serving
@@ -92,6 +93,7 @@ export function NutritionCard({ recipe }: { recipe: Recipe }) {
         {own ? t.dish.basisRecipe : t.dish.basisDish}
         {lang === 'zh' ? '。' : '. '}
         {!own && `${t.dish.servingOf(sold.grams)}${lang === 'zh' ? '。' : '.'}`}
+        {added.map((item) => `${t.dish.withStaple(lang === 'en' ? item.name.toLowerCase() : item.tfda, item.grams)}${lang === 'zh' ? '。' : '.'}`)}
       </p>
 
       <details className="group mt-4 border-t border-line pt-4">
@@ -103,6 +105,15 @@ export function NutritionCard({ recipe }: { recipe: Recipe }) {
           {own ? t.dish.howBody(Math.round(recipe.nutrition.coverage * 100)) : t.dish.howDish}
         </p>
         <ul className="mt-3 divide-y divide-line text-[13px]">
+          {added.map((item) => (
+            <li key={item.tfda} className="flex items-baseline justify-between gap-4 py-2">
+              <span className="min-w-0">
+                {lang === 'en' ? item.name : item.tfda}
+                <span className="block text-[12px] text-ink-2">{t.dish.addedPerServing(item.grams)}</span>
+              </span>
+              <span className="shrink-0 text-right tabular">{item.kcal} kcal</span>
+            </li>
+          ))}
           {own
             ? recipe.ingredients.filter((line) => line.role !== 'tool').map((line, i) => {
                 const item = line.nutrition

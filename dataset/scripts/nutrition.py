@@ -3,8 +3,9 @@
 
 Each ingredient line with grams (part 2) is counted as a TFDA food: by exact TFDA name or alias, else through
 dataset/ingredient_tfda.json. Its nutrients are the food's per-100 g values times the grams. The recipe's total
-is divided by its estimated servings to give a serving. Deep-frying oil (a line of more than 150 g of oil) is
-counted at 10%, roughly what the food absorbs.
+is divided by its estimated servings to give a serving. A recipe for the topping only (滷肉飯's braised pork) gets
+the rice or noodles of the dish as sold added to each serving. Deep-frying oil (a line of more than 150 g of oil)
+is counted at 10%, roughly what the food absorbs.
 
 Every recipe keeps its coverage: the share of its ingredient grams (water and tools left out) that could be
 counted. Lines with no amount (少許, 適量) are listed but add nothing; they are mostly seasonings.
@@ -32,6 +33,17 @@ FRYING_OIL_ABSORBED = 0.10
 
 def rounded(values: dict, digits: int = 1) -> dict:
     return {key: round(value) if key in ("kcal", "sodium_mg") else round(value, digits) for key, value in values.items()}
+
+
+def as_sold(items: list[dict]) -> dict:
+    """Nutrients of items of a serving as sold (dish-nutrition.json), added up."""
+    values = {key: sum(item[key] for item in items) for key in ("protein", "fat", "carbs", "fiber")}
+    return {"kcal": sum(item["calories"] for item in items), **values,
+            "sodium_mg": sum(item["micros"].get("sodium_mg", 0) for item in items)}
+
+
+def listed(items: list[dict]) -> list[dict]:
+    return [{"name": item["name"], "tfda": item["tfdaName"], "grams": item["grams"], "kcal": item["calories"]} for item in items]
 
 
 def main() -> int:
@@ -68,6 +80,7 @@ def main() -> int:
         return None
 
     recipes = json.loads((ROOT / "processed/recipes.json").read_text())
+    sold = {dish["id"]: dish["items"] for dish in json.loads(DISH_NUTRITION.read_text())["dishes"]}
     out_recipes = {}
     coverages, unmatched_grams = [], {}
     for recipe in recipes:
@@ -87,7 +100,7 @@ def main() -> int:
                 continue
             food, factor = found
             if not grams:
-                items.append({"name": line["name"], "raw": line["raw"], "grams": None, "tfda": food["name"], "note": {"kind": "no_amount"}})
+                items.append({"name": line["name"], "raw": line["raw"], "grams": None, "tfda": food["name"], "tfda_id": food["id"], "note": {"kind": "no_amount"}})
                 continue
             counted = grams * factor
             note = None
@@ -107,30 +120,21 @@ def main() -> int:
             items.append(item)
         coverage = counted_grams / food_grams if food_grams else 0.0
         coverages.append(coverage)
-        servings = (recipe.get("servings") or {}).get("value")
+        info = recipe.get("servings") or {}
+        servings = info.get("value")
+        added = [item for item in sold[recipe["dish"]] if item["name"] in info.get("left_out", [])]
+        staple = as_sold(added)
         out_recipes[recipe["id"]] = {
             "total": rounded(total),
             "servings": servings,
-            "per_serving": rounded({key: value / servings for key, value in total.items()}) if servings else None,
+            "per_serving": rounded({key: value / servings + staple[key] for key, value in total.items()}) if servings else None,
+            "added": listed(added),
             "coverage": round(coverage, 3),
             "items": items,
         }
 
-    dishes = {}
-    for dish in json.loads(DISH_NUTRITION.read_text())["dishes"]:
-        values = dict.fromkeys(("kcal", "protein", "fat", "carbs", "fiber", "sodium_mg"), 0.0)
-        for item in dish["items"]:
-            values["kcal"] += item["calories"]
-            values["protein"] += item["protein"]
-            values["fat"] += item["fat"]
-            values["carbs"] += item["carbs"]
-            values["fiber"] += item["fiber"]
-            values["sodium_mg"] += item["micros"].get("sodium_mg", 0)
-        dishes[dish["id"]] = {
-            "serving": rounded(values),
-            "grams": sum(item["grams"] for item in dish["items"]),
-            "items": [{"name": item["name"], "tfda": item["tfdaName"], "grams": item["grams"], "kcal": item["calories"]} for item in dish["items"]],
-        }
+    dishes = {dish: {"serving": rounded(as_sold(items)), "grams": sum(item["grams"] for item in items), "items": listed(items)}
+              for dish, items in sold.items()}
 
     OUT.write_text(json.dumps({
         "about": "Per recipe: TFDA nutrition of its ingredients (total, per estimated serving, coverage by grams). "

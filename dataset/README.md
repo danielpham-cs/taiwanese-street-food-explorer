@@ -79,9 +79,9 @@ dishes with the TFDA foods in a serving as sold (`dishes-src.json`), and that se
 | | Before | After |
 | --- | --- | --- |
 | Ingredient lines | 3,039 free text | 3,039 parsed: name, quantity, unit, grams, role, English name |
-| Lines with grams | – | 2,452 (81%); the other 444 say 少許 / 適量, or count pieces with no known weight |
-| Distinct ingredient names | 685 | 438 |
-| Servings | none | estimated for 243 of 303 recipes (median 3) |
+| Lines with grams | – | 2,456 (81%); 444 give no amount (少許, 適量), the rest mostly count pieces with no known weight |
+| Distinct ingredient names | 685 | 435 |
+| Servings | none | estimated for 249 of 303 recipes (median 3) |
 | Cooking time | none | estimated for all (median 31 min), waiting time apart |
 | Photos | WebP, various sizes | RGB JPEG, longest side 512 px, perceptual hash (no photo used twice) |
 
@@ -108,7 +108,7 @@ dishes with the TFDA foods in a serving as sold (`dishes-src.json`), and that se
 **Images:** opened and checked, made RGB, longest side 512 px (CLIP crops 224 px itself), JPEG; an 8×8 average hash
 finds a photo used for two recipes (none here).
 
-Limits: the estimates are rough (gram weights of pieces and cups are typical values, not measured); 60 recipes
+Limits: the estimates are rough (gram weights of pieces and cups are typical values, not measured); 54 recipes
 have no servings estimate because too few of their main ingredients have amounts.
 
 ## Part 3: CLIP representation (`embeddings/`)
@@ -130,9 +130,9 @@ First comparison (303 photos):
 
 | | CLIP (English) | Chinese-CLIP |
 | --- | --- | --- |
-| Photo → its own recipe's text, R@1 | 0.165 | **0.277** |
-| R@5 | 0.525 | **0.729** |
-| R@10 | 0.716 | **0.878** |
+| Photo → its own recipe's text, R@1 | 0.165 | **0.287** |
+| R@5 | 0.528 | **0.739** |
+| R@10 | 0.719 | **0.875** |
 | Photo → dish name, zero-shot over 52 dishes, top-1 | 0.548 | **0.749** |
 | top-5 | 0.828 | **0.941** |
 
@@ -147,13 +147,15 @@ composition database (`source/tfda-foods.json`, 2,213 foods): by exact TFDA name
 names), else through the hand-made table `ingredient_tfda.json` (172 names: 五花肉 → 豬帶皮腹脇肉, 糖 → 方糖,
 doughs as 62% flour, cooked sticky rice as 45% raw rice…; water, ice, bones and tools count as nothing).
 Nutrients are the food's per-100 g values times the grams; the recipe total ÷ its estimated servings gives a
-serving. Deep-frying oil (a line of more than 150 g of oil) is counted at 10%, roughly what the food absorbs.
+serving. A recipe for the topping only (21 of them: 滷肉飯's pork, a bento's chicken leg) gets the rice of the dish
+as sold added to each serving, and the page says so. Deep-frying oil (a line of more than 150 g of oil) is counted
+at 10%, roughly what the food absorbs.
 
 | | |
 | --- | --- |
 | Recipes with ≥ 80% of ingredient grams counted | 296 of 303 (median 100%) |
-| Recipes with a per-serving value | 246 (the ones with a servings estimate) |
-| kcal per serving, median | 382 |
+| Recipes with a per-serving value | 249 (the ones with a servings estimate) |
+| kcal per serving, median | 423 |
 
 Each dish also has its serving as sold (TFDA per ingredient, `source/dishes-src.json`). The site
 shows the recipe's own serving when it has servings and ≥ 80% coverage, else the dish's serving. Limits: lines with no amount (少許, 適量) add nothing; brand sauces (牛頭牌燒烤醬)

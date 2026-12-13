@@ -8,6 +8,15 @@
     <meta name="description" content="用文字或照片搜尋台灣小吃的做法與熱量 · Search Taiwanese street food by text or photo" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>台灣小吃探索 · Taiwanese Street Food Explorer</title>
+    <!-- Light or dark before the first paint: the visitor's saved choice, else the system setting. -->
+    <script>
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('theme') } catch (e) {}
+        var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

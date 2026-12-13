@@ -19,7 +19,6 @@ export type Card = {
   servings: number | null
   serving: Serving
   main_ingredients: Name[]
-  dish_kcal: number
   dish_recipes: number
 }
 
@@ -81,10 +80,12 @@ export type DishCard = {
 
 export type Meta = { recipes: number; dishes: DishCard[]; ingredients: Name[] }
 
+export type SoldItem = { name: string; tfda: string; grams: number; kcal: number }
+
 export type DishServing = {
   serving: Nutrients
   grams: number
-  items: { name: string; tfda: string; grams: number; kcal: number }[]
+  items: SoldItem[]
 }
 
 export type Dish = DishCard & { names: string[]; serving: DishServing; recipe_list: Card[] }
@@ -115,6 +116,7 @@ export type Recipe = Card & {
     recipe_per_serving: Nutrients | null
     servings: number | null
     coverage: number
+    added: SoldItem[] // per serving: the rice a topping-only recipe leaves out
     dish_serving: DishServing
   }
   similar: (Card & { similarity: number })[]

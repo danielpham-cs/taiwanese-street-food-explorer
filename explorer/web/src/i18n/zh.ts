@@ -8,6 +8,7 @@ export const zh = {
   pageTitle: (page?: string) => (page ? `${page} · 台灣小吃探索` : '台灣小吃探索 · Taiwanese Street Food Explorer'),
   nav: { search: '搜尋', fridge: '冰箱', menu: '主選單' },
   lang: { label: '語言', zh: '中', en: 'EN' },
+  theme: { toLight: '切換到淺色模式', toDark: '切換到深色模式' },
 
   hero: {
     title: '今天想吃什麼？',
@@ -153,6 +154,7 @@ export const zh = {
     servingOf: (g: number) => `一份約 ${g} g`,
     basisRecipe: '依這份食譜的食材估算',
     basisDish: '這份食譜沒有足夠的份量資料，改用店家一份的估算',
+    withStaple: (food: string, g: number) => `食譜只做配料，每份已加上 ${g} g ${food}`,
     nutrients: { kcal: '熱量', protein: '蛋白質', fat: '脂肪', carbs: '碳水化合物' },
     energyFrom: '熱量來自',
     how: '怎麼算出來的？',
@@ -161,6 +163,7 @@ export const zh = {
     countedAs: (name: string) => `以「${name}」計算`,
     notCounted: '份量未標示，沒有計入',
     partly: (pct: number) => `只算吃進去的 ${pct}%`,
+    addedPerServing: (g: number) => `食譜沒有列出，每份加上 ${g} g`,
     similar: '看起來很像的料理', similarSub: '用這張照片找外觀最接近的其他小吃',
     searchLike: '用這張照片搜尋',
     error: '這道料理載入失敗。',

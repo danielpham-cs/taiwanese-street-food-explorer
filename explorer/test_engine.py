@@ -1,0 +1,185 @@
+"""Tests for what the search does besides CLIP: reading limits from a sentence, leaving ingredients out, and the
+numbers per serving. They need the processed dataset but no model.
+
+Run from the repository root: dataset/.venv/bin/python -m unittest explorer.test_engine
+"""
+import re
+import unittest
+
+from .engine import Engine
+
+engine = Engine()
+
+
+def read(text: str) -> dict:
+    """The limits, boosts and exclusions read from a sentence, without the ones that are not there."""
+    parsed = engine.parse(text)
+    return {key: value for key, value in vars(parsed).items() if value and key != "clip_text"}
+
+
+def passing(*excluded: str) -> list[dict]:
+    """The recipes left when these ingredients are ruled out."""
+    return [recipe for i, recipe in enumerate(engine.recipes) if engine.passes(i, {}, list(excluded), [])[0]]
+
+
+class ReadingASentence(unittest.TestCase):
+    def check(self, cases: dict[str, dict]) -> None:
+        for text, expected in cases.items():
+            with self.subTest(text):
+                self.assertEqual(read(text), expected)
+
+    def test_the_assignments_own_sentences(self):
+        self.check({
+            "外皮酥脆、裡面有蚵仔和雞蛋的台灣小吃。": {"ingredients": ["蚵仔", "雞蛋"]},
+            "希望找一道有雞肉、蔬菜，且熱量不要太高的料理。": {"groups": ["chicken", "vegetable"], "max_kcal": 450},
+            "我想找一道適合兩個人吃、含有海鮮，而且製作時間不超過 30 分鐘的台灣料理。": {"max_minutes": 30, "people": 2, "seafood": True},
+        })
+
+    def test_time(self):
+        self.check({
+            "a seafood dish for two people that takes no more than 30 minutes": {"max_minutes": 30, "people": 2, "seafood": True},
+            "at most 45 minutes": {"max_minutes": 45},
+            "less than an hour": {"max_minutes": 60},
+            "半小時內": {"max_minutes": 30},
+            "一個半小時以內": {"max_minutes": 90},
+            "1 小時 30 分以內": {"max_minutes": 90},
+            "三十五分鐘內": {"max_minutes": 35},
+            "快速的早餐": {"max_minutes": 30, "category": "breakfast"},
+        })
+
+    def test_at_least_is_not_at_most(self):
+        self.check({"30 分鐘以上": {}, "製作時間超過 60 分鐘": {}, "500 大卡以上": {}, "蛋白質不超過 10 克": {}})
+
+    def test_calories_and_protein(self):
+        self.check({
+            "500 大卡以下的麵": {"groups": ["noodle"], "max_kcal": 500},
+            "熱量低於 500 大卡": {"max_kcal": 500},
+            "每份不超過五百大卡": {"max_kcal": 500},
+            "熱量 400 以下": {"max_kcal": 400},
+            "soup under 400 calories": {"max_kcal": 400},
+            "蛋白質 30 克以上": {"min_protein": 30},
+            "at least 30 g of protein": {"min_protein": 30},
+        })
+
+    def test_words_inside_other_words(self):
+        self.check({
+            "十分酥脆的小吃": {},
+            "Taiwanese breakfast": {"category": "breakfast"},
+            "fast food": {},
+            "slightly sweet, a delight": {},
+            "low price eggplant": {},
+            "一道好吃的菜": {},
+            "晚飯": {},
+        })
+
+    def test_questions_rule_nothing_out(self):
+        self.check({"有沒有雞肉料理？": {"groups": ["chicken"]}, "要不要加蛋": {"groups": ["egg"]}})
+
+    def test_exclusions(self):
+        self.check({
+            "沒有豬肉的便當": {"category": "bento", "exclude": ["豬肉"]},
+            "不吃牛肉、豬肉的麵": {"groups": ["noodle"], "exclude": ["牛肉", "豬肉"]},
+            "不要花生和香菜的刈包": {"ingredients": ["刈包"], "exclude": ["花生", "香菜"]},
+            "不要香菜、蔥花很多的煎餅": {"exclude": ["香菜"]},
+            "不要香菜但要花生": {"ingredients": ["花生"], "exclude": ["香菜"]},
+            "noodles without pork, beef or shrimp": {"groups": ["noodle"], "exclude": ["pork", "beef", "shrimp"]},
+            "without pork, egg fried rice": {"groups": ["egg", "rice"], "exclude": ["pork"]},
+            "no soy sauce": {"exclude": ["soy sauce"]},
+        })
+
+    def test_other_ways_to_say_no(self):
+        self.check({
+            "不愛吃香菜": {"exclude": ["香菜"]},
+            "不太喜歡豬肉": {"exclude": ["豬肉"]},
+            "不辣的麵": {"groups": ["noodle"], "exclude": ["辣"]},
+            "除了牛肉以外的麵": {"groups": ["noodle"], "exclude": ["牛肉"]},
+            "除了牛肉，還要豬肉": {"ingredients": ["牛肉", "豬肉"]},  # beef as well as pork
+            "不要牛肉麵": {"exclude": ["牛肉麵"]},
+            "I don't want to eat beef": {"exclude": ["beef"]},
+            "noodles except beef": {"groups": ["noodle"], "exclude": ["beef"]},
+            "non-spicy noodles": {"groups": ["noodle"], "exclude": ["spicy"]},
+            "no fried chicken": {"exclude": ["chicken"]},
+            "no pork, beef noodle soup": {"groups": ["beef", "noodle"], "exclude": ["pork"]},
+        })
+
+    def test_allergies_are_exclusions(self):
+        self.check({
+            "我對花生和蝦過敏": {"exclude": ["花生", "蝦"]},
+            "allergic to peanuts": {"exclude": ["peanuts"]},
+            "peanut-free dessert": {"category": "dessert", "exclude": ["peanut"]},
+        })
+
+    def test_what_is_not_an_ingredient_is_not_filtered_on(self):
+        # nor does CLIP read it as a wish
+        self.check({"不要油炸的雞肉": {"groups": ["chicken"]}, "不要太辣的牛肉麵": {"groups": ["noodle"], "ingredients": ["牛肉"]}})
+        self.assertEqual(engine.parse("不要油炸的雞肉").clip_text, "雞肉")
+
+    def test_only_limits_leave_a_neutral_text(self):
+        self.assertEqual(engine.parse("500 大卡以下").clip_text, "台灣小吃")
+        self.assertEqual(engine.parse("under 30 minutes").clip_text, "Taiwanese street food")
+
+
+class LeavingIngredientsOut(unittest.TestCase):
+    def test_nothing_made_with_it_is_left(self):
+        # the recipes' own wording, not the engine's lists; 素 marks a vegetarian version
+        for words, trace in {
+            ("豬肉", "豬", "pork"): r"豬|排骨|五花|腸|臘|培根|(?<!素)火腿|貢丸|(?<!素)肉燥|肉鬆|肉羹|(?<!牛)里肌|大骨",
+            ("牛肉", "牛", "beef"): r"牛(?!奶|頭|角)",
+            ("雞肉", "雞", "chicken"): r"雞(?!蛋)",
+            ("蛋", "eggs"): r"蛋|美乃滋",
+            ("花生", "peanut", "peanuts"): r"花生",
+            ("香菜", "cilantro", "coriander"): r"香菜",
+            ("大蒜", "garlic"): r"蒜",
+            ("肉", "meat"): r"豬|牛肉|雞胸|雞腿|羊肉|排骨|五花|香腸|(?<!素)肉燥",
+        }.items():
+            for word in words:
+                left = [line["raw"] for recipe in passing(word) for line in recipe["ingredients"] if re.search(trace, line["raw"])]
+                with self.subTest(word):
+                    self.assertEqual(left, [])
+
+    def test_a_dish_named_after_it_goes_too(self):
+        # whatever the recipe lists: 炸排骨飯 has 豬大排, and 滷肉飯 for the topping alone doesn't list its rice
+        for word, name in {"排骨": "排骨", "肉燥": "肉燥", "豆漿": "豆漿", "飯": "飯", "米飯": "飯", "rice": "飯"}.items():
+            with self.subTest(word):
+                self.assertEqual([recipe["title"] for recipe in passing(word) if name in recipe["title"]], [])
+        self.assertEqual([recipe["dish_en"] for recipe in passing("tofu") if "tofu" in recipe["dish_en"].lower()], [])
+
+    def test_look_alikes_stay(self):
+        for word, other in {"米": "米酒", "飯": "玉米粒", "蔥": "洋蔥", "豬肉": "鮪魚水餃", "milk": "豆漿"}.items():
+            left = {name for recipe in passing(word) for name in (recipe["title"], *(line["name"] for line in recipe["ingredients"]))}
+            with self.subTest(word):
+                self.assertIn(other, left)
+
+    def test_must_have_is_not_met_by_a_trace(self):
+        lard_only = [i for i, meta in enumerate(engine.meta) if "豬油" in meta["names"] and "pork" not in meta["groups"]]
+        self.assertTrue(lard_only)
+        self.assertFalse(any(engine.has_word(i, "豬肉") for i in lard_only))
+
+
+class Fridge(unittest.TestCase):
+    def test_plurals_find_the_same_dishes(self):
+        for one, many in {"egg": "eggs", "mushroom": "mushrooms", "tomato": "tomatoes", "oyster": "oysters"}.items():
+            with self.subTest(many):
+                found = [recipe["id"] for recipe in engine.fridge([one])["results"]]
+                self.assertTrue(found)
+                self.assertEqual([recipe["id"] for recipe in engine.fridge([many])["results"]], found)
+
+
+class Servings(unittest.TestCase):
+    def test_a_topping_comes_with_its_rice(self):
+        for recipe in engine.recipes:
+            nutrition = engine.recipe_nutrition[recipe["id"]]
+            if recipe["dish"] in ("lu-rou-fan", "kong-rou-fan", "chicken-leg-bento") and nutrition["per_serving"]:
+                has_rice = any("飯" in line["name"] or "米" == line["name"][-1:] for line in recipe["ingredients"])
+                with self.subTest(recipe["title"], id=recipe["id"]):
+                    self.assertTrue(has_rice or nutrition["added"])
+                    self.assertGreater(nutrition["per_serving"]["carbs"], 40)
+
+    def test_the_calorie_limit_holds_for_the_number_shown(self):
+        for i in range(len(engine.recipes)):
+            if engine.passes(i, {"max_kcal": 450}, [], [])[0]:
+                self.assertLessEqual(engine.card(i)["serving"]["kcal"], 450)
+
+
+if __name__ == "__main__":
+    unittest.main()

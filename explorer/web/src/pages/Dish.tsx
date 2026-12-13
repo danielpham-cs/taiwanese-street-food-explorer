@@ -114,7 +114,7 @@ function LooksAlike({ recipe }: { recipe: Recipe }) {
             </span>
             <span className="mt-2.5 block truncate text-[16px] font-bold">{lang === 'en' ? other.dish_en : other.dish_zh}</span>
             <span className="block truncate text-[13px] text-ink-2 tabular">
-              {t.results.kcal(other.dish_kcal)}
+              {t.results.kcal(other.serving.kcal)}
             </span>
           </Link>
         ))}

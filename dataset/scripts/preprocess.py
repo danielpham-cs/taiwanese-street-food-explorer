@@ -302,21 +302,29 @@ def is_coating(name: str, steps: list[str]) -> bool:
 
 # ---------------------------------------------------------------- servings and time
 
-LIQUID_WORDS = ("broth", "soup", "water", "tea", "soy milk", "milk", "syrup")
+LIQUID_WORDS = {"broth", "soup", "water", "tea", "milk", "syrup"}
 STAPLE_WORDS = ("rice", "noodles", "vermicelli")
+# The rice or noodles of a dish in a recipe's own ingredients, but not 蝦米, 玉米, 麵粉 or 麵包粉.
+STAPLE = re.compile(r"飯|粥|(?<![蝦玉])米|麵(?![粉糊包糰])|[粄板]條|燕麥")
 PASSIVE = ("浸泡", "泡水", "醃", "冷藏", "靜置", "發酵", "冷卻", "放涼", "泡軟", "冰", "鬆弛", "退冰")
+
+
+def is_liquid(name: str) -> bool:
+    """By its last word: "Bone broth" is, "Milkfish belly", "Steamed bun" and "Water spinach" are not."""
+    return name.lower().split(",")[0].split()[-1] in LIQUID_WORDS
 
 
 def dish_serving_grams(dish: dict) -> tuple[float, float]:
     """Solid and liquid grams of the dish's medium serving, from its TFDA recipe."""
-    solid = sum(g for name, _, g in dish["items"] if not any(w in name.lower() for w in LIQUID_WORDS))
-    liquid = sum(g for name, _, g in dish["items"] if any(w in name.lower() for w in LIQUID_WORDS))
+    solid = sum(g for name, _, g in dish["items"] if not is_liquid(name))
+    liquid = sum(g for name, _, g in dish["items"] if is_liquid(name))
     return solid, liquid
 
 
 def estimate_servings(items: list[dict], dish: dict) -> dict | None:
     """Servings from the recipe's main ingredients against one serving of the dish. Only when most of the main
-    ingredients have grams; drinks go by their liquid."""
+    ingredients have grams; drinks go by their liquid. `left_out` names the rice or noodles of the dish that the
+    recipe doesn't list, for nutrition.py to add to a serving."""
     main = [i for i in items if i["role"] == "main"]
     if not main:
         return None
@@ -325,9 +333,10 @@ def estimate_servings(items: list[dict], dish: dict) -> dict | None:
         return None
     solid, liquid = dish_serving_grams(dish)
     # A recipe for the topping only (滷肉飯's braised pork, without the rice): compare with the topping's share.
-    staples = [g for name, _, g in dish["items"] if any(w in name.lower() for w in STAPLE_WORDS)]
-    if staples and not any(re.search(r"飯|米|麵|粄條|米粉", i["name"]) for i in main):
-        solid -= sum(staples)
+    left_out = {}
+    if not any(STAPLE.search(i["name"]) for i in main):
+        left_out = {name: g for name, _, g in dish["items"] if any(w in name.lower() for w in STAPLE_WORDS)}
+    solid -= sum(left_out.values())
     if dish["category"] == "drink":
         total = sum(i["grams"] for i in items if i["grams"] and i["role"] in ("main", "liquid"))
         per = solid + liquid
@@ -337,7 +346,8 @@ def estimate_servings(items: list[dict], dish: dict) -> dict | None:
     if per <= 0 or total <= 0:
         return None
     servings = max(1, min(12, round(total / per)))
-    return {"value": servings, "estimated": True, "basis": f"{round(total)} g of main ingredients / {round(per)} g per serving"}
+    estimate = {"value": servings, "estimated": True, "basis": f"{round(total)} g of main ingredients / {round(per)} g per serving"}
+    return {**estimate, "left_out": list(left_out)} if left_out else estimate
 
 
 # A sentence about keeping leftovers ("如果一次作稍多沒用完,…可放入冰箱冷凍2~3天") is not part of the cooking.

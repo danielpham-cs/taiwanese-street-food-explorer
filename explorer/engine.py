@@ -43,37 +43,135 @@ AROMATICS = {"蔥", "蒜", "薑", "辣椒", "紅蔥頭", "香菜", "九層塔", 
 SEAFOOD_WORDS = ("蚵", "蝦", "魚", "鱔", "花枝", "魷", "鎖管", "小卷", "蟹", "蛤", "干貝", "海鮮", "甜不辣", "魩")
 # Stock powders and sauces made from fish: they count when someone says "no seafood", but don't make a seafood dish.
 FISH_SEASONINGS = {"柴魚片", "柴魚精", "鰹魚粉", "魚露"}
+# Pork without 豬 in its name. TFDA files sausages, meatballs and braised mince outside its meat category.
+PORK_CUTS = {"五花肉", "五花肉排", "排骨", "大腸", "帶骨里肌排"}
+PORK_PRODUCTS = {"香腸", "臘腸", "臘肉", "貢丸", "貢丸湯", "肉羹", "赤肉羹", "肉燥", "五香肉燥", "魚香肉燥", "紅燒肉", "紅糟肉片",
+                 "肉鬆", "海苔芝麻肉鬆", "火腿丁", "培根末", "培根片", "辣肉醬罐"}
 GROUPS = {
     # group: (words in a query that mean it, test on an ingredient name and its TFDA category)
     "chicken": (("雞肉", "雞腿", "雞胸", "chicken"), lambda n, c: "雞" in n and c == "肉類"),
-    "pork": (("豬肉", "豬", "pork"), lambda n, c: c == "肉類" and ("豬" in n or n in ("五花肉", "排骨", "大腸", "肥豬肉", "豬里肌", "紅燒肉", "五花肉排", "帶骨里肌排", "臘肉", "培根", "香腸", "臘腸", "貢丸", "肉羹", "赤肉羹", "肉燥"))),
+    "pork": (("豬肉", "豬", "pork"), lambda n, c: n in PORK_CUTS | PORK_PRODUCTS or ("豬" in n and n != "豬油")),
     "beef": (("牛肉", "beef"), lambda n, c: "牛" in n and c == "肉類"),
     "seafood": (("海鮮", "海產", "seafood"), lambda n, c: n != "魚香肉燥" and (c == "魚貝類" or any(w in n for w in SEAFOOD_WORDS))),
     "fish": (("魚", "fish"), lambda n, c: "魚" in n and n != "魚香肉燥"),
     "shrimp": (("蝦", "shrimp", "prawn"), lambda n, c: "蝦" in n),
     "oyster": (("蚵仔", "蚵", "牡蠣", "oyster"), lambda n, c: "蚵" in n or "牡蠣" in n),
     "egg": (("雞蛋", "蛋", "egg"), lambda n, c: c == "蛋類" or n in ("雞蛋", "水煮蛋", "滷蛋", "皮蛋", "鹹蛋", "鹹蛋黃", "蛋黃", "蛋白")),
-    "vegetable": (("蔬菜", "青菜", "菜", "vegetable", "veggie", "greens"), lambda n, c: c in ("蔬菜類", "菇類", "藻類") and n not in AROMATICS),
-    "rice": (("米飯", "米", "飯", "rice"), lambda n, c: n in ("白米", "白飯", "糯米", "糯米飯", "在來米粉", "白粥", "糙米混搭飯", "蓬萊米", "米粉", "乾米粉") or (c == "穀物類" and ("米" in n or "飯" in n))),
-    "noodle": (("麵條", "麵", "noodle", "noodles"), lambda n, c: "麵" in n and "麵粉" not in n and "麵糰" not in n and "麵包" not in n),
+    "vegetable": (("蔬菜", "青菜", "菜", "vegetable", "veggie", "greens"), lambda n, c: c in ("蔬菜類", "菇類", "藻類") and n not in AROMATICS | {"枸杞", "茴香", "小茴香"}),
+    "rice": (("米飯", "米", "飯", "rice"), lambda n, c: re.search("飯|粥|(?<![玉蝦])米(?![酒醋醬腸])", n)),
+    "noodle": (("麵條", "麵", "noodle", "noodles"), lambda n, c: re.search("麵(?![麵粉糰包糊])", n)),
     "tofu": (("豆腐", "豆干", "tofu"), lambda n, c: "豆腐" in n or "豆干" in n or n == "豆花"),
     "soy sauce": (("醬油", "soy sauce"), lambda n, c: "醬油" in n),
 }
+# Made with a group, but not what someone looking for it means: these only count when it is to be left out.
+MADE_WITH = {
+    "pork": {"豬油", "滷肉汁", "蒜香滷肉汁", "大骨湯", "大骨高湯", "糯米腸", "餛飩", "水餃", "肉粽"},
+    "beef": {"牛脂肪"},
+    "chicken": {"雞粉", "雞油", "生雞油", "雞骨"},
+    "seafood": {"蠔油"}, "oyster": {"蠔油"},
+    "egg": {"美乃滋", "沙拉醬", "千島醬", "千島沙拉醬"},
+    "rice": {"白飯", "糯米腸", "肉粽"},  # 白飯: see `written` in Engine
+    "noodle": {"板條"},
+}
+MEAT = {"肉", "肉類", "meat"}
+# Other words for an ingredient that no recipe uses.
+SHORT_FOR = {"牛": "牛肉", "雞": "雞肉", "羊": "羊肉", "蝦子": "蝦", "白米飯": "白飯"}
+IN_CHINESE = {"cilantro": "香菜", "sesame": "芝麻", "green onion": "蔥", "spring onion": "蔥", "chilli": "辣椒",
+              "spicy": "辣", "white rice": "白飯"}
+# Names with another food's name in them: onions and shallots are not scallions, soy milk is not milk.
+LOOK_ALIKES = {"蔥": "洋蔥|紅蔥|油蔥", "糖": "無糖", "milk": "soy milk"}
 CATEGORY_WORDS = {
     "soup": ("湯", "soup"), "noodles": ("麵食",), "rice": ("飯類",), "breakfast": ("早餐", "breakfast"),
     "dessert": ("甜點", "甜品", "dessert"), "drink": ("飲料", "飲品", "drink"), "snack": ("點心", "小點", "snack"),
     "congee": ("粥", "congee", "porridge"), "dumplings": ("餃", "dumpling"), "bento": ("便當", "bento"),
 }
 
-ZH_NUMBERS = {"一": 1, "兩": 2, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10,
-              "十五": 15, "二十": 20, "三十": 30, "四十": 40, "四十五": 45, "五十": 50, "六十": 60, "九十": 90}
-EN_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+
+def singular(word: str) -> str:
+    """eggs → egg, tomatoes → tomato, anchovies → anchovy; of several words, the last one."""
+    return re.sub(r"(?<=[osxh])es$|(?<=[^s])s$", "", re.sub(r"ies$", "y", word))
+
+
+def mentions(word: str) -> str:
+    """A pattern for a word in a sentence. English words count whole, so that "eggplant" doesn't ask for egg."""
+    return rf"(?<![a-z]){re.escape(word)}(?:e?s)?(?![a-z])" if word.isascii() else re.escape(word)
+
+
+# ------------------------------------------------------------------------------------------------ reading a request
+
+ZH_DIGITS = {char: value for value, char in enumerate("零一二三四五六七八九")} | {"兩": 2}
+ZH_UNITS = {"十": 10, "百": 100, "千": 1000}
+EN_NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10, "fifteen": 15, "twenty": 20,
+              "thirty": 30, "forty": 40, "sixty": 60, "ninety": 90}
+NUMBER = rf"(?:\d+(?:\.\d+)?|[零一二兩三四五六七八九十百千]+|(?<![a-z])(?:{'|'.join(EN_NUMBERS)})(?![a-z]))"
+
+# What makes a number a limit. "不超過 30 分鐘" and "30 分鐘以內" are at most, "30 分鐘以上" is at least.
+AT_MOST = (r"不(?:要|能|會|可以?)?超過|別超過|不到|不[高大多]於|[少低小]於|最多|至多|頂多|在|(?<![a-z])(?:"
+           r"(?:no|not|\w*n['’]t)(?: \w+)?? (?:more|longer|higher) than|at most|(?:in )?(?:less|fewer) than|(?:in )?under|"
+           r"below|within|up to|max(?:imum)?(?: of)?|in)(?![a-z])")
+AT_LEAST = (r"不[少低小]於|超過|[多高大]於|至少|最少|起碼|(?<![a-z])(?:"
+            r"(?:no|not) (?:less|fewer) than|at least|(?:more|longer|higher) than|over|above|min(?:imum)?(?: of)?)(?![a-z])")
+OR_LESS = r"以內|之內|以下|之下|左右|內|(?:or|and) (?:less|fewer|under|below)(?![a-z])|max(?![a-z])"
+OR_MORE = r"以上|起跳|(?:or|and) (?:more|over|above|longer|up)(?![a-z])|\+"
+
+WITHOUT_ZH = (r"(?:不太?(?:要|想要?|能|敢|可以|喜歡|愛)?(?:加|放|吃|含有?|有)|不想?要|不太?喜歡|不愛|討厭|別[加放]|沒[有加放]|避開|避免"
+              r"|不會?(?=辣))(?:任何)?")
+WITHOUT = (rf"(?:{WITHOUT_ZH}|(?<![a-z])(?:without|no|not containing|(?:not|non)(?=[ -]spicy)|avoid(?:ing)?|exclud(?:e|ing)|"
+           r"except(?: for)?|(?:any|every)thing but|free of|(?:i )?(?:hate|dislike|(?:(?:do|does)(?: not|n['’]?t)|can(?:not|['’]?t)) "
+           r"(?:eat|want|like|have|contain|include)(?: to eat)?))(?![a-z])(?: (?:any|the)(?![a-z]))?)[\s-]*"
+           r"(?:(?!(?:and|or|but|with|for|in)(?![a-z]))[a-z-]+ )??")  # one word may come between: no fried chicken
+WORD_ENDS = (r"(?=\s*(?:$|[，,。、.！!？?；;]|以及|還有|料理|食物|菜色|過敏)|[的和跟與及或但而也都類味子喔啦嗎呢]|(?<![a-z])\s"
+             r"|\s+(?:and|or|nor|but|for|with|that|which|please|in)(?![a-z]))")
+AND = (r"(?:(?:類|子)?\s*(?:、|以及|還有|和|跟|與|及|或者?)\s*"
+       r"|(?<=[a-z])(?:\s*,\s*(?:(?:and|or|nor)\s+)?|\s+(?:and|or|nor)\s+)(?:any |no )?)")
+# Everyday words with a food's character in them: 一道菜 doesn't ask for vegetables, nor 晚飯 for rice.
+NOT_FOOD = r"蛋白質|(?:道|台灣|家常|客家)菜|的菜(?![\u4e00-\u9fff])|菜[色單餚]|[早午晚吃]飯|飯後"
 
 
 def to_number(text: str) -> int | None:
-    if text.isdigit():
-        return int(text)
-    return ZH_NUMBERS.get(text) or EN_NUMBERS.get(text.lower())
+    """30, 三十五, 一百二十, thirty."""
+    if text[0].isdigit():
+        return round(float(text)) or None
+    if text.lower() in EN_NUMBERS:
+        return EN_NUMBERS[text.lower()]
+    total = digit = 0
+    for char in text:
+        if char in ZH_UNITS:
+            total, digit = total + (digit or 1) * ZH_UNITS[char], 0
+        else:
+            digit = ZH_DIGITS[char]
+    return total + digit or None
+
+
+def in_minutes(text: str) -> str:
+    """The text with each duration as "N 分鐘", so that one rule reads the limit: 半小時, 一個半小時, 1 小時 30 分, an hour."""
+    def write(match: re.Match) -> str:
+        hours = match["hours"]
+        hours = 1 if hours.lower() in ("a", "an") else float(hours) if hours[0].isdigit() else to_number(hours) or 0
+        minutes = 30 if match["half"] or match["and_half"] else to_number(match["rest"]) or 0 if match["rest"] else 0
+        return f"{round(hours * 60) + minutes} 分鐘"
+
+    text = re.sub(r"(?<![a-z])half(?: an |[- ])hour(?![a-z])", "30 分鐘", text, flags=re.I)
+    text = re.sub(rf"(?P<hours>{NUMBER}|(?<![a-z])an?(?= ))[\s-]*個?(?P<half>半)?\s*(?:小時|鐘頭|(?:hours?|hrs?)(?![a-z]))"
+                  rf"(?:(?P<and_half>半)|\s*(?P<rest>{NUMBER})\s*分鐘?)?", write, text, flags=re.I)
+    text = re.sub(r"半個?(?:小時|鐘頭)", "30 分鐘", text)
+    # 分 on its own only after digits or before 內: 十分酥脆 is "very crispy"
+    return re.sub(rf"(\d\d+|{NUMBER}(?=\s*分[以之]?內))\s*分(?!鐘|之[^內]|熟|飽)", r"\1 分鐘", text, flags=re.I)
+
+
+def food_list(names: list[str], other_words: set[str]) -> str:
+    """A pattern for what follows 不要 or "without": a food, or several (牛肉、豬肉和蝦, "pork, beef or shrimp"). Part of
+    a Chinese name will do (芝麻 for 白芝麻), but like a single character only where the word ends: 不要油炸 doesn't
+    rule out oil."""
+    def either(words) -> str:
+        return "|".join(re.escape(word) for word in sorted(words, key=lambda word: (-len(word), word)))
+
+    known = other_words | set(names)
+    parts = {name[i:j] for name in names for i in range(len(name)) for j in range(i + 2, len(name) + 1)}
+    parts |= {word for word in known if len(word) == 1} | set("辣奶豆湯菇筍茶")
+    food = (rf"(?:{either(w for w in known if not w.isascii() and len(w) > 1)}|(?:{either(parts)}){WORD_ENDS}"
+            rf"|(?<![a-z])(?:{either(w for w in known if w.isascii())})(?:e?s)?(?![a-z]))")
+    return rf"{food}(?:{AND}{food}{WORD_ENDS})*"
 
 
 @dataclass
@@ -101,80 +199,96 @@ class Parsed:
         return out
 
 
-def parse_query(text: str, ingredient_names: list[str]) -> Parsed:
+def parse_query(text: str, ingredient_names: list[str], foods: str) -> Parsed:
     """Rule-based reading of the limits in a Chinese or English request. The matched phrases are removed from the
-    text CLIP reads, since CLIP has no idea what "30 分鐘以內" means but is distracted by it."""
+    text CLIP reads, since CLIP has no idea what "30 分鐘以內" means but is distracted by it. `foods` is the pattern
+    from `food_list`."""
     parsed = Parsed(clip_text=text)
-    rest = text
-    lower = text.lower()
+    # other ways to say the same: 有沒有 and 要不要 only ask, an allergy and 除了…以外 are a "without"
+    rest = re.sub(r"有沒有|(.)不\1以?", " ", text)
+    rest = re.sub(rf"對?({foods})過敏", r"不吃\1，", rest, flags=re.I)
+    rest = re.sub(rf"除了?((?>{foods}))(?!(?:[以之]?外)?的?[，,\s]*(?:還|也))(?:[以之]?外)?的?", r"不吃\1，", rest, flags=re.I)
+    rest = re.sub(r"(?<![a-z])(?:(?:i['’]?m |i am )?allerg(?:ic|y|ies) to(?![a-z])|(?:(?:i )?have an? )?([a-z]+)(?:[- ]free(?! of)| allerg(?:y|ies))(?![a-z]))",
+                  lambda match: f"without {match[1] or ''} ", rest, flags=re.I)
+    rest = in_minutes(rest)
 
-    def cut(pattern: str, flags=0):
+    def cut(pattern: str) -> re.Match | None:
         nonlocal rest
-        match = re.search(pattern, rest, flags)
+        match = re.search(pattern, rest, re.I)
         if match:
             rest = rest[:match.start()] + " " + rest[match.end():]
         return match
 
-    # time: 30 分鐘內, 不超過 30 分鐘, 半小時, 1 小時內, under 30 minutes
-    num = r"(\d+|[一二兩三四五六七八九十]+)"
-    match = cut(rf"(不超過|不要超過|少於|低於|小於|在)?\s*{num}\s*(分鐘|分)(以內|之內|內|左右)?") or None
-    if match:
-        parsed.max_minutes = to_number(match.group(2))
-    elif cut(r"(不超過|少於|在)?\s*半(個)?小時(以內|之內|內)?"):
-        parsed.max_minutes = 30
-    elif match := cut(rf"(不超過|少於|在)?\s*{num}\s*(個)?小時(以內|之內|內)?"):
-        parsed.max_minutes = (to_number(match.group(2)) or 1) * 60
-    elif match := cut(r"(under|within|less than|in)\s+(\d+)\s*(minutes|mins|min)\b", re.I):
-        parsed.max_minutes = int(match.group(2))
-    elif cut(r"(快速|很快|簡單快速|quick|fast)", re.I):
+    def limit(before: str, unit: str, after: str = "", said: bool = False) -> tuple[int | None, str] | None:
+        """Cuts the first number with this unit, with the words around it that make it a limit. Returns the number,
+        and "most", "least" or "" when nothing says which. With `said`, only a number with such a word counts."""
+        nonlocal rest
+        for match in re.finditer(rf"{before}\s*(?:(?:(?P<least>{AT_LEAST})|(?P<most>{AT_MOST}))\s*)?(?:大?約|大概)?\s*(?P<number>{NUMBER})[\s-]*{unit}"
+                                 rf"(?:\s*(?:(?P<more>{OR_MORE})|(?P<less>{OR_LESS})))?{after}", rest, re.I):
+            way = "least" if match["least"] or match["more"] else "most" if match["most"] or match["less"] else ""
+            if way or not said:
+                rest = rest[:match.start()] + " " + rest[match.end():]
+                return to_number(match["number"]), way
+        return None
+
+    # time: 30 分鐘內, 不超過半小時, no more than 30 minutes. There is no filter for "at least 30 minutes".
+    if found := limit(r"(?:(?:製作|烹調|料理|準備|所需)?時間|(?<![a-z])(?:(?:that|which) )?(?:takes?|taking|ready|done|made|cooks?)(?![a-z]))?",
+                      r"(?:分鐘|min(?:ute)?s?(?![a-z]))", r"(?:就?[能可]以?(?:完成|做好|煮好|上桌))?"):
+        parsed.max_minutes = found[0] if found[1] != "least" else None
+    elif cut(r"簡單快速|快速|很快|(?<![a-z])(?:quick(?:ly)?|fast)(?![a-z])(?! food)"):
         parsed.max_minutes = 30
 
-    # people: 適合兩個人吃, 2 人份, for two people
-    if match := cut(rf"(適合)?{num}\s*(個)?(人份|人吃|人)(吃|食用)?"):
-        parsed.people = to_number(match.group(2))
-    elif match := cut(r"for\s+(\d+|one|two|three|four|five|six)\s*(people|persons|person)?", re.I):
-        parsed.people = to_number(match.group(1))
-
-    # calories and protein
-    if cut(r"(熱量|卡路里|calorie[s]?)\s*(不要太高|不要太多|不高|低|少|較低)|低(熱量|卡|脂)|不要太(油|胖)|清淡|健康|low[- ]?(cal|calorie)s?|not too many calories|fewer calories|light|healthy", re.I):
+    # calories: 500 大卡以下, 熱量低於 500, under 400 calories, 熱量不要太高
+    heat = r"(?:熱量(?:控制)?|卡路里|(?<![a-z])calories?(?![a-z]))"
+    if found := (limit(rf"(?:(?:每[份人]|一份)的?)?{heat}?", r"(?:大卡|千卡|卡路里|卡(?!士)|(?:kcal|cal(?:orie)?s?)(?![a-z]))", r"(?: (?:per|a) serving)?")
+                 or limit(heat, "", said=True)):
+        parsed.max_kcal = found[0] if found[1] != "least" else None
+    elif cut(r"(?:熱量|卡路里|calories?)\s*(?:不要太高|不要太多|別太高|不高|低|少|較低)|低(?:熱量|卡|脂)|不要太[油胖]|清淡|健康"
+             r"|low(?:er)?[- ](?:in )?cal(?:orie)?s?|not too many calories|fewer calories|(?<![a-z])(?:light|healthy)(?![a-z])(?! soy)"):
         parsed.max_kcal = LOW_KCAL
-    if cut(r"高蛋白|蛋白質(高|多)|high[- ]protein", re.I):
+
+    # protein: 蛋白質 30 克以上, at least 30 g of protein, 高蛋白. There is no filter for "at most".
+    grams = r"(?:公克|克|g(?:rams?)?(?![a-z]))"
+    if found := (limit("", rf"{grams}\s*(?:以上)?的?\s*(?:of )?(?:蛋白質|protein)")
+                 or limit(r"(?:蛋白質(?:含量)?|protein)", grams)):
+        parsed.min_protein = found[0] if found[1] != "most" else None
+    elif cut(r"高蛋白質?|蛋白質(?:含量)?[高多]|high[- ](?:in )?protein"):
         parsed.min_protein = HIGH_PROTEIN
 
-    # excluded ingredients: 不要香菜, 不含豬肉, without pork
-    pattern = r"(不要|不含|不加|沒有|不吃|避開)\s*([\u4e00-\u9fff]{1,4})|\b(without|no)\s+([A-Za-z]+)"
-    for match in list(re.finditer(pattern, rest, re.I)):
-        word = match.group(2) or match.group(4)
-        if match.group(2):
-            word = re.split(r"[和跟與及或的]", word)[0]
-            word = re.sub(r"(料理|食物|菜色)$", "", word)
-        if word and word not in ("太高", "太多", "太油", "太辣", "超過"):
-            parsed.exclude.append(word)
-            said = match.group(0)
-            rest = rest.replace(said[:said.index(word) + len(word)], " ", 1)
+    # people: 適合兩個人吃, 2 人份, for two people
+    if match := (cut(rf"(?:適合)?(?P<number>{NUMBER})\s*個?(?:人份|人吃|人)(?:吃|食用)?")
+                 or cut(rf"(?:(?<![a-z])for\s+)?(?P<number>{NUMBER})[\s-]*(?:people|persons?)(?![a-z])")
+                 or cut(rf"(?<![a-z])for\s+(?P<number>{NUMBER})(?![a-z])")):
+        parsed.people = to_number(match["number"])
+
+    # excluded ingredients: 不要香菜, 不吃牛肉、豬肉, without pork or shrimp
+    while match := cut(rf"{WITHOUT}(?P<foods>{foods})(?:類|子|味)?"):
+        parsed.exclude += [word for word in re.split(AND, match["foods"], flags=re.I) if word not in parsed.exclude]
+    # 不要油炸, 不要太辣, "without bones": no ingredient to filter on, but CLIP would read it as a wish
+    while cut(rf"(?:{WITHOUT_ZH})[一-鿿]{{1,4}}?{WORD_ENDS}|(?<![a-z])(?:without|no) (?!more|less|later|longer|need)[a-z]+"):
+        pass
 
     # seafood as a must-have and dish type
     if re.search(r"海鮮|海產|seafood", rest, re.I) and "海鮮" not in parsed.exclude:
         parsed.seafood = True
     for category, words in CATEGORY_WORDS.items():
-        if any(w in rest.lower() for w in words if w.isascii()) or any(w in rest for w in words if not w.isascii()):
+        if any(re.search(mentions(word), rest, re.I) for word in words):
             parsed.category = category if category in ("dessert", "drink", "breakfast", "bento", "congee") else None
             if parsed.category:
                 break
 
     # ingredients to boost: exact names from the recipes first (longest first), then groups
-    taken = rest
+    taken = re.sub(NOT_FOOD, " ", rest)
     for name in sorted(ingredient_names, key=len, reverse=True):
         if len(name) >= 2 and name in taken:
             parsed.ingredients.append(name)
             taken = taken.replace(name, " ")
     for group, (words, _) in GROUPS.items():
         for word in sorted(words, key=len, reverse=True):
-            hay = taken.lower() if word.isascii() else taken
-            if word in hay and not any(word in e or e in word for e in parsed.exclude):
+            if re.search(mentions(word), taken, re.I) and not any(word in e or e in word for e in parsed.exclude):
                 if group not in parsed.groups:
                     parsed.groups.append(group)
-                taken = taken.replace(word, " ") if not word.isascii() else re.sub(re.escape(word), " ", taken, flags=re.I)
+                taken = re.sub(mentions(word), " ", taken, flags=re.I)
                 break
     # an exact name that is also a group word (雞蛋) only needs the group
     parsed.ingredients = [n for n in parsed.ingredients if not any(n in GROUPS[g][0] for g in parsed.groups)]
@@ -186,16 +300,17 @@ def parse_query(text: str, ingredient_names: list[str]) -> Parsed:
     for piece in re.split(r"[，,。、；;！!？?]+|(?<![A-Za-z])\s+|\s+(?![A-Za-z])", rest):
         piece = piece.strip()
         piece = re.sub(r"^(我想找|我想吃|我想要|希望找|希望|想找|想吃|請幫我找|幫我找|找)(一道|一個|一份)?", "", piece)
-        piece = re.sub(r"^(而且|並且|且|和|跟|的|又|還有)+|(而且|並且|且|和|跟|又)+$", "", piece)
-        if piece and piece not in ("的", "吃", "料理", "製作時間", "時間", "熱量", "時間不超過"):
+        piece = re.sub(r"^(而且|並且|且|和|跟|的|又|還有|但是?|要有?)+|(而且|並且|且|和|跟|又|但)+$", "", piece)
+        if piece and piece.lower() not in ("的", "吃", "我", "請問", "料理", "製作時間", "時間", "熱量", "please"):
             pieces.append(piece)
     if all(piece.isascii() for piece in pieces):
-        clip_text = re.sub(r"^(i want|i'd like|i would like|i'm looking for|looking for|find me|show me|find)( to eat)?( a| an| some)?\s+", "",
+        clip_text = re.sub(r"^(i want|i'd like|i would like|i'm looking for|looking for|find me|show me|find|do you have|is there|are there)( to eat)?( a| an| some| any)?\s+", "",
                            ", ".join(pieces), flags=re.I)
-        clip_text = re.sub(r"(,\s*)?\b(ready in|that takes|which takes|in|and|with|for)\s*$", "", clip_text, flags=re.I).strip(" ,")
+        clip_text = re.sub(r"(,\s*)?\b(that|which|in|and|with|for)\s*$", "", clip_text, flags=re.I).strip(" ,")
     else:
         clip_text = "，".join(pieces)
-    parsed.clip_text = clip_text or text
+    # only limits, nothing to describe: every recipe is street food
+    parsed.clip_text = clip_text or ("台灣小吃" if re.search(r"[\u4e00-\u9fff]", text) else "Taiwanese street food")
     return parsed
 
 
@@ -203,6 +318,16 @@ def parse_query(text: str, ingredient_names: list[str]) -> Parsed:
 
 def zscore(values: np.ndarray) -> np.ndarray:
     return (values - values.mean()) / (values.std() + 1e-9)
+
+
+def written(line: dict) -> str:
+    """An ingredient as its recipe writes it, without the amount: "鮮蚵 100g" → 鮮蚵."""
+    return line["raw"].rsplit(" ", 1)[0]
+
+
+def bare(name: str, food: str) -> str:
+    """The name to look for a food in: without its look-alikes."""
+    return re.sub(LOOK_ALIKES[food], "", name) if food in LOOK_ALIKES else name
 
 
 def percentile_rank(values: np.ndarray) -> np.ndarray:
@@ -238,16 +363,35 @@ class Engine:
         self.meta = []
         for recipe in self.recipes:
             items = {item["name"]: item for item in self.recipe_nutrition[recipe["id"]]["items"]}
-            names = [line["name"] for line in recipe["ingredients"] if line["role"] != "tool"]
+            lines = [line for line in recipe["ingredients"] if line["role"] != "tool"]
+            names = [line["name"] for line in lines]
+            real = [line["name"] for line in lines if not written(line).startswith("素")]  # 素肉燥 is a vegetarian 肉燥
             groups: dict[str, list[str]] = {}
-            for name in names:
+            for name in real:
                 tfda_id = items.get(name, {}).get("tfda_id")
                 category = tfda[tfda_id]["category"] if tfda_id else ""
                 for group, (_, test) in GROUPS.items():
                     if test(name, category):
                         groups.setdefault(group, []).append(name)
-            self.meta.append({"names": names, "en": [self.en_of.get(n, "").lower() for n in names],
+            # where to look for what is to be left out: the recipe's own wording, and what the dish is called
+            wordings = {*names, *map(written, lines)}
+            if "飯" in recipe["title"] and "rice" not in groups:
+                wordings.add("白飯")  # a recipe for the topping alone doesn't list the rice
+            self.meta.append({"names": names, "en": [singular(self.en_of.get(n, "").lower()) for n in real],
+                              "written": wordings, "called": {recipe["title"], recipe["dish_zh"], recipe["dish_en"].lower()},
                               "groups": groups, "serving": self.serving(recipe)})
+
+        # other words for an ingredient: as the recipes write it (大蒜 → 蒜), and in English
+        as_written = {written(line): line["name"] for r in self.recipes for line in r["ingredients"]}
+        self.name_of = SHORT_FOR | {word: name for word, name in as_written.items()
+                                    if not any(word in other for other in self.ingredient_names)}
+        self.zh_of: dict[str, set[str]] = {en: {zh} for en, zh in IN_CHINESE.items()}
+        for zh, en in self.en_of.items():
+            self.zh_of.setdefault(singular(en.lower()), set()).add(zh)
+        words = {*self.name_of, *self.zh_of, *MEAT, *(word for words, _ in GROUPS.values() for word in words)}
+        words |= {form for en in self.en_of.values() for whole in (en.lower(), en.lower().split()[-1]) for form in (whole, singular(whole))}
+        words |= {name for dish in self.dishes.values() for name in dish["names"]}  # 不要牛肉麵 is the dish, not the beef
+        self.foods = food_list(self.ingredient_names, words)
 
         self.by_group: dict[str, set[str]] = {}  # group → every ingredient name in it
         for meta in self.meta:
@@ -276,18 +420,31 @@ class Engine:
     def name(self, zh: str) -> dict:
         return {"zh": zh, "en": self.en_of.get(zh) or zh}
 
-    def has_word(self, i: int, word: str) -> bool:
+    def parse(self, text: str) -> Parsed:
+        return parse_query(text, self.ingredient_names, self.foods)
+
+    def has_word(self, i: int, word: str, any_form: bool = False) -> bool:
         """Does recipe i have this ingredient? The word may be a group (雞肉, pork), part of a Chinese name, or an
-        English name."""
+        English name. With `any_form`, for leaving it out, what is made with it counts too (lard for "pork", 花生粉 for
+        "peanut"), and so does a dish named after it: 排骨飯 for 排骨, even where the recipe lists 豬大排."""
         meta = self.meta[i]
-        lower = word.lower()
-        group = next((g for g, (words, _) in GROUPS.items() if word in words or lower in words), None)
-        if group and group in meta["groups"]:
+        if word.lower() in MEAT:
+            return any(self.has_word(i, meat, any_form) for meat in ("豬肉", "牛肉", "雞肉", "羊肉"))
+        word = self.name_of.get(word, word)
+        one = singular(word.lower())
+        group = next((g for g, (words, _) in GROUPS.items() if word.lower() in words or one in words), None)
+        if group and (group in meta["groups"] or (any_form and MADE_WITH.get(group, set()) & meta["written"])):
             return True
+        names = meta["written"] | meta["called"] if any_form else meta["names"]
         if not word.isascii():
-            return any(word in name for name in meta["names"])
+            # 米 only means the group, it is not in 米酒 or 蝦米; 菜 does mean 酸菜 and 泡菜 as well
+            return not (group and len(word) == 1 and word != "菜") and any(word in bare(name, word) for name in names)
+        if any_form and any(zh in bare(name, zh) for zh in self.zh_of.get(one, ()) for name in names):
+            return True
+        if any_form and any(re.search(mentions(one), bare(name, one)) for name in meta["called"]):
+            return True
         # the English name's last word is what it is: "ground pork" is pork, "egg crepe wrapper" is not egg
-        return any(re.search(rf"(^|\s){re.escape(lower)}(e?s)?$", en) for en in meta["en"] if en)
+        return any(f" {bare(en, one)}".endswith(f" {one}") for en in meta["en"])
 
     def serving(self, recipe: dict) -> dict:
         """The serving the page shows and filters on: the recipe's own estimate when it has servings and most
@@ -305,7 +462,6 @@ class Engine:
             "photo": f"/photos/{recipe['id']}.jpg", "minutes": recipe["time"]["total_minutes"],
             "servings": (recipe.get("servings") or {}).get("value"), "serving": self.meta[i]["serving"],
             "main_ingredients": [self.name(n) for n in recipe["main_ingredients"]],
-            "dish_kcal": self.dish_nutrition[recipe["dish"]]["serving"]["kcal"],
             "dish_recipes": len(self.dish_members[recipe["dish"]]), "tainan": bool(recipe.get("tainan")),
         }
 
@@ -327,13 +483,13 @@ class Engine:
             **self.card(i),
             "url": recipe["url"], "source": "楊桃美食網 YTower", "description": recipe.get("description"),
             "time": recipe["time"], "servings_info": recipe.get("servings"),
-            "ingredients": [{"raw": line["raw"], "label": line["raw"].rsplit(" ", 1)[0], "name": line["name"], "en": line["en"], "role": line["role"],
+            "ingredients": [{"raw": line["raw"], "label": written(line), "name": line["name"], "en": line["en"], "role": line["role"],
                              "grams": line["grams"], "quantity": line.get("quantity"), "unit": line.get("unit"),
                              "note": line.get("note"), "nutrition": next((it for it in nutrition["items"] if it["raw"] == line["raw"]), None)}
                             for line in recipe["ingredients"]],
             "steps": recipe["steps"],
             "nutrition": {"recipe_total": nutrition["total"], "recipe_per_serving": nutrition["per_serving"],
-                          "servings": nutrition["servings"], "coverage": nutrition["coverage"],
+                          "servings": nutrition["servings"], "coverage": nutrition["coverage"], "added": nutrition["added"],
                           "dish_serving": self.dish_nutrition[recipe["dish"]]},
             "similar": [{**self.card(j), "similarity": round(float(image[i] @ image[j]), 3)} for j in similar],
         }
@@ -419,7 +575,7 @@ class Engine:
         ignore = set(ignore or [])
         n = len(self.recipes)
         text = (text or "").strip()
-        parsed = parse_query(text, self.ingredient_names) if text else None
+        parsed = self.parse(text) if text else None
         # "auto": English text is read by OpenAI CLIP and Chinese text and photos by Chinese-CLIP, which is what
         # the evaluation found best for each. The two sides are mixed as z-scores, so they may come from
         # different models.
@@ -572,7 +728,7 @@ class Engine:
             if recipe["dish_category"] != cat:
                 return False, []
             met.append({"type": "category", "value": cat})
-        if any(self.has_word(i, word) for word in excludes):
+        if any(self.has_word(i, word, any_form=True) for word in excludes):
             return False, []
         if excludes:
             met.append({"type": "exclude", "value": excludes})
@@ -631,7 +787,8 @@ class Engine:
     # processed versions. They only count when named themselves.
     NOT_THE_PLAIN_ONE = {"大腸", "豬皮", "肥豬肉", "豬腳", "清燉豬腳", "蝦米", "蝦皮", "櫻花蝦", "金鉤蝦", "蝦泥", "柴魚片", "柴魚精",
                          "鰹魚粉", "魚漿", "魚鬆", "魚露", "魷魚肉", "扁魚干", "扁魚酥", "小魚乾", "吻仔魚", "鮪魚", "魚香肉燥", "鹹蛋", "鹹蛋黃",
-                         "滷蛋", "皮蛋", "臭豆腐", "大塊臭豆腐", "豆腐乳", "豆花", "豆干", "豆腐", "糯米粉", "糯米醋", "糯米腸", "玉米粉", "地瓜粉", "在來米粉"}
+                         "滷蛋", "皮蛋", "臭豆腐", "大塊臭豆腐", "豆腐乳", "豆花", "豆干", "豆腐", "糯米粉", "糯米醋", "糯米腸", "玉米粉", "地瓜粉", "在來米粉",
+                         "豬腸衣", "豬腹膜"}
     COOKS_INTO = {"白米": "白飯", "糯米": "糯米飯"}
 
     def covers(self, have: str, name: str) -> bool:
@@ -640,7 +797,8 @@ class Engine:
             return True
         if name in self.NOT_THE_PLAIN_ONE or have in self.NOT_THE_PLAIN_ONE or name.endswith("湯"):
             return have.isascii() and have.lower() == self.en_of.get(name, "").lower()
-        if any(have in words or have.lower() in words for g, (words, _) in GROUPS.items() if name in self.by_group.get(g, ())):
+        if name not in PORK_PRODUCTS and any(have in words or have.lower() in words for g, (words, _) in GROUPS.items()
+                                             if name in self.by_group.get(g, ())):
             return True
         if have.isascii():  # the English name's last word is what it is: "ground pork" is pork
             return bool(re.search(rf"(^|\s){re.escape(have.lower())}(e?s)?$", self.en_of.get(name, "").lower()))
@@ -648,6 +806,7 @@ class Engine:
 
     def fridge(self, have: list[str], k: int = 24) -> dict:
         have = [h.strip() for h in have if h.strip()]
+        words = {form for h in have for form in (h, singular(h.lower()))}  # eggs → egg
         results = []
         for i, recipe in enumerate(self.recipes):
             # aromatics (蔥, 蒜, 薑, 辣椒) are left out: nice to have, but no reason to rule a dish out
@@ -658,7 +817,7 @@ class Engine:
             got, missing = [], []
             for line in needed:
                 name = line["name"]
-                if any(self.covers(h, name) for h in have):
+                if any(self.covers(h, name) for h in words):
                     got.append(name)
                 else:
                     missing.append(name)

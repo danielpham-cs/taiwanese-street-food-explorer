@@ -1,7 +1,8 @@
-import { Camera, Refrigerator, Search, type LucideIcon } from 'lucide-react'
+import { Camera, Moon, Refrigerator, Search, Sun, type LucideIcon } from 'lucide-react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useT, type Lang } from '../i18n'
 import { cn } from '../lib/cn'
+import { useTheme } from '../lib/theme'
 import { Logo } from './Logo'
 import { PhotoSearchProvider, usePhotoSearch } from './PhotoSearch'
 
@@ -38,6 +39,24 @@ function LangSwitch() {
   )
 }
 
+function ThemeSwitch() {
+  const { theme, setTheme } = useTheme()
+  const { t } = useT()
+  const dark = theme === 'dark'
+  const label = dark ? t.theme.toLight : t.theme.toDark
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(dark ? 'light' : 'dark')}
+      aria-label={label}
+      title={label}
+      className="grid size-9 place-items-center rounded-full bg-fill text-ink-2 transition hover:text-ink"
+    >
+      {dark ? <Sun size={17} strokeWidth={2.2} /> : <Moon size={17} strokeWidth={2.2} />}
+    </button>
+  )
+}
+
 function TopBar() {
   const items = useNavItems()
   const { pathname } = useLocation()
@@ -67,7 +86,8 @@ function TopBar() {
             )
           })}
         </nav>
-        <div className="ml-auto md:ml-2">
+        <div className="ml-auto flex items-center gap-2 md:ml-2">
+          <ThemeSwitch />
           <LangSwitch />
         </div>
       </div>

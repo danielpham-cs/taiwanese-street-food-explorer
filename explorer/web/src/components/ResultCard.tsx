@@ -87,7 +87,6 @@ export function ResultCard({ result, grouped, index }: { result: Result; grouped
   const subtitle = grouped
     ? (lang === 'en' ? result.dish_zh : result.dish_en)
     : (lang === 'en' ? result.title : `${result.dish_zh} · ${t.categories[result.category] ?? ''}`)
-  const kcal = grouped ? result.dish_kcal : result.serving.kcal
   const reason = shortReason(result, words)
 
   return (
@@ -113,7 +112,7 @@ export function ResultCard({ result, grouped, index }: { result: Result; grouped
             </span>
             <span className="inline-flex items-center gap-1">
               <Flame size={14} aria-hidden="true" />
-              {t.results.kcal(kcal)}
+              {t.results.kcal(result.serving.kcal)}
             </span>
             {grouped && result.dish_recipes > 1 && (
               <span className="hidden sm:ml-auto sm:inline">{t.results.recipesN(result.dish_recipes)}</span>

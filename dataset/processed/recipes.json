@@ -1441,9 +1441,9 @@
    "起鍋裝碗後,可依個人喜好撒上蔥花搭配即可。"
   ],
   "servings": {
-   "value": 3,
+   "value": 2,
    "estimated": true,
-   "basis": "405 g of main ingredients / 123 g per serving"
+   "basis": "405 g of main ingredients / 193 g per serving"
   },
   "time": {
    "active_minutes": 21,
@@ -1582,7 +1582,7 @@
   "servings": {
    "value": 2,
    "estimated": true,
-   "basis": "290 g of main ingredients / 123 g per serving"
+   "basis": "290 g of main ingredients / 193 g per serving"
   },
   "time": {
    "active_minutes": 16,
@@ -1782,9 +1782,9 @@
    "待安全閥降下,並排完氣後,打開鍋蓋,加入作法1的虱目魚片、枸杞、酒、薑絲,以大火不加蓋的方式煮至滾沸後,加入所有調味料拌勻即可。"
   ],
   "servings": {
-   "value": 5,
+   "value": 3,
    "estimated": true,
-   "basis": "554 g of main ingredients / 123 g per serving"
+   "basis": "554 g of main ingredients / 193 g per serving"
   },
   "time": {
    "active_minutes": 23,
@@ -2035,7 +2035,11 @@
    "取一湯鍋,倒入450cc的水煮開,加入作法1的虱目魚肚、薑絲、米酒,煮開後轉小火。",
    "續以小火滾約3分鐘後關火,再加入白胡椒粉及蔥花,最後再淋上香油即可。"
   ],
-  "servings": null,
+  "servings": {
+   "value": 2,
+   "estimated": true,
+   "basis": "155 g of main ingredients / 100 g per serving"
+  },
   "time": {
    "active_minutes": 13,
    "waiting_minutes": 0,
@@ -2155,7 +2159,11 @@
    "取電鍋內鍋,加入水,於電鍋外鍋加入2/3杯水煮10分鐘。",
    "再放入虱目魚肚煮至開關跳起,加入所有調味料、薑絲、蔥絲即可。"
   ],
-  "servings": null,
+  "servings": {
+   "value": 2,
+   "estimated": true,
+   "basis": "155 g of main ingredients / 100 g per serving"
+  },
   "time": {
    "active_minutes": 20,
    "waiting_minutes": 0,
@@ -2287,7 +2295,11 @@
    "取一湯鍋,將薑絲、水放入鍋中煮開後,再放入虱目魚肚及豆腐丁,以中火煮10分鐘。",
    "起鍋前加入所有的調味料、九層塔即可。"
   ],
-  "servings": null,
+  "servings": {
+   "value": 4,
+   "estimated": true,
+   "basis": "450 g of main ingredients / 100 g per serving"
+  },
   "time": {
    "active_minutes": 22,
    "waiting_minutes": 0,
@@ -2482,9 +2494,9 @@
    "熱鍋倒入少許油燒熱,放入紅蔥頭片小火爆香,再放入作法2炒出香氣,加入作法1拌炒均勻,倒入高湯改中火煮至滾開,再加入白飯改小火拌煮至略濃稠,最後以所有調味料調味,再撒上油蔥酥即可。"
   ],
   "servings": {
-   "value": 3,
+   "value": 2,
    "estimated": true,
-   "basis": "475 g of main ingredients / 153 g per serving"
+   "basis": "475 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 14,
@@ -2710,9 +2722,9 @@
    "打開作法4鍋蓋加入作法2的豬肉絲和所有調味料拌勻,改中大火煮至再次滾沸即可。"
   ],
   "servings": {
-   "value": 5,
+   "value": 3,
    "estimated": true,
-   "basis": "690 g of main ingredients / 153 g per serving"
+   "basis": "690 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 116,
@@ -2911,7 +2923,7 @@
   "servings": {
    "value": 3,
    "estimated": true,
-   "basis": "510 g of main ingredients / 153 g per serving"
+   "basis": "510 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 29,
@@ -3016,9 +3028,9 @@
    "帶功能時間結束後,即成芋頭鹹粥。"
   ],
   "servings": {
-   "value": 3,
+   "value": 2,
    "estimated": true,
-   "basis": "505 g of main ingredients / 153 g per serving"
+   "basis": "505 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 44,
@@ -3201,9 +3213,9 @@
    "起鍋盛入容器時,再撒入芹菜末、紅蔥酥即可。"
   ],
   "servings": {
-   "value": 3,
+   "value": 2,
    "estimated": true,
-   "basis": "454 g of main ingredients / 153 g per serving"
+   "basis": "454 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 22,
@@ -3394,9 +3406,9 @@
    "4於作法3加入芹菜末,淋上香油、胡椒粉即可。"
   ],
   "servings": {
-   "value": 2,
+   "value": 1,
    "estimated": true,
-   "basis": "275 g of main ingredients / 153 g per serving"
+   "basis": "275 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 20,
@@ -3545,7 +3557,7 @@
   "servings": {
    "value": 2,
    "estimated": true,
-   "basis": "310 g of main ingredients / 153 g per serving"
+   "basis": "310 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 27,
@@ -3698,9 +3710,9 @@
    "於作法3的鍋中倒入原味豆漿,續煮約15分鐘,最後加入調味料拌勻,煮至入味即可,食用前灑上芹菜末即可。"
   ],
   "servings": {
-   "value": 12,
+   "value": 6,
    "estimated": true,
-   "basis": "1245 g of main ingredients / 33 g per serving"
+   "basis": "1245 g of main ingredients / 203 g per serving"
   },
   "time": {
    "active_minutes": 77,
@@ -4638,9 +4650,9 @@
    "把醬材料一起煮滾,把勾芡材料拌勻後,倒入醬料中拌勻後即為淋醬。將肉圓放在盤子上,淋上淋醬,再放入少許蒜茸及香菜即完成清蒸肉圓。"
   ],
   "servings": {
-   "value": 12,
+   "value": 4,
    "estimated": true,
-   "basis": "765 g of main ingredients / 25 g per serving"
+   "basis": "765 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 25,
@@ -4869,9 +4881,9 @@
    "食用時可搭配醬油膏增味。"
   ],
   "servings": {
-   "value": 12,
+   "value": 3,
    "estimated": true,
-   "basis": "585 g of main ingredients / 25 g per serving"
+   "basis": "585 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 40,
@@ -5035,9 +5047,9 @@
    "食用時可搭配海山醬增味。"
   ],
   "servings": {
-   "value": 12,
+   "value": 2,
    "estimated": true,
-   "basis": "400 g of main ingredients / 25 g per serving"
+   "basis": "400 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 32,
@@ -19316,7 +19328,10 @@
   "servings": {
    "value": 12,
    "estimated": true,
-   "basis": "600 g of main ingredients / 40 g per serving"
+   "basis": "600 g of main ingredients / 40 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 92,
@@ -19470,7 +19485,10 @@
   "servings": {
    "value": 12,
    "estimated": true,
-   "basis": "600 g of main ingredients / 40 g per serving"
+   "basis": "600 g of main ingredients / 40 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 92,
@@ -19833,7 +19851,10 @@
   "servings": {
    "value": 12,
    "estimated": true,
-   "basis": "800 g of main ingredients / 40 g per serving"
+   "basis": "800 g of main ingredients / 40 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 87,
@@ -19988,7 +20009,10 @@
   "servings": {
    "value": 12,
    "estimated": true,
-   "basis": "800 g of main ingredients / 40 g per serving"
+   "basis": "800 g of main ingredients / 40 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 87,
@@ -20152,7 +20176,10 @@
   "servings": {
    "value": 12,
    "estimated": true,
-   "basis": "600 g of main ingredients / 40 g per serving"
+   "basis": "600 g of main ingredients / 40 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 72,
@@ -20324,7 +20351,10 @@
   "servings": {
    "value": 12,
    "estimated": true,
-   "basis": "600 g of main ingredients / 40 g per serving"
+   "basis": "600 g of main ingredients / 40 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 8,
@@ -20492,7 +20522,10 @@
   "servings": {
    "value": 7,
    "estimated": true,
-   "basis": "395 g of main ingredients / 56 g per serving"
+   "basis": "395 g of main ingredients / 56 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 36,
@@ -21044,7 +21077,10 @@
   "servings": {
    "value": 2,
    "estimated": true,
-   "basis": "140 g of main ingredients / 56 g per serving"
+   "basis": "140 g of main ingredients / 56 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 54,
@@ -21730,7 +21766,10 @@
   "servings": {
    "value": 5,
    "estimated": true,
-   "basis": "615 g of main ingredients / 115 g per serving"
+   "basis": "615 g of main ingredients / 115 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 87,
@@ -21926,7 +21965,10 @@
   "servings": {
    "value": 5,
    "estimated": true,
-   "basis": "615 g of main ingredients / 115 g per serving"
+   "basis": "615 g of main ingredients / 115 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 117,
@@ -22381,7 +22423,10 @@
   "servings": {
    "value": 3,
    "estimated": true,
-   "basis": "400 g of main ingredients / 115 g per serving"
+   "basis": "400 g of main ingredients / 115 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 25,
@@ -22555,7 +22600,10 @@
   "servings": {
    "value": 5,
    "estimated": true,
-   "basis": "615 g of main ingredients / 115 g per serving"
+   "basis": "615 g of main ingredients / 115 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 85,
@@ -22698,7 +22746,10 @@
   "servings": {
    "value": 6,
    "estimated": true,
-   "basis": "660 g of main ingredients / 115 g per serving"
+   "basis": "660 g of main ingredients / 115 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 11,
@@ -23237,7 +23288,10 @@
   "servings": {
    "value": 1,
    "estimated": true,
-   "basis": "124 g of main ingredients / 285 g per serving"
+   "basis": "124 g of main ingredients / 285 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 16,
@@ -23992,7 +24046,10 @@
   "servings": {
    "value": 3,
    "estimated": true,
-   "basis": "795 g of main ingredients / 285 g per serving"
+   "basis": "795 g of main ingredients / 285 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 40,
@@ -24108,7 +24165,10 @@
   "servings": {
    "value": 1,
    "estimated": true,
-   "basis": "310 g of main ingredients / 285 g per serving"
+   "basis": "310 g of main ingredients / 285 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 17,
@@ -24597,7 +24657,10 @@
   "servings": {
    "value": 2,
    "estimated": true,
-   "basis": "645 g of main ingredients / 320 g per serving"
+   "basis": "645 g of main ingredients / 320 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 44,
@@ -24755,7 +24818,10 @@
   "servings": {
    "value": 2,
    "estimated": true,
-   "basis": "645 g of main ingredients / 320 g per serving"
+   "basis": "645 g of main ingredients / 320 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 31,
@@ -24902,7 +24968,10 @@
   "servings": {
    "value": 1,
    "estimated": true,
-   "basis": "212 g of main ingredients / 320 g per serving"
+   "basis": "212 g of main ingredients / 320 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 39,
@@ -25022,7 +25091,10 @@
   "servings": {
    "value": 1,
    "estimated": true,
-   "basis": "200 g of main ingredients / 320 g per serving"
+   "basis": "200 g of main ingredients / 320 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 4,
@@ -25165,7 +25237,10 @@
   "servings": {
    "value": 1,
    "estimated": true,
-   "basis": "408 g of main ingredients / 320 g per serving"
+   "basis": "408 g of main ingredients / 320 g per serving",
+   "left_out": [
+    "Cooked white rice"
+   ]
   },
   "time": {
    "active_minutes": 28,
@@ -38606,9 +38681,9 @@
    "將作法1蒸熟的割包取出打開後放入作法5及酸菜,再撒上適量的花生粉及香菜就完成了。"
   ],
   "servings": {
-   "value": 10,
+   "value": 6,
    "estimated": true,
-   "basis": "955 g of main ingredients / 96 g per serving"
+   "basis": "955 g of main ingredients / 166 g per serving"
   },
   "time": {
    "active_minutes": 22,
@@ -38724,9 +38799,9 @@
    "將刈包放入蒸籠中蒸熱,取出依序夾入五花肉片、酸菜絲、香菜末,最後撒上花生粉包夾起來即可。"
   ],
   "servings": {
-   "value": 3,
+   "value": 2,
    "estimated": true,
-   "basis": "300 g of main ingredients / 96 g per serving"
+   "basis": "300 g of main ingredients / 166 g per serving"
   },
   "time": {
    "active_minutes": 21,
@@ -38861,9 +38936,9 @@
    "取一份作法1的刈包,放入花生糖粉、作法1的滷五花肉片、作法3的酸菜,最後加入香菜即完成。"
   ],
   "servings": {
-   "value": 3,
+   "value": 2,
    "estimated": true,
-   "basis": "300 g of main ingredients / 96 g per serving"
+   "basis": "300 g of main ingredients / 166 g per serving"
   },
   "time": {
    "active_minutes": 14,
@@ -45939,9 +46014,9 @@
    "將蠔油均勻淋在作法2的西生菜上即可享用。"
   ],
   "servings": {
-   "value": 12,
+   "value": 2,
    "estimated": true,
-   "basis": "300 g of main ingredients / 25 g per serving"
+   "basis": "300 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 9,
@@ -46010,9 +46085,9 @@
    "煮一鍋滾沸的水,放入小白菜段汆燙,撈出盛盤淋上香蔥蒜泥淋醬即可。"
   ],
   "servings": {
-   "value": 12,
+   "value": 2,
    "estimated": true,
-   "basis": "300 g of main ingredients / 25 g per serving"
+   "basis": "300 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 6,
@@ -46125,9 +46200,9 @@
    "滾後約10秒再撈出菠菜瀝乾水分裝盤,淋上作法2的肉燥即可。"
   ],
   "servings": {
-   "value": 12,
+   "value": 2,
    "estimated": true,
-   "basis": "350 g of main ingredients / 25 g per serving"
+   "basis": "350 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 12,
@@ -46198,9 +46273,9 @@
    "青江菜洗淨,放入滾水中汆燙約10秒鐘,撈出瀝乾水分盛盤,再淋上作法1肉燥即可。"
   ],
   "servings": {
-   "value": 10,
+   "value": 1,
    "estimated": true,
-   "basis": "245 g of main ingredients / 25 g per serving"
+   "basis": "245 g of main ingredients / 175 g per serving"
   },
   "time": {
    "active_minutes": 8,

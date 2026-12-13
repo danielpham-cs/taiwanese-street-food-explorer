@@ -42,28 +42,46 @@ queries and fridge ingredients can be typed in either language.
 - Structured data (`parse_query`): ingredients named in the query (雞肉, 蚵仔, 醬油…, matched through ingredient
   groups built from TFDA categories) add up to +0.8 z; limits (time, people, calories per serving, protein,
   seafood, excluded ingredients, dessert/drink/breakfast…) filter. The words that set limits are removed
-  from the text CLIP reads.
+  from the text CLIP reads. The calorie limit uses the per-serving number shown on the card.
+- Leaving an ingredient out (不要香菜, "without pork", a peanut allergy) also leaves out what is made with it
+  (sausages and lard for pork) and dishes named after it.
 - Model: "auto" reads Chinese text and photos with Chinese-CLIP and English text with OpenAI CLIP, which is
   what the evaluation found best for each language.
 
 ## Evaluation (`evaluate.py`)
 
-`dataset/.venv/bin/python -m explorer.evaluate` writes [eval_results.md](eval_results.md): 60 labelled text
-queries (`eval_queries.json`, 50 Chinese and 10 English descriptions that avoid the dish name), leave-one-out
-photo search over 301 photos, and photo → dish name accuracy. Metrics are Hit@1, P@5, MRR and nDCG@10.
+`dataset/.venv/bin/python -m explorer.evaluate` writes [eval_results.md](eval_results.md):
+
+- **Text:** 60 labelled queries (`eval_queries.json`, 50 Chinese and 10 English descriptions that avoid the dish
+  name), against BM25 keyword search as the baseline without a model.
+- **Photo:** leave-one-out over 301 photos, and photo → dish name accuracy.
+- **Hybrid:** 48 of the Chinese descriptions, each with every photo of a dish it describes (304 pairs).
+
+Metrics are Hit@1, P@5, MRR and nDCG@10.
 
 Headline numbers (site settings):
 
 | | Hit@1 | MRR | nDCG@10 |
 | --- | --- | --- | --- |
-| Chinese descriptions | 0.94 | 0.965 | 0.887 |
-| English descriptions | 0.90 | 0.925 | 0.888 |
+| Chinese descriptions | 0.940 | 0.965 | 0.887 |
+| – BM25 baseline | 0.520 | 0.651 | 0.522 |
+| English descriptions | 0.900 | 0.925 | 0.890 |
+| – BM25 baseline | 0.800 | 0.858 | 0.737 |
 | Photo → recipes of the same dish | 0.817 | 0.864 | 0.724 |
+| Hybrid, description + photo | 0.955 | 0.972 | 0.912 |
+| – the same descriptions without the photo | 0.944 | 0.961 | 0.884 |
+| – the same photos without the description | 0.805 | 0.855 | 0.734 |
 | Photo → dish name, top-1 | 0.795 | | |
 
 What it shows: mixing the photo and text sides beats either alone (Chinese queries: Hit@1 0.82 photos only,
 0.78 texts only, 0.92 both); the structured data adds a little more (0.94); OpenAI CLIP is close to useless on
-Chinese text (Hit@1 0.02) but best on English, and Chinese-CLIP is better on photos.
+Chinese text (Hit@1 0.02) but best on English, and Chinese-CLIP is better on photos. Keyword search puts a right
+recipe first for only half of the Chinese descriptions, since they use other words than the recipes, and adding
+it to the site's score doesn't help there (nDCG@10 0.870). A description with a photo does better than either
+alone. Ten English queries are too few to read much into small differences.
+
+`dataset/.venv/bin/python -m unittest explorer.test_engine` checks how sentences are read, what is left out, and
+the numbers per serving.
 
 ## Files
 
@@ -73,5 +91,6 @@ Chinese text (Hit@1 0.02) but best on English, and Chinese-CLIP is better on pho
 | `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/photos/…`, the page |
 | `static/` | The page, built from `web/` (React, Tailwind): `npm install && npm run build` in `explorer/web` |
 | `evaluate.py`, `eval_queries.json`, `eval_results.md` | Evaluation |
+| `test_engine.py` | Tests |
 
 Nutrition per recipe comes from `dataset/scripts/nutrition.py` (part 5), see `dataset/README.md`.

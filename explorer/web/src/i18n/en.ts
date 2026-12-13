@@ -9,6 +9,7 @@ export const en: Dict = {
   pageTitle: (page?: string) => (page ? `${page} · Street Food Explorer` : 'Taiwanese Street Food Explorer · 台灣小吃探索'),
   nav: { search: 'Search', fridge: 'Fridge', menu: 'Main menu' },
   lang: { label: 'Language', zh: '中', en: 'EN' },
+  theme: { toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
 
   hero: {
     title: 'What are you craving?',
@@ -159,6 +160,7 @@ export const en: Dict = {
     servingOf: (g: number) => `It weighs about ${g} g`,
     basisRecipe: 'Estimated from this recipe’s ingredients',
     basisDish: 'This recipe doesn’t give enough amounts, so this is a serving as sold',
+    withStaple: (food: string, g: number) => `It only makes the topping, so each serving includes ${g} g of ${food}`,
     nutrients: { kcal: 'Calories', protein: 'Protein', fat: 'Fat', carbs: 'Carbohydrate' },
     energyFrom: 'Calories from',
     how: 'How is this worked out?',
@@ -167,6 +169,7 @@ export const en: Dict = {
     countedAs: (name: string) => `counted as ${name}`,
     notCounted: 'no amount given, not counted',
     partly: (pct: number) => `only the ${pct}% that is eaten`,
+    addedPerServing: (g: number) => `not in the recipe, ${g} g added to each serving`,
     similar: 'Dishes that look alike', similarSub: 'The closest other dishes to this photo',
     searchLike: 'Search with this photo',
     error: 'This dish could not be loaded.',
