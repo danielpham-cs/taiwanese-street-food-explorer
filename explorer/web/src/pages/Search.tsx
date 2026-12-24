@@ -106,7 +106,7 @@ export function SearchPage() {
 
       {data?.dish_guess && !state.others && (
         <div className="mt-5">
-          <PhotoAnswer guesses={data.dish_guess} photo={photoUrl} />
+          <PhotoAnswer guesses={data.dish_guess} photo={photoUrl} food={data.food} />
         </div>
       )}
 
@@ -121,12 +121,28 @@ export function SearchPage() {
           )}
           <h1 className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[28px]">{heading}</h1>
           <p className={cn('mt-1 min-h-[1.25rem] text-[13px] text-ink-2', warming && 'text-accent-ink')}>{summary}</p>
+          {data && !warming && (
+            <p className="text-[12px] text-ink-3">
+              {[data.models_used.text && t.model.usedText(data.models_used.text), data.models_used.photo && t.model.usedPhoto(data.models_used.photo)]
+                .filter(Boolean).join(' · ')}
+            </p>
+          )}
         </div>
-        <Segmented
-          value={state.all ? 'all' : 'dish'}
-          options={[['dish', t.results.byDish], ['all', t.results.allRecipes]]}
-          onChange={(value) => go({ ...state, all: value === 'all' || undefined })}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label={t.model.label} className="flex items-center gap-2">
+            <span className="text-[13px] font-semibold text-ink-2">{t.model.label}</span>
+            <Segmented
+              value={state.model ?? 'auto'}
+              options={[['auto', t.model.auto], ['cnclip', t.model.cnclip], ['clip', t.model.clip]]}
+              onChange={(value) => go({ ...state, model: value === 'auto' ? undefined : value })}
+            />
+          </div>
+          <Segmented
+            value={state.all ? 'all' : 'dish'}
+            options={[['dish', t.results.byDish], ['all', t.results.allRecipes]]}
+            onChange={(value) => go({ ...state, all: value === 'all' || undefined })}
+          />
+        </div>
       </div>
 
       {results.isError && !data && (

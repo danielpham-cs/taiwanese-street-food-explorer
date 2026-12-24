@@ -18,7 +18,7 @@ from functools import lru_cache
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from PIL import Image
+from PIL import Image, ImageOps
 from pydantic import BaseModel
 
 from .engine import DATASET, DEFAULT_MODEL, MODELS, Engine
@@ -28,13 +28,11 @@ STATIC = HERE / "static"
 PHOTOS = DATASET / "processed/images"
 MAX_UPLOAD = 15 * 1024 * 1024
 THUMB_WIDTHS = (160, 320)
+ATLAS_TILE, ATLAS_COLUMNS = 96, 18
 DAY = "public, max-age=86400"
 
 engine = Engine()
 app = FastAPI(title="Taiwanese Street Food Explorer")
-
-# Load both models in the background so the first search doesn't wait for them.
-threading.Thread(target=lambda: [engine.model(key) for key in MODELS], daemon=True).start()
 
 
 @app.get("/api/status")
@@ -51,6 +49,61 @@ def meta() -> dict:
         "dishes": engine.dish_list(),
         "ingredients": [engine.name(n) for n in sorted({name for m in engine.meta for name in m["names"]})],
     }
+
+
+@lru_cache(maxsize=None)
+def read_json(path: pathlib.Path) -> dict:
+    if not path.exists():
+        raise HTTPException(404, f"{path.name} is missing")
+    return json.loads(path.read_text())
+
+
+@app.get("/api/eval")
+def evaluation() -> dict:
+    """The numbers of explorer/eval_results.md, for the evaluation page."""
+    return read_json(HERE / "eval_results.json")
+
+
+@app.get("/api/space")
+def space() -> dict:
+    """Every recipe photo and text as a point in 2-D and in 3-D (t-SNE of the CLIP vectors), from
+    dataset/scripts/space.py, and where the 3-D view finds the photos."""
+    photos = {"url": "/api/space/atlas.jpg", "tile": ATLAS_TILE, "columns": ATLAS_COLUMNS}
+    return {**read_json(DATASET / "processed/space.json"), "atlas": photos}
+
+
+@lru_cache(maxsize=1)
+def atlas() -> bytes:
+    """Every recipe photo cut to a 96-px square, in the order of space.json's recipes, 18 to a row: one image for
+    the 3-D view instead of 303. Made from the photos when the server starts, so it is never stored or committed."""
+    recipes = read_json(DATASET / "processed/space.json")["recipes"]
+    rows = -(-len(recipes) // ATLAS_COLUMNS)
+    sheet = Image.new("RGB", (ATLAS_COLUMNS * ATLAS_TILE, rows * ATLAS_TILE), (128, 128, 128))
+    for i, recipe in enumerate(recipes):
+        with Image.open(PHOTOS / f"{recipe['id']}.jpg") as image:
+            tile = ImageOps.fit(image.convert("RGB"), (ATLAS_TILE, ATLAS_TILE), Image.LANCZOS)
+        sheet.paste(tile, ((i % ATLAS_COLUMNS) * ATLAS_TILE, (i // ATLAS_COLUMNS) * ATLAS_TILE))
+    buffer = io.BytesIO()
+    sheet.save(buffer, "JPEG", quality=80, optimize=True, progressive=True)
+    return buffer.getvalue()
+
+
+@app.get("/api/space/atlas.jpg")
+def space_atlas() -> Response:
+    return Response(atlas(), media_type="image/jpeg", headers={"Cache-Control": DAY})
+
+
+def warm_up() -> None:
+    """Makes the photo atlas and loads both models, so the first visitor doesn't wait for them."""
+    try:
+        atlas()
+    except (HTTPException, OSError):  # space.json or a photo is missing: the page says so when it asks
+        pass
+    for key in MODELS:
+        engine.model(key)
+
+
+threading.Thread(target=warm_up, daemon=True).start()
 
 
 @app.get("/api/dish/{dish_id}")

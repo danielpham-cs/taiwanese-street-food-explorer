@@ -33,6 +33,19 @@ MODELS = {
              "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3", "max_length": 77},
 }
 DEFAULT_MODEL = "auto"
+# Is an uploaded photo food at all? CLIP always has a nearest dish, even for a photo of a cat, so the photo is also
+# compared zero-shot with a few broad kinds of picture. The share of the probability that goes to the food prompts
+# is its food score; under NOT_FOOD_BELOW the page warns that the results are only the closest matches.
+FOOD_PROMPTS = {
+    "cnclip": (["一張食物的照片", "一盤菜的照片", "一碗湯或麵的照片", "一杯飲料的照片", "一張小吃的照片"],
+               ["一張動物的照片", "一張花或植物的照片", "一張人的照片", "一張風景的照片", "一張車子的照片",
+                "一張建築物的照片", "一張文件或螢幕截圖", "一張日常用品的照片"]),
+    "clip": (["a photo of food", "a photo of a plate of food", "a photo of a bowl of soup or noodles", "a photo of a drink",
+              "a photo of a snack"],
+             ["a photo of an animal", "a photo of a flower or a plant", "a photo of a person", "a photo of a landscape",
+              "a photo of a car", "a photo of a building", "a photo of a document or a screenshot", "a photo of an everyday object"]),
+}
+NOT_FOOD_BELOW = 0.5
 LOW_KCAL = 450          # a serving at or under this counts as "not too many calories"
 HIGH_PROTEIN = 20       # grams per serving
 INGREDIENT_BOOST = 0.8  # in z-score units, for a recipe that has every ingredient the query names
@@ -346,6 +359,11 @@ class Engine:
         self.dish_nutrition = nutrition["dishes"]
         tfda = {f["id"]: f for f in json.loads((DATASET / "source/tfda-foods.json").read_text())}
 
+        # the cooking steps in English, one list per recipe, one step per Chinese step (see dataset/README.md)
+        steps_en = DATASET / "processed/steps_en.json"
+        self.steps_en = json.loads(steps_en.read_text()) if steps_en.exists() else {}
+        self._food_vectors: dict[str, tuple[np.ndarray, int]] = {}
+
         self.vectors = {}
         for key in MODELS:
             data = np.load(DATASET / f"embeddings/{key}.npz")
@@ -488,6 +506,7 @@ class Engine:
                              "note": line.get("note"), "nutrition": next((it for it in nutrition["items"] if it["raw"] == line["raw"]), None)}
                             for line in recipe["ingredients"]],
             "steps": recipe["steps"],
+            "steps_en": english if len(english := self.steps_en.get(recipe_id) or []) == len(recipe["steps"]) else None,
             "nutrition": {"recipe_total": nutrition["total"], "recipe_per_serving": nutrition["per_serving"],
                           "servings": nutrition["servings"], "coverage": nutrition["coverage"], "added": nutrition["added"],
                           "dish_serving": self.dish_nutrition[recipe["dish"]]},
@@ -692,6 +711,9 @@ class Engine:
         }
         if image_vector is not None:
             answer["dish_guess"] = self.guess_dish(photo_model, image_vector, components["photo→photo"], query_index)
+        if image:
+            score = self.food_score(photo_model, image_vector)
+            answer["food"] = {"score": round(score, 3), "looks_like_food": score >= NOT_FOOD_BELOW}
         if query_index is not None:
             answer["query_photo"] = self.card(query_index)
         return answer
@@ -751,6 +773,17 @@ class Engine:
         for line in met:
             out.append({"kind": "condition", **line})
         return out
+
+    def food_score(self, model: str, image_vector: np.ndarray) -> float:
+        """How much the photo looks like food rather than some other kind of picture, zero-shot (0 to 1)."""
+        if model not in self._food_vectors:
+            food, other = FOOD_PROMPTS[model]
+            self._food_vectors[model] = (np.stack([self.encode_text(model, p) for p in food + other]), len(food))
+        vectors, n_food = self._food_vectors[model]
+        logits = 100 * (vectors @ image_vector)
+        prob = np.exp(logits - logits.max())
+        prob /= prob.sum()
+        return float(prob[:n_food].sum())
 
     def guess_dish(self, model: str, image_vector: np.ndarray, photo_sims: np.ndarray, skip: int | None) -> list[dict]:
         """Two views of "what dish is this": zero-shot against the 52 dish names, and a vote of the 10 most similar

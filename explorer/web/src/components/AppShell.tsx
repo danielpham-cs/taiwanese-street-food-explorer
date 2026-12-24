@@ -1,4 +1,4 @@
-import { Camera, Moon, Refrigerator, Search, Sun, type LucideIcon } from 'lucide-react'
+import { Camera, ChartBar, ChartScatter, Moon, Refrigerator, Search, Sun, type LucideIcon } from 'lucide-react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useT, type Lang } from '../i18n'
 import { cn } from '../lib/cn'
@@ -13,6 +13,8 @@ function useNavItems(): NavItem[] {
   return [
     { to: '/', label: t.nav.search, icon: Search, match: (p) => p === '/' || p.startsWith('/search') || p.startsWith('/dish/') },
     { to: '/fridge', label: t.nav.fridge, icon: Refrigerator, match: (p) => p.startsWith('/fridge') },
+    { to: '/eval', label: t.nav.eval, icon: ChartBar, match: (p) => p.startsWith('/eval') },
+    { to: '/space', label: t.nav.space, icon: ChartScatter, match: (p) => p.startsWith('/space') },
   ]
 }
 

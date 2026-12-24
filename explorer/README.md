@@ -16,9 +16,10 @@ two CLIP models, which download once (about 1.4 GB) and load in about 10 seconds
 
 The page is in Traditional Chinese and English: the 中文 / EN switch at the top right, remembered by the browser,
 or `?lang=en` in the address. The server returns language-neutral data (keys, numbers, and both names of every
-dish and ingredient) and the page writes every sentence. Recipe titles and steps stay in the original Chinese;
-in English the dish's English name leads, ingredients show their English name with the Chinese beside it, and
-queries and fridge ingredients can be typed in either language.
+dish and ingredient) and the page writes every sentence. Recipe titles stay in the original Chinese; in English
+the dish's English name leads, ingredients show their English name with the Chinese beside it, the cooking steps
+are in English (translated, see `dataset/README.md`), and queries and fridge ingredients can be typed in either
+language.
 
 | Course scenario | On the page |
 | --- | --- |
@@ -31,6 +32,24 @@ queries and fridge ingredients can be typed in either language.
 | Bonus 2. Similar-looking dishes | "看起來很像的料理" on a dish page, or any photo upload |
 | Bonus 3. Ingredients in the fridge | 冰箱 page |
 | Bonus 4. Explainable retrieval | Each result lists why: photo/text similarity (cosine and percentile), shared ingredients, conditions met |
+
+Also on the page:
+
+- **Model:** 自動 / Chinese-CLIP / OpenAI CLIP beside the results (`&model=clip` in the address), and the
+  summary says which model read the text and the photo, so the two models can be compared on the same query.
+- **Not food?** An uploaded photo is compared zero-shot with 5 food prompts and 8 other kinds of picture (an
+  animal, a person, a landscape, a screenshot…). If the food prompts get less than half of the probability, a
+  warning says the results may mean little. On the 303 recipe photos and 4 other food photos the lowest food
+  probability was 0.96 with Chinese-CLIP and 0.86 with OpenAI CLIP; 39 pictures of animals, flowers, landscapes,
+  sport and objects were all flagged (highest 0.35 and 0.43).
+- **評估 / Evaluation:** the numbers of `eval_results.json` as bar charts per task, with a table view.
+- **向量空間 / Embedding map:** every recipe photo and text placed by t-SNE (`dataset/scripts/space.py`), in 3D or
+  flat in 2D; hover a point for its recipe, or pick a dish to join its photos to their texts. In 3D each photo is
+  drawn as itself: drag to turn the space, pinch, Ctrl + scroll or the buttons to zoom, the arrow keys and + − work
+  too. It turns slowly by itself until touched, with a pause button, and not at all for visitors who ask for reduced
+  motion. The photos come from one image of all 303 (`/api/space/atlas.jpg`), which the server makes from the
+  photos when it starts and never stores, so it is not in the repository either.
+- **Google Maps:** a dish page links to a Google Maps search for the dish's Chinese name, to find a shop.
 
 ## How a search is scored (`engine.py`)
 
@@ -46,7 +65,7 @@ queries and fridge ingredients can be typed in either language.
 - Leaving an ingredient out (不要香菜, "without pork", a peanut allergy) also leaves out what is made with it
   (sausages and lard for pork) and dishes named after it.
 - Model: "auto" reads Chinese text and photos with Chinese-CLIP and English text with OpenAI CLIP, which is
-  what the evaluation found best for each language.
+  what the evaluation found best for each language. Choosing a model on the page uses it for both.
 
 ## Evaluation (`evaluate.py`)
 
@@ -88,7 +107,7 @@ the numbers per serving.
 | File | |
 | --- | --- |
 | `engine.py` | Retrieval, query parsing, explanations, fridge recommendation |
-| `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/photos/…`, the page |
+| `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/api/eval`, `/api/space`, `/api/space/atlas.jpg`, `/photos/…`, the page |
 | `static/` | The page, built from `web/` (React, Tailwind): `npm install && npm run build` in `explorer/web` |
 | `evaluate.py`, `eval_queries.json`, `eval_results.md` | Evaluation |
 | `test_engine.py` | Tests |

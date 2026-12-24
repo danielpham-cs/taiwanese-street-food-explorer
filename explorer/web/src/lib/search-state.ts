@@ -1,5 +1,5 @@
 // A search lives in the URL, so it can be shared, reloaded, and walked back with the browser's Back button.
-//   /search?q=蚵仔&time=30&people=2&no=豬肉,香菜&off=group:chicken&img=ab12cd&like=ytower-B02-0168&others=1&all=1
+//   /search?q=蚵仔&time=30&people=2&no=豬肉,香菜&off=group:chicken&img=ab12cd&like=ytower-B02-0168&others=1&all=1&model=clip
 
 export type Filters = {
   time?: number // ready within, minutes
@@ -16,6 +16,7 @@ export type SearchState = {
   like?: string // a recipe whose photo is the query ("find similar-looking dishes")
   others?: boolean // with `like`: leave out the photo's own dish
   all?: boolean // every recipe instead of one card per dish
+  model?: 'cnclip' | 'clip' // one model for text and photos; absent means auto (per language)
   filters: Filters
   off: string[] // chips read from the sentence that the person switched off
 }
@@ -48,6 +49,8 @@ export function fromParams(params: URLSearchParams): SearchState {
   if (like) state.like = like
   if (params.get('others') === '1') state.others = true
   if (params.get('all') === '1') state.all = true
+  const model = params.get('model')
+  if (model === 'cnclip' || model === 'clip') state.model = model
   return state
 }
 
@@ -58,6 +61,7 @@ export function toParams(state: SearchState): URLSearchParams {
   if (state.like) params.set('like', state.like)
   if (state.others) params.set('others', '1')
   if (state.all) params.set('all', '1')
+  if (state.model) params.set('model', state.model)
   const f = state.filters
   if (f.time) params.set('time', String(f.time))
   if (f.people) params.set('people', String(f.people))

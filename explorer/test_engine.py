@@ -181,5 +181,14 @@ class Servings(unittest.TestCase):
                 self.assertLessEqual(engine.card(i)["serving"]["kcal"], 450)
 
 
+class EnglishSteps(unittest.TestCase):
+    def test_every_recipe_has_one_english_step_per_chinese_step(self):
+        for recipe in engine.recipes:
+            with self.subTest(recipe["title"], id=recipe["id"]):
+                english = engine.detail(recipe["id"])["steps_en"]
+                self.assertIsNotNone(english)
+                self.assertFalse([step for step in english if re.search(r"[一-鿿]", step)])
+
+
 if __name__ == "__main__":
     unittest.main()

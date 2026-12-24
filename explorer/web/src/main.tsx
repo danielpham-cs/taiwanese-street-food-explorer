@@ -9,9 +9,11 @@ import { AppShell } from './components/AppShell'
 import { ErrorPage } from './components/ErrorPage'
 import { LangProvider } from './i18n'
 import { DishPage } from './pages/Dish'
+import { EvalPage } from './pages/Eval'
 import { FridgePage } from './pages/Fridge'
 import { HomePage } from './pages/Home'
 import { SearchPage } from './pages/Search'
+import { SpacePage } from './pages/Space'
 import { NotFoundPage } from './pages/NotFound'
 
 if (new URLSearchParams(location.search).has('still')) document.documentElement.classList.add('still')
@@ -30,6 +32,8 @@ const router = createBrowserRouter([
       { path: 'search', element: <SearchPage /> },
       { path: 'dish/:id', element: <DishPage /> },
       { path: 'fridge', element: <FridgePage /> },
+      { path: 'eval', element: <EvalPage /> },
+      { path: 'space', element: <SpacePage /> },
       // dev only: a page that throws, to check the error page
       ...(import.meta.env.DEV ? [{ path: '__boom', element: <Boom /> }] : []),
       { path: '*', element: <NotFoundPage /> },

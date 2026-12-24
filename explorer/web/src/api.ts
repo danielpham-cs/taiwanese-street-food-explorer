@@ -63,6 +63,8 @@ export type SearchResponse = {
   parsed: { clip_text: string; chips: Chip[] } | null
   mode: 'text' | 'photo' | 'hybrid' | 'browse'
   dish_guess?: Guess[]
+  /** for an uploaded photo: how much it looks like food at all (zero-shot), see FOOD_PROMPTS in engine.py */
+  food?: { score: number; looks_like_food: boolean }
   query_photo?: Card
 }
 
@@ -111,6 +113,7 @@ export type Recipe = Card & {
   time: { active_minutes: number; waiting_minutes: number; total_minutes: number }
   ingredients: Ingredient[]
   steps: string[]
+  steps_en: string[] | null // translated from the Chinese, one per step
   nutrition: {
     recipe_total: Nutrients
     recipe_per_serving: Nutrients | null
@@ -125,6 +128,29 @@ export type Recipe = Card & {
 export type FridgeResult = Card & { have: Name[]; missing: Name[]; share: number }
 
 export type Status = { models: Record<string, boolean> }
+
+export type Metrics = { 'hit@1': number; 'p@5': number; mrr: number; 'ndcg@10': number }
+/** explorer/eval_results.json: "text/zh/cnclip/<setting>", "photo/clip/<setting>", "hybrid/<setting>", "dish/<model>" … */
+export type Evaluation = Record<string, Metrics | { zero_shot: number; neighbours: number; score: number }>
+
+export type Space = {
+  recipes: { id: string; dish: string; zh: string; en: string; category: string; title: string }[]
+  models: Record<string, {
+    label: string
+    /** 2-D, 0..1 on both axes */
+    photo: [number, number][]
+    text: [number, number][]
+    /** 3-D, centred, every point within 1 of the centre */
+    photo3: [number, number, number][]
+    text3: [number, number, number][]
+    cosine: { photo_own_text: number; photo_other_text: number; photo_photo: number }
+  }>
+  /** every recipe photo as a square tile in one image, in the order of recipes, `columns` to a row */
+  atlas: { url: string; tile: number; columns: number }
+}
+
+/** the model the search uses: auto picks per language, or one model for everything */
+export type ModelChoice = 'auto' | 'cnclip' | 'clip'
 
 async function json<T>(response: Response): Promise<T> {
   if (!response.ok) {
@@ -142,6 +168,8 @@ export const api = {
   dish: (id: string) => get<Dish>(`/api/dish/${encodeURIComponent(id)}`),
 
   recipe: (id: string) => get<Recipe>(`/api/recipe/${encodeURIComponent(id)}`),
+  evaluation: () => get<Evaluation>('/api/eval'),
+  space: () => get<Space>('/api/space'),
   fridge: (ingredients: string[]) =>
     fetch('/api/fridge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ingredients }) })
       .then((r) => json<{ results: FridgeResult[] }>(r)),
@@ -152,7 +180,7 @@ export const api = {
     const upload = getUpload(state.upload)
     if (upload) form.set('image', upload.blob, 'query.jpg')
     if (state.like) form.set('photo_of', state.like)
-    form.set('model', 'auto')
+    form.set('model', state.model ?? 'auto')
     form.set('group_by_dish', String(!state.all))
     form.set('exclude_dish_of_photo', String(Boolean(state.others)))
     form.set('ignore', JSON.stringify(state.off))

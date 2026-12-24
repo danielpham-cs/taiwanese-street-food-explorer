@@ -1,7 +1,7 @@
 // The dish page: photos and recipes to choose from, then ingredients for any number of servings, the method,
 // nutrition, and other dishes that look alike. /dish/:id?r=<recipe>
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ArrowUpRight, RotateCcw, ScanSearch } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, MapPin, RotateCcw, ScanSearch } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api, type Card, type Dish, type Recipe } from '../api'
@@ -62,16 +62,19 @@ function RecipePicker({ dish, chosen }: { dish: Dish; chosen: Card }) {
 }
 
 function Method({ recipe }: { recipe: Recipe }) {
-  const { t } = useT()
+  const { t, lang } = useT()
+  // English readers get the translated steps where there are some; the Chinese ones otherwise, with a note
+  const english = lang === 'en' && recipe.steps_en ? recipe.steps_en : null
+  const note = english ? t.dish.stepsTranslated : t.dish.stepsNote
   return (
     <section aria-labelledby="steps-title" className="rounded-card bg-card p-6 elev-card md:p-8">
       <h2 id="steps-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.steps}</h2>
-      {t.dish.stepsNote && <p className="mt-1.5 text-[14px] text-ink-2">{t.dish.stepsNote}</p>}
-      <ol className="mt-6 space-y-6" lang="zh-Hant">
-        {recipe.steps.map((step, i) => (
+      {note && <p className="mt-1.5 text-[14px] text-ink-2">{note}</p>}
+      <ol className="mt-6 space-y-6" lang={english ? 'en' : 'zh-Hant'}>
+        {(english ?? recipe.steps).map((step, i) => (
           <li key={i} className="flex gap-4 md:gap-5">
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[16px] font-extrabold text-on-ink tabular">{i + 1}</span>
-            <span className="max-w-[40em] pt-1 text-[17px] leading-[1.75]">{tidy(step)}</span>
+            <span className="max-w-[40em] pt-1 text-[17px] leading-[1.75]">{english ? step : tidy(step)}</span>
           </li>
         ))}
       </ol>
@@ -190,7 +193,20 @@ export function DishPage() {
             </div>
             <div className="flex min-w-0 flex-col">
               <h1 className="text-balance text-[42px] font-extrabold leading-[1.05] tracking-tight md:text-[56px]">{name(data)}</h1>
-              <p className="mt-2 text-[18px] text-ink-2">{other(data)}</p>
+              <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <p className="text-[18px] text-ink-2">{other(data)}</p>
+                {/* a Google Maps search for the dish's Chinese name, which finds places that sell it near the viewer */}
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.zh)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[14px] font-semibold elev-card transition hover:elev-lift"
+                >
+                  <MapPin size={16} className="text-accent" />
+                  {t.dish.maps}
+                  <ArrowUpRight size={14} className="text-ink-3" />
+                </a>
+              </div>
               <div className="my-6 flex divide-x divide-line">
                 <Fact
                   label={t.dish.perServing}

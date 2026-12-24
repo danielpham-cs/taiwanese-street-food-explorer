@@ -24,6 +24,11 @@
   --color-fat: #2a78d6;
   --color-carbs: #eda100;
 
+  /* the embedding map's two kinds of point: categorical slots 1 and 2 of the dataviz reference palette,
+     validated as a pair for scatter plots (all pairs, colour-blind safe) in both modes */
+  --color-series-1: #257de0; /* recipe photos */
+  --color-series-2: #f47230; /* recipe texts */
+
   --radius-card: 1.75rem;
   --radius-tile: 1.25rem;
 
@@ -54,6 +59,8 @@
   --color-protein: #d43b28;
   --color-fat: #3987e5;
   --color-carbs: #c79500;
+  --color-series-1: #338ced;
+  --color-series-2: #e76624;
   --elev-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
   --elev-lift: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 44px rgb(0 0 0 / 0.55);
   --elev-bar: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 36px rgb(0 0 0 / 0.5);
