@@ -49,7 +49,10 @@ Also on the page:
   too. It turns slowly by itself until touched, with a pause button, and not at all for visitors who ask for reduced
   motion. The photos come from one image of all 303 (`/api/space/atlas.jpg`), which the server makes from the
   photos when it starts and never stores, so it is not in the repository either.
-- **Google Maps:** a dish page links to a Google Maps search for the dish's Chinese name, to find a shop.
+- **Google Maps:** 在地圖上找店家 / Find shops on the map, on a dish page, opens Google's map of the places that sell
+  the dish in a window over the page: Google's embedded map (no key needed) searching for the dish's Chinese name,
+  which Google answers around where the visitor is. It needs an internet connection; the map loads only when the
+  window is opened.
 
 ## How a search is scored (`engine.py`)
 

@@ -138,6 +138,22 @@
   animation: rise 0.55s var(--ease-soft) both;
   animation-delay: calc(var(--i, 0) * 35ms);
 }
+/* a window over the page (the dish's map) rises into place over the dimmed page */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+dialog[open] {
+  animation: rise 0.35s var(--ease-soft);
+}
+/* a plain colour: in some browsers ::backdrop does not see the page's colour variables */
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+dialog[open]::backdrop {
+  animation: fade 0.25s ease-out;
+}
 html.still *,
 html.still *::before,
 html.still *::after {

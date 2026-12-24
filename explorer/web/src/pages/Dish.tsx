@@ -2,10 +2,11 @@
 // nutrition, and other dishes that look alike. /dish/:id?r=<recipe>
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { ArrowLeft, ArrowUpRight, MapPin, RotateCcw, ScanSearch } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api, type Card, type Dish, type Recipe } from '../api'
 import { Ingredients } from '../components/Ingredients'
+import { MapDialog } from '../components/MapDialog'
 import { NutritionCard } from '../components/NutritionCard'
 import { Photo } from '../components/Photo'
 import { useT } from '../i18n'
@@ -145,6 +146,7 @@ export function DishPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { t, name, other } = useT()
+  const [mapOpen, setMapOpen] = useState(false)
   const dish = useQuery({ queryKey: ['dish', id], queryFn: () => api.dish(id), staleTime: Infinity })
   const data = dish.data
   const chosen = data?.recipe_list.find((r) => r.id === params.get('r')) ?? data?.recipe_list.find((r) => r.id === data.recipe)
@@ -195,17 +197,17 @@ export function DishPage() {
               <h1 className="text-balance text-[42px] font-extrabold leading-[1.05] tracking-tight md:text-[56px]">{name(data)}</h1>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                 <p className="text-[18px] text-ink-2">{other(data)}</p>
-                {/* a Google Maps search for the dish's Chinese name, which finds places that sell it near the viewer */}
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.zh)}`}
-                  target="_blank"
-                  rel="noreferrer"
+                {/* Google's map of the places that sell the dish, in a window over this page */}
+                <button
+                  type="button"
+                  onClick={() => setMapOpen(true)}
+                  aria-haspopup="dialog"
                   className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[14px] font-semibold elev-card transition hover:elev-lift"
                 >
                   <MapPin size={16} className="text-accent" />
                   {t.dish.maps}
-                  <ArrowUpRight size={14} className="text-ink-3" />
-                </a>
+                </button>
+                <MapDialog dish={data} open={mapOpen} onClose={() => setMapOpen(false)} />
               </div>
               <div className="my-6 flex divide-x divide-line">
                 <Fact
