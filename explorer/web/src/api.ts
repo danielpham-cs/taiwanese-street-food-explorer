@@ -72,6 +72,8 @@ export type DishCard = {
   id: string
   zh: string
   en: string
+  /** what the dish is also called, e.g. 肉燥飯 for 滷肉飯 (dataset/dishes.json) */
+  names: string[]
   category: string
   kcal: number
   recipes: number
@@ -90,7 +92,7 @@ export type DishServing = {
   items: SoldItem[]
 }
 
-export type Dish = DishCard & { names: string[]; serving: DishServing; recipe_list: Card[] }
+export type Dish = DishCard & { serving: DishServing; recipe_list: Card[] }
 
 export type CountNote = { kind: 'no_amount' | 'factor' | 'frying_oil' | string; share?: number }
 export type CountedItem = { name: string; raw: string; grams: number | null; tfda: string | null; kcal?: number; note?: CountNote }

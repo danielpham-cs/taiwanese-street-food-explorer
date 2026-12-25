@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* Design tokens. Light by default; dark when <html data-theme="dark">, which index.html sets from the
-   visitor's choice, or from the system setting until they choose.
+   visitor's choice, or from the system setting until they choose. Paper is always light (see @media print).
    Clean and photo-led: grey canvas, white cards with large radii, near-black ink, one warm accent. */
 @theme {
   --font-sans: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif;
@@ -42,28 +42,45 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-canvas: #0b0b0c;
-  --color-card: #19191b;
-  --color-ink: #f4f4f6;
-  --color-ink-2: #a1a1a7;
-  --color-ink-3: #6c6c72;
-  --color-line: #2a2a2d;
-  --color-fill: #26262a;
-  --color-fill-2: #313136;
-  --color-on-ink: #111113;
-  --color-accent: #ff6a3d;
-  --color-accent-ink: #ff8a63;
-  --color-accent-soft: #3a1e15;
-  --color-protein: #d43b28;
-  --color-fat: #3987e5;
-  --color-carbs: #c79500;
-  --color-series-1: #338ced;
-  --color-series-2: #e76624;
-  --elev-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
-  --elev-lift: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 44px rgb(0 0 0 / 0.55);
-  --elev-bar: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 36px rgb(0 0 0 / 0.5);
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-canvas: #0b0b0c;
+    --color-card: #19191b;
+    --color-ink: #f4f4f6;
+    --color-ink-2: #a1a1a7;
+    --color-ink-3: #6c6c72;
+    --color-line: #2a2a2d;
+    --color-fill: #26262a;
+    --color-fill-2: #313136;
+    --color-on-ink: #111113;
+    --color-accent: #ff6a3d;
+    --color-accent-ink: #ff8a63;
+    --color-accent-soft: #3a1e15;
+    --color-protein: #d43b28;
+    --color-fat: #3987e5;
+    --color-carbs: #c79500;
+    --color-series-1: #338ced;
+    --color-series-2: #e76624;
+    --elev-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
+    --elev-lift: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 44px rgb(0 0 0 / 0.55);
+    --elev-bar: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 36px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* A printed recipe (the dish page's Print button, or the browser's own): dark on white whatever the theme, no
+   shadows; what paper leaves out carries print:hidden. */
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+  :root {
+    --color-canvas: #ffffff;
+    --color-card: #ffffff;
+    --elev-card: none;
+    --elev-lift: none;
+    --elev-bar: none;
+  }
 }
 
 @utility elev-card {

@@ -1,39 +1,70 @@
-// What the recipe needs, with amounts, grouped into the food itself, seasonings and liquids, and tools.
+// What the recipe needs, with amounts, grouped into the food itself, seasonings and liquids, and tools. While
+// cooking, a tap crosses a line off (lib/ticks.ts); on paper every line prints with an empty box to tick by hand.
+import { Check } from 'lucide-react'
 import type { Ingredient, Recipe } from '../api'
 import { useT } from '../i18n'
 import { amount } from '../lib/amount'
+import { cn } from '../lib/cn'
 
-export function Ingredients({ recipe }: { recipe: Recipe }) {
+/** The round box of a line or a step that can be ticked; a tick shows on screen only. */
+export function TickBox({ on }: { on: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'grid size-[22px] shrink-0 place-items-center rounded-full border-2 transition-colors print:border-ink-3 print:bg-transparent',
+        on ? 'border-ink bg-ink text-on-ink' : 'border-ink-3 text-transparent group-hover:border-ink-2',
+      )}
+    >
+      <Check size={14} strokeWidth={3} className="print:hidden" />
+    </span>
+  )
+}
+
+type Line = { line: Ingredient; i: number }
+
+export function Ingredients({ recipe, done, onToggle }: { recipe: Recipe; done: ReadonlySet<number>; onToggle: (i: number) => void }) {
   const { t, lang } = useT()
-  const of = (...roles: Ingredient['role'][]) => recipe.ingredients.filter((line) => roles.includes(line.role))
-  const groups: [string, Ingredient[]][] = [
+  // a line keeps its place in recipe.ingredients, which is what a tick remembers
+  const lines: Line[] = recipe.ingredients.map((line, i) => ({ line, i }))
+  const of = (...roles: Ingredient['role'][]) => lines.filter(({ line }) => roles.includes(line.role))
+  const groups: [string, Line[]][] = [
     [t.dish.main, of('main', 'coating')],
     [t.dish.seasoning, of('seasoning', 'liquid')],
     [t.dish.tool, of('tool')],
   ]
   return (
-    <section aria-labelledby="ingredients-title" className="rounded-card bg-card p-6 elev-card md:p-8">
+    <section aria-labelledby="ingredients-title" className="rounded-card bg-card p-6 elev-card md:p-8 print:p-0">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="ingredients-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.ingredients}</h2>
-        {recipe.servings && <p className="text-[15px] text-ink-2">{t.dish.people(recipe.servings)}</p>}
+        <p className="text-right text-[15px] text-ink-2">
+          {done.size > 0 && <span className="font-semibold text-ink print:hidden">{t.dish.ready(done.size, lines.length)} · </span>}
+          {recipe.servings && t.dish.people(recipe.servings)}
+        </p>
       </div>
-      {groups.filter(([, lines]) => lines.length).map(([title, lines]) => (
+      {groups.filter(([, items]) => items.length).map(([title, items]) => (
         <div key={title} className="mt-6">
-          <h3 className="text-[14px] font-semibold text-ink-2">{title}</h3>
+          <h3 className="text-[14px] font-semibold text-ink-2 print:break-after-avoid">{title}</h3>
           <ul className="mt-1 divide-y divide-line">
-            {lines.map((line, i) => {
+            {items.map(({ line, i }) => {
               const { text, grams } = amount(line, lang)
+              const on = done.has(i)
+              const crossed = on && 'text-ink-3 line-through print:text-ink print:no-underline'
               return (
-                <li key={`${line.raw}${i}`} className="flex items-baseline justify-between gap-4 py-2.5">
-                  <span className="min-w-0 text-[16px] font-medium leading-snug">
-                    {lang === 'en' ? line.en : line.label}
-                    {lang === 'en' && <span className="ml-2 text-[13px] font-normal text-ink-2">{line.label}</span>}
-                    {lang === 'zh' && line.note && <span className="ml-2 text-[13px] font-normal text-ink-2">{line.note}</span>}
-                  </span>
-                  <span className="shrink-0 text-right text-[15px] tabular">
-                    {grams && <span className="mr-2.5 text-[13px] text-ink-2">{grams}</span>}
-                    <span className="font-semibold">{text}</span>
-                  </span>
+                <li key={`${line.raw}${i}`} className="break-inside-avoid">
+                  <label className="group flex cursor-pointer items-baseline gap-3 rounded-lg py-2.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent">
+                    <input type="checkbox" checked={on} onChange={() => onToggle(i)} className="sr-only" />
+                    <span className="self-start pt-px"><TickBox on={on} /></span>
+                    <span className={cn('min-w-0 flex-1 text-[16px] font-medium leading-snug transition-colors', crossed)}>
+                      {lang === 'en' ? line.en : line.label}
+                      {lang === 'en' && <span className="ml-2 text-[13px] font-normal text-ink-2">{line.label}</span>}
+                      {lang === 'zh' && line.note && <span className="ml-2 text-[13px] font-normal text-ink-2">{line.note}</span>}
+                    </span>
+                    <span className={cn('shrink-0 text-right text-[15px] tabular transition-colors', crossed)}>
+                      {grams && <span className="mr-2.5 text-[13px] text-ink-2">{grams}</span>}
+                      <span className="font-semibold">{text}</span>
+                    </span>
+                  </label>
                 </li>
               )
             })}

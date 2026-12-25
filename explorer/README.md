@@ -35,6 +35,19 @@ language.
 
 Also on the page:
 
+- **全部 52 道小吃 / All 52 dishes:** the home page lists every dish by category (小吃 13, 麵類 9, …), each with its
+  photo, both names and how many recipes it has. The category picked stays in the address (`/?c=noodles`).
+- **The dish a search is about:** when a text search is clearly about one dish, a card above the results shows it,
+  with the median calories per serving and time of its recipes, how many recipes there are, and buttons to its page
+  and its map. Clearly means that the query names the dish (by any of its names in `dataset/dishes.json`, so 肉燥飯
+  finds 滷肉飯) and the dish comes first or the query is nothing but its name, or that the first dish scores at
+  least 1.3 times as much as the next (`web/src/lib/dish-answer.ts`). On the 60 labelled queries, which mostly
+  avoid dish names, the card appeared for 38 and named a right dish every time; the most a wrong first dish led
+  the next by was 1.22 times.
+- **Cooking from a dish page:** a tap crosses an ingredient or a step off, and the page counts what is done; the
+  ticks are kept for the browser tab, so a reload keeps them. 列印食譜 / Print recipe prints only the dish's name and
+  numbers, the ingredients (each with an empty circle to tick by hand) and the method, with the source link, dark
+  on white also in dark mode.
 - **Model:** 自動 / Chinese-CLIP / OpenAI CLIP beside the results (`&model=clip` in the address), and the
   summary says which model read the text and the photo, so the two models can be compared on the same query.
 - **Not food?** An uploaded photo is compared zero-shot with 5 food prompts and 8 other kinds of picture (an
@@ -49,8 +62,8 @@ Also on the page:
   too. It turns slowly by itself until touched, with a pause button, and not at all for visitors who ask for reduced
   motion. The photos come from one image of all 303 (`/api/space/atlas.jpg`), which the server makes from the
   photos when it starts and never stores, so it is not in the repository either.
-- **Google Maps:** 在地圖上找店家 / Find shops on the map, on a dish page, opens Google's map of the places that sell
-  the dish in a window over the page: Google's embedded map (no key needed) searching for the dish's Chinese name,
+- **Google Maps:** 在地圖上找店家 / Find shops on the map, on a dish page and on the dish card above search results,
+  opens Google's map of the places that sell the dish in a window over the page: Google's embedded map (no key needed) searching for the dish's Chinese name,
   which Google answers around where the visitor is. It needs an internet connection; the map loads only when the
   window is opened.
 
@@ -103,7 +116,8 @@ it to the site's score doesn't help there (nDCG@10 0.870). A description with a 
 alone. Ten English queries are too few to read much into small differences.
 
 `dataset/.venv/bin/python -m unittest explorer.test_engine` checks how sentences are read, what is left out, and
-the numbers per serving.
+the numbers per serving; `npm test` in `explorer/web` checks the page's own logic (amounts, the address, the two
+languages, which dish a search is about).
 
 ## Files
 

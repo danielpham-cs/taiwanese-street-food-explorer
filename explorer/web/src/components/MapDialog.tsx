@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react'
 import type { Name } from '../api'
 import { useT } from '../i18n'
 
-/** Google's map of the places that sell a dish, in a window over the dish page, so nobody has to leave the site:
+/** Google's map of the places that sell a dish, in a window over the page (the dish page, or the dish card above
+ *  search results), so nobody has to leave the site:
  *  a search for the dish's Chinese name, which Google answers around where the visitor is. Google's embedded map
  *  needs no key and loads only while the window is open; its own link opens the search in Google Maps, for
  *  directions. */

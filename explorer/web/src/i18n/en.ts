@@ -38,6 +38,10 @@ export const en: Dict = {
     fridgeBody: 'Enter what you have, and get Taiwanese dishes you can make right now.',
     fridgeCta: 'Find dishes',
     fridgeSample: ['🥚 egg', '🦐 shrimp', '🥬 cabbage', '🍚 rice', '🍄 mushrooms'],
+    browseTitle: (n: number) => `All ${n} dishes`,
+    browseSub: 'By category; open one for its recipes, its calories and where to eat it.',
+    browseLabel: 'Category',
+    all: 'All',
   },
   categories: {
     snack: 'Snacks', rice: 'Rice', noodles: 'Noodles', breakfast: 'Breakfast', soup: 'Soups', side: 'Sides',
@@ -56,7 +60,7 @@ export const en: Dict = {
     forPhoto: 'Photo search',
     byDish: 'By dish',
     allRecipes: 'All recipes',
-    recipesN: (n: number) => `${n} recipes`,
+    recipesN: (n: number) => `${n} recipe${n === 1 ? '' : 's'}`,
     minutes: (m: number) => {
       if (m < 60) return `${m} min`
       if (m < 1440) return `${Math.round(m / 30) / 2} h`
@@ -71,6 +75,14 @@ export const en: Dict = {
     emptyWithFilters: 'Try removing one:',
     emptyNoFilters: 'Try other words, or upload a photo.',
     uploadLost: 'The photo was cleared when the page reloaded; these results use the text only.',
+  },
+
+  answer: {
+    named: 'The dish you searched for',
+    lead: 'Most likely this dish',
+    kcal: 'Per serving', recipes: 'Recipes', recipesValue: (n: number) => String(n),
+    median: (n: number) => (n === 1 ? 'Calories and time come from its only recipe' : `Calories and time: the median of its ${n} recipes`),
+    open: (n: number) => (n === 1 ? 'See the recipe' : `See ${n} recipes`),
   },
 
   photo: {
@@ -242,6 +254,11 @@ export const en: Dict = {
     mapNote: (query: string) => `Google Maps results for “${query}”`,
     close: 'Close',
     sourceLink: 'See the original recipe on YTower',
+    tickHint: 'While you cook, tap an ingredient or a step to cross it off.',
+    ready: (done: number, all: number) => `${done} of ${all} ready`,
+    stepsDone: (done: number, all: number) => `${done} of ${all} done`,
+    clearTicks: 'Clear ticks',
+    print: 'Print recipe',
     ofServing: 'Per serving', ofAll: 'Whole pot',
     servingOf: (g: number) => `It weighs about ${g} g`,
     basisRecipe: 'Estimated from this recipe’s ingredients',

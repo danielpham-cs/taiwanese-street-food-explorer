@@ -20,6 +20,7 @@ import pathlib
 import re
 import threading
 from dataclasses import dataclass, field
+from statistics import median_high
 
 import numpy as np
 
@@ -514,12 +515,14 @@ class Engine:
         }
 
     def dish_card(self, dish_id: str) -> dict:
+        """A dish in short: its names, the photo of its typical recipe, and the median time and calories per serving
+        of its recipes (the serving as sold is in dish())."""
         dish, i = self.dishes[dish_id], self.typical[dish_id]
-        recipe = self.recipes[i]
-        minutes = sorted(self.recipes[j]["time"]["total_minutes"] for j in self.dish_members[dish_id])
-        return {"id": dish_id, "zh": dish["zh"], "en": dish["en"], "category": recipe["dish_category"],
-                "tainan": bool(recipe.get("tainan")), "kcal": self.dish_nutrition[dish_id]["serving"]["kcal"],
-                "recipes": len(self.dish_members[dish_id]), "minutes": minutes[len(minutes) // 2],
+        recipe, members = self.recipes[i], self.dish_members[dish_id]
+        return {"id": dish_id, "zh": dish["zh"], "en": dish["en"], "names": dish.get("names", []),
+                "category": recipe["dish_category"], "tainan": bool(recipe.get("tainan")),
+                "kcal": median_high(self.meta[j]["serving"]["kcal"] for j in members),
+                "recipes": len(members), "minutes": median_high(self.recipes[j]["time"]["total_minutes"] for j in members),
                 "photo": f"/photos/{recipe['id']}.jpg", "recipe": recipe["id"], "first": recipe["id"]}
 
     def dish_list(self) -> list[dict]:
@@ -527,8 +530,7 @@ class Engine:
 
     def dish(self, dish_id: str) -> dict:
         """A dish page: the dish, its serving as sold (TFDA), and every recipe for it."""
-        return {**self.dish_card(dish_id), "names": self.dishes[dish_id].get("names", []),
-                "serving": self.dish_nutrition[dish_id],
+        return {**self.dish_card(dish_id), "serving": self.dish_nutrition[dish_id],
                 "recipe_list": [self.card(i) for i in self.dish_members[dish_id]]}
 
     # ---------------------------------------------------------------- models

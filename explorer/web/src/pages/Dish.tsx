@@ -1,7 +1,9 @@
 // The dish page: photos and recipes to choose from, then ingredients for any number of servings, the method,
 // nutrition, and other dishes that look alike. /dish/:id?r=<recipe>
+// While cooking, ingredients and steps can be crossed off; printed (print:hidden marks what paper leaves out), the
+// page is the dish's name, its numbers, the ingredients and the method.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ArrowUpRight, MapPin, RotateCcw, ScanSearch } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, MapPin, Printer, RotateCcw, ScanSearch } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { api, type Card, type Dish, type Recipe } from '../api'
@@ -13,6 +15,7 @@ import { useT } from '../i18n'
 import { tidy } from '../lib/amount'
 import { cn } from '../lib/cn'
 import { searchHref } from '../lib/search-state'
+import { useTicks } from '../lib/ticks'
 import { useTitle } from '../lib/title'
 
 function Fact({ label, value, sub, href }: { label: string; value: ReactNode; sub?: string; href?: string }) {
@@ -62,31 +65,53 @@ function RecipePicker({ dish, chosen }: { dish: Dish; chosen: Card }) {
   )
 }
 
-function Method({ recipe }: { recipe: Recipe }) {
+function Method({ recipe, done, onToggle }: { recipe: Recipe; done: ReadonlySet<number>; onToggle: (i: number) => void }) {
   const { t, lang } = useT()
   // English readers get the translated steps where there are some; the Chinese ones otherwise, with a note
   const english = lang === 'en' && recipe.steps_en ? recipe.steps_en : null
   const note = english ? t.dish.stepsTranslated : t.dish.stepsNote
+  const steps = english ?? recipe.steps
   return (
-    <section aria-labelledby="steps-title" className="rounded-card bg-card p-6 elev-card md:p-8">
-      <h2 id="steps-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.steps}</h2>
+    <section aria-labelledby="steps-title" className="rounded-card bg-card p-6 elev-card md:p-8 print:mt-4 print:p-0">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id="steps-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.steps}</h2>
+        {done.size > 0 && <p className="text-[15px] font-semibold print:hidden">{t.dish.stepsDone(done.size, steps.length)}</p>}
+      </div>
       {note && <p className="mt-1.5 text-[14px] text-ink-2">{note}</p>}
-      <ol className="mt-6 space-y-6" lang={english ? 'en' : 'zh-Hant'}>
-        {(english ?? recipe.steps).map((step, i) => (
-          <li key={i} className="flex gap-4 md:gap-5">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-[16px] font-extrabold text-on-ink tabular">{i + 1}</span>
-            <span className="max-w-[40em] pt-1 text-[17px] leading-[1.75]">{english ? step : tidy(step)}</span>
-          </li>
-        ))}
+      <ol className="mt-6 space-y-4 print:space-y-3" lang={english ? 'en' : 'zh-Hant'}>
+        {steps.map((step, i) => {
+          const on = done.has(i)
+          return (
+            <li key={i} className="break-inside-avoid">
+              <label className="group -m-2 flex cursor-pointer gap-4 rounded-2xl p-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent md:gap-5">
+                <input type="checkbox" checked={on} onChange={() => onToggle(i)} className="sr-only" />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'grid size-9 shrink-0 place-items-center rounded-full text-[16px] font-extrabold tabular transition-colors print:border-2 print:border-ink print:bg-transparent print:text-ink',
+                    on ? 'bg-fill text-ink-2' : 'bg-ink text-on-ink',
+                  )}
+                >
+                  {on ? <Check size={18} strokeWidth={3} className="print:hidden" /> : i + 1}
+                  {on && <span className="hidden print:inline">{i + 1}</span>}
+                </span>
+                <span className={cn('max-w-[40em] pt-1 text-[17px] leading-[1.75] transition-colors', on && 'text-ink-3 print:text-ink')}>
+                  {english ? step : tidy(step)}
+                </span>
+              </label>
+            </li>
+          )
+        })}
       </ol>
       <a
         href={recipe.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-7 inline-flex items-center gap-1 text-[14px] font-semibold text-ink-2 underline-offset-4 hover:text-ink hover:underline"
+        className="mt-7 inline-flex items-center gap-1 text-[14px] font-semibold text-ink-2 underline-offset-4 hover:text-ink hover:underline print:mt-6 print:inline print:font-normal"
       >
         {t.dish.sourceLink}
-        <ArrowUpRight size={15} />
+        <ArrowUpRight size={15} className="print:hidden" />
+        <span className="hidden print:inline">{t.paren(recipe.url)}</span>
       </a>
     </section>
   )
@@ -161,13 +186,14 @@ export function DishPage() {
   // the previous recipe stays up while the next one of the same dish loads, but never another dish's
   const recipe = detail.data?.dish === id ? detail.data : undefined
   const failed = dish.error ?? detail.error
+  const ticks = useTicks(recipe?.id)
 
   return (
-    <div className="mx-auto max-w-6xl px-5 md:px-8">
+    <div className="mx-auto max-w-6xl px-5 md:px-8 print:max-w-none print:px-0">
       <button
         type="button"
         onClick={() => (location.key !== 'default' ? navigate(-1) : navigate('/'))}
-        className="-ml-2 mt-2 inline-flex h-10 items-center gap-1.5 rounded-full pl-2 pr-4 text-[14px] font-semibold text-ink-2 transition hover:bg-card hover:text-ink"
+        className="-ml-2 mt-2 inline-flex h-10 items-center gap-1.5 rounded-full pl-2 pr-4 text-[14px] font-semibold text-ink-2 transition hover:bg-card hover:text-ink print:hidden"
       >
         <ArrowLeft size={18} />
         {t.dish.back}
@@ -189,27 +215,31 @@ export function DishPage() {
 
       {data && chosen && (
         <>
-          <div className="mt-3 grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-10">
-            <div className="aspect-[4/3] overflow-hidden rounded-card bg-fill elev-card md:aspect-auto md:min-h-[440px]">
+          <div className="mt-3 grid gap-6 md:grid-cols-[1.1fr_1fr] md:gap-10 print:mt-0 print:block">
+            <div className="aspect-[4/3] overflow-hidden rounded-card bg-fill elev-card md:aspect-auto md:min-h-[440px] print:hidden">
               <Photo key={chosen.id} src={chosen.photo} alt={`${name(data)} ${chosen.title}`} sizes="(min-width: 768px) 620px, 100vw" eager />
             </div>
             <div className="flex min-w-0 flex-col">
-              <h1 className="text-balance text-[42px] font-extrabold leading-[1.05] tracking-tight md:text-[56px]">{name(data)}</h1>
+              <h1 className="text-balance text-[42px] font-extrabold leading-[1.05] tracking-tight md:text-[56px] print:text-[32px]">{name(data)}</h1>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p className="text-[18px] text-ink-2">{other(data)}</p>
+                <p className="text-[18px] text-ink-2">
+                  {other(data)}
+                  {/* on paper the recipe picker is left out, so the name of the recipe goes here */}
+                  {chosen.title !== data.zh && <span className="hidden print:inline"> · {chosen.title}</span>}
+                </p>
                 {/* Google's map of the places that sell the dish, in a window over this page */}
                 <button
                   type="button"
                   onClick={() => setMapOpen(true)}
                   aria-haspopup="dialog"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[14px] font-semibold elev-card transition hover:elev-lift"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[14px] font-semibold elev-card transition hover:elev-lift print:hidden"
                 >
                   <MapPin size={16} className="text-accent" />
                   {t.dish.maps}
                 </button>
                 <MapDialog dish={data} open={mapOpen} onClose={() => setMapOpen(false)} />
               </div>
-              <div className="my-6 flex divide-x divide-line">
+              <div className="my-6 flex divide-x divide-line print:my-5">
                 <Fact
                   label={t.dish.perServing}
                   value={<>{chosen.serving.kcal} <span className="text-[14px] font-semibold text-ink-2">kcal</span></>}
@@ -223,23 +253,48 @@ export function DishPage() {
                 />
                 <Fact label={t.dish.serves} value={chosen.servings ? t.dish.people(chosen.servings) : t.dish.unknown} />
               </div>
-              <div className="mt-auto">
+              <div className="mt-auto print:hidden">
                 <RecipePicker dish={data} chosen={chosen} />
               </div>
             </div>
           </div>
           {recipe ? (
             <>
-              <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_400px]">
-                <div className="grid min-w-0 gap-5">
-                  <Ingredients recipe={recipe} />
-                  <Method recipe={recipe} />
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 lg:mt-12 print:hidden">
+                <p className="text-[14px] text-ink-2">{t.dish.tickHint}</p>
+                <div className="flex gap-2">
+                  {ticks.count > 0 && (
+                    <button
+                      type="button"
+                      onClick={ticks.clear}
+                      className="inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-ink-2 transition hover:bg-card hover:text-ink"
+                    >
+                      <RotateCcw size={15} />
+                      {t.dish.clearTicks}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-card px-4 text-[14px] font-semibold elev-card transition hover:elev-lift"
+                  >
+                    <Printer size={16} />
+                    {t.dish.print}
+                  </button>
                 </div>
-                <div className="min-w-0 lg:sticky lg:top-[88px]">
+              </div>
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] print:mt-0 print:block">
+                <div className="grid min-w-0 gap-5 print:block">
+                  <Ingredients recipe={recipe} done={ticks.ingredients} onToggle={(i) => ticks.toggle('ingredients', i)} />
+                  <Method recipe={recipe} done={ticks.steps} onToggle={(i) => ticks.toggle('steps', i)} />
+                </div>
+                <div className="min-w-0 lg:sticky lg:top-[88px] print:hidden">
                   <NutritionCard key={recipe.id} recipe={recipe} />
                 </div>
               </div>
-              <LooksAlike recipe={recipe} />
+              <div className="print:hidden">
+                <LooksAlike recipe={recipe} />
+              </div>
             </>
           ) : detail.isPending && (
             <div className="mt-8 grid gap-5 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_400px]">

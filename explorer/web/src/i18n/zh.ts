@@ -37,6 +37,10 @@ export const zh = {
     fridgeBody: '輸入手邊的食材，推薦現在就能做的台灣料理。',
     fridgeCta: '開始配對',
     fridgeSample: ['🥚 雞蛋', '🦐 蝦仁', '🥬 高麗菜', '🍚 白飯', '🍄 香菇'],
+    browseTitle: (n: number) => `全部 ${n} 道小吃`,
+    browseSub: '依類別瀏覽；點一道，看它的做法、熱量和哪裡吃得到。',
+    browseLabel: '類別',
+    all: '全部',
   },
   categories: {
     snack: '小吃', rice: '飯類', noodles: '麵類', breakfast: '早餐', soup: '湯品', side: '小菜',
@@ -65,6 +69,14 @@ export const zh = {
     emptyWithFilters: '試著移除一個條件：',
     emptyNoFilters: '換個說法，或上傳一張照片試試。',
     uploadLost: '重新整理後，剛才的照片已清除；以下只依文字搜尋。',
+  },
+
+  answer: {
+    named: '你搜尋的料理',
+    lead: '最可能是這道',
+    kcal: '每份熱量', recipes: '做法', recipesValue: (n: number) => `${n} 種`,
+    median: (n: number) => (n === 1 ? '熱量和時間來自它唯一的食譜' : `熱量和時間是 ${n} 個食譜的中位數`),
+    open: (n: number) => (n === 1 ? '看做法' : `看 ${n} 種做法`),
   },
 
   photo: {
@@ -236,6 +248,11 @@ export const zh = {
     mapNote: (query: string) => `Google 地圖搜尋「${query}」的結果`,
     close: '關閉',
     sourceLink: '在楊桃美食網看原食譜',
+    tickHint: '做菜時，點一下食材或步驟就能劃掉。',
+    ready: (done: number, all: number) => `已備好 ${done}/${all}`,
+    stepsDone: (done: number, all: number) => `完成 ${done}/${all}`,
+    clearTicks: '清除勾選',
+    print: '列印食譜',
     ofServing: '每份', ofAll: '整鍋',
     servingOf: (g: number) => `一份約 ${g} g`,
     basisRecipe: '依這份食譜的食材估算',

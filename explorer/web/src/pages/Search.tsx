@@ -3,6 +3,7 @@ import { RotateCcw, SearchX } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { api } from '../api'
+import { DishAnswer } from '../components/DishAnswer'
 import { FilterBar } from '../components/FilterBar'
 import { PhotoAnswer } from '../components/PhotoAnswer'
 import { usePhotoSearch } from '../components/PhotoSearch'
@@ -11,6 +12,7 @@ import { SearchBar } from '../components/SearchBar'
 import { Segmented } from '../components/Segmented'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
+import { dishAnswer } from '../lib/dish-answer'
 import { fromParams, hasQuery, searchHref, toParams, type SearchState } from '../lib/search-state'
 import { useTitle } from '../lib/title'
 import { getUpload } from '../lib/uploads'
@@ -34,7 +36,7 @@ export function SearchPage() {
     queryFn: async () => {
       const started = performance.now()
       const data = await api.search(effective)
-      return { ...data, seconds: (performance.now() - started) / 1000 }
+      return { ...data, q: effective.q, seconds: (performance.now() - started) / 1000 }
     },
     enabled: hasQuery(effective),
     placeholderData: keepPreviousData,
@@ -52,6 +54,8 @@ export function SearchPage() {
   const data = results.data
   const warming = results.isFetching && status.data && !Object.values(status.data.models).every(Boolean)
   const stale = results.isPlaceholderData
+  // a text search clearly about one dish gets that dish in short above the results
+  const answer = data?.mode === 'text' && meta.data ? dishAnswer(data.q, data.results, meta.data.dishes) : null
 
   if (!hasQuery(effective)) {
     return (
@@ -107,6 +111,12 @@ export function SearchPage() {
       {data?.dish_guess && !state.others && (
         <div className="mt-5">
           <PhotoAnswer guesses={data.dish_guess} photo={photoUrl} food={data.food} />
+        </div>
+      )}
+
+      {answer && (
+        <div className={cn('mt-5 transition-opacity', stale && 'opacity-50')}>
+          <DishAnswer key={answer.dish.id} answer={answer} />
         </div>
       )}
 

@@ -26,7 +26,7 @@ Recipe photos are not in git. If `dataset/processed/images/` is missing, run `py
 | 3. CLIP-based representation | Photo and text vectors from OpenAI CLIP and Chinese-CLIP (both ViT-B/16): `dataset/scripts/embed.py`, `dataset/embeddings/` |
 | 4. Multimodal retrieval | Text, photo, cross-modal and hybrid search, with limits and ingredients read from the sentence: [explorer/](explorer/README.md), evaluated in [explorer/eval_results.md](explorer/eval_results.md) |
 | 5. Nutrition and calorie estimation | Each ingredient matched to a TFDA food; per recipe and per serving: `dataset/scripts/nutrition.py` |
-| 6. Interactive search interface | A web page in Chinese and English: search, a page per dish, and the fridge page |
+| 6. Interactive search interface | A web page in Chinese and English: search, every dish by category, a page per dish to cook and print from, and the fridge page |
 | Optional 1–4 | Conditions in a question, similar-looking dishes, ingredients in the fridge → dishes, and the reasons for every result |
 
 ## Scope

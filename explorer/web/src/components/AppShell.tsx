@@ -64,7 +64,7 @@ function TopBar() {
   const { pathname } = useLocation()
   const { t } = useT()
   return (
-    <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-xl print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:h-[72px] md:px-8">
         <Link to="/" className="rounded-xl" aria-label={t.brand}>
           <Logo />
@@ -104,7 +104,7 @@ function BottomNav() {
   const { t } = useT()
   const { pick } = usePhotoSearch()
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),14px)] md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),14px)] md:hidden print:hidden">
       <nav aria-label={t.nav.menu} className="pointer-events-auto flex gap-1 rounded-full bg-card/95 p-1.5 elev-bar backdrop-blur">
         {items.map((item) => {
           const active = item.match(pathname)
@@ -136,7 +136,7 @@ function BottomNav() {
 function Footer() {
   const { t } = useT()
   return (
-    <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 text-[12px] leading-relaxed text-ink-3 md:px-8 md:pb-12">
+    <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 text-[12px] leading-relaxed text-ink-3 md:px-8 md:pb-12 print:hidden">
       {t.footer}
     </footer>
   )
