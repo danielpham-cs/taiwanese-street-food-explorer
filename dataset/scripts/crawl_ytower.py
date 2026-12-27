@@ -107,7 +107,7 @@ def main() -> None:
     parser.add_argument("--per-dish", type=int, default=8)
     args = parser.parse_args()
 
-    rules = json.loads((ROOT / "dishes.json").read_text())
+    rules = json.loads((ROOT / "dishes.json").read_text(encoding="utf-8"))
     recipes = index()
     print(f"index: {len(recipes)} recipes")
     chosen = select(recipes, rules, args.per_dish)
@@ -146,12 +146,12 @@ def main() -> None:
                 "steps": [html.unescape(step) for step in steps if step],
                 "servings": data.get("recipeYield"),
                 "total_time": data.get("totalTime"),
-                "image": str(image.relative_to(ROOT)) if image else None,
+                "image": image.relative_to(ROOT).as_posix() if image else None,
                 "image_url": image_url,
             })
         print(f"  {dish['id']:<26} {len(chosen[dish['id']])}")
 
-    (ROOT / "recipes.json").write_text(json.dumps(records, ensure_ascii=False, indent=1) + "\n")
+    (ROOT / "recipes.json").write_text(json.dumps(records, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"build: {len(records)} recipes → dataset/recipes.json")
 
 

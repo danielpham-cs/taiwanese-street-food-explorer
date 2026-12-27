@@ -48062,5 +48062,2953 @@
   },
   "clip_text_zh": "青椒皮蛋豆腐，台灣皮蛋豆腐，主要食材：青椒、豆腐、皮蛋、辣椒",
   "clip_text_en": "Century egg tofu, a Taiwanese dish with green pepper, tofu, century egg, chili"
+ },
+ {
+  "id": "ytower-F04-0741",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/F04-0741",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "瓜果類,素食",
+  "ingredients": [
+   {
+    "raw": "冬瓜磚 180公克",
+    "name": "冬瓜糖磚",
+    "quantity": 180.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 180.0,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "水 1600㏄",
+    "name": "水",
+    "quantity": 1600.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1600.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜糖磚"
+  ],
+  "main_ingredients_en": [
+   "winter melon sugar block"
+  ],
+  "steps": [
+   "取一深鍋,倒入水煮沸,再放入冬瓜磚,拌煮均勻至冬瓜磚融化後熄火。",
+   "待作法1涼後即可飲用,也可依喜好加入適量冰塊。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "1780 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 6,
+   "waiting_minutes": 0,
+   "total_minutes": 6,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F04-0741.jpg",
+   "original_size": [
+    800,
+    770
+   ],
+   "size": [
+    512,
+    493
+   ],
+   "ahash": "1f1f83830363030b",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "冬瓜茶，台灣冬瓜茶，主要食材：冬瓜糖磚",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon sugar block"
+ },
+ {
+  "id": "ytower-F04-0870",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/F04-0870",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "瓜果類,素食",
+  "ingredients": [
+   {
+    "raw": "冬瓜皮 600公克",
+    "name": "冬瓜皮",
+    "quantity": 600.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 600.0,
+    "en": "winter melon rind"
+   },
+   {
+    "raw": "紅棗 10粒",
+    "name": "紅棗",
+    "quantity": 10.0,
+    "unit": "粒",
+    "note": null,
+    "role": "main",
+    "grams": 40.0,
+    "en": "red dates"
+   },
+   {
+    "raw": "水 1500cc",
+    "name": "水",
+    "quantity": 1500.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1500.0,
+    "en": "water"
+   },
+   {
+    "raw": "紅糖 100公克",
+    "name": "紅糖",
+    "quantity": 100.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 100.0,
+    "en": "raw cane sugar"
+   },
+   {
+    "raw": "二砂糖 50公克",
+    "name": "糖",
+    "quantity": 50.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 50.0,
+    "en": "sugar"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜皮",
+   "紅棗",
+   "紅糖"
+  ],
+  "main_ingredients_en": [
+   "winter melon rind",
+   "red dates",
+   "raw cane sugar"
+  ],
+  "steps": [
+   "冬瓜皮洗淨切小片。",
+   "紅棗洗淨劃三刀。",
+   "所有材料放入鍋中加入水,蓋上煮滾,改小火煮30分鐘後熄火,將渣撈出。",
+   "放入調味料煮勻即可。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "2240 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 44,
+   "waiting_minutes": 0,
+   "total_minutes": 44,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F04-0870.jpg",
+   "original_size": [
+    800,
+    928
+   ],
+   "size": [
+    441,
+    512
+   ],
+   "ahash": "fffffd81818181c3",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "冬瓜茶，台灣冬瓜茶，主要食材：冬瓜皮、紅棗、紅糖",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon rind, red dates, raw cane sugar"
+ },
+ {
+  "id": "ytower-I01-0460",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-0460",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "冬瓜磚 150公克",
+    "name": "冬瓜糖磚",
+    "quantity": 150.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 150.0,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "水 1300㏄",
+    "name": "水",
+    "quantity": 1300.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1300.0,
+    "en": "water"
+   },
+   {
+    "raw": "冰塊 適量",
+    "name": "冰塊",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "tool",
+    "grams": null,
+    "en": "ice"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜糖磚"
+  ],
+  "main_ingredients_en": [
+   "winter melon sugar block"
+  ],
+  "steps": [
+   "切取150公克的冬瓜磚,備用。",
+   "取鍋,加入1800cc的水煮滾,再放入冬瓜磚,拌煮均勻至冬瓜磚融化後熄火。",
+   "作法1待涼後即可飲用,亦可依個人喜好加入適量冰塊。"
+  ],
+  "servings": {
+   "value": 2,
+   "estimated": true,
+   "basis": "1450 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 8,
+   "waiting_minutes": 0,
+   "total_minutes": 8,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-0460.jpg",
+   "original_size": [
+    800,
+    1062
+   ],
+   "size": [
+    386,
+    512
+   ],
+   "ahash": "ffffe70303c2c0c0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "冬瓜茶，台灣冬瓜茶，主要食材：冬瓜糖磚",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon sugar block"
+ },
+ {
+  "id": "ytower-I01-074",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-074",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "冬瓜茶磚 1塊",
+    "name": "冬瓜糖磚",
+    "quantity": 1.0,
+    "unit": "塊",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "水 3杯",
+    "name": "水",
+    "quantity": 3.0,
+    "unit": "杯",
+    "note": null,
+    "role": "liquid",
+    "grams": 720.0,
+    "en": "water"
+   },
+   {
+    "raw": "氣泡式礦泉水 1/2杯",
+    "name": "氣泡式礦泉水",
+    "quantity": 0.5,
+    "unit": "杯",
+    "note": null,
+    "role": "main",
+    "grams": 60.0,
+    "en": "sparkling water"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜糖磚",
+   "氣泡式礦泉水"
+  ],
+  "main_ingredients_en": [
+   "winter melon sugar block",
+   "sparkling water"
+  ],
+  "steps": [
+   "小時候最愛喝的冬瓜茶,只要有了冬瓜茶磚,也可以在家自己做喔。",
+   "先將鍋中的水煮到沸騰。",
+   "接著將冬瓜茶磚放進滾水中。",
+   "輕輕攪拌冬瓜茶磚,避免燒焦沾黏鍋底。",
+   "等到冬瓜茶磚完全溶解後,就可以起鍋放涼。",
+   "食用時可依個人喜好加入冷開水稀釋,調至適當甜度即可。",
+   "如果想要嚐試新口味,不妨準備半杯氣泡式礦泉水。",
+   "將冬瓜茶加入氣泡式礦泉水中,簡單提升傳統的美味,滋味不容錯過喔。"
+  ],
+  "servings": null,
+  "time": {
+   "active_minutes": 20,
+   "waiting_minutes": 0,
+   "total_minutes": 20,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-074.jpg",
+   "original_size": [
+    800,
+    1000
+   ],
+   "size": [
+    410,
+    512
+   ],
+   "ahash": "fca0002c79e3d9bf",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "冬瓜茶，台灣冬瓜茶，主要食材：冬瓜糖磚、氣泡式礦泉水",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon sugar block, sparkling water"
+ },
+ {
+  "id": "ytower-I01-0459",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "黑糖冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-0459",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "黑糖冬瓜磚 200公克",
+    "name": "冬瓜糖磚",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "水 1800㏄",
+    "name": "水",
+    "quantity": 1800.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1800.0,
+    "en": "water"
+   },
+   {
+    "raw": "冰塊 適量",
+    "name": "冰塊",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "tool",
+    "grams": null,
+    "en": "ice"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜糖磚"
+  ],
+  "main_ingredients_en": [
+   "winter melon sugar block"
+  ],
+  "steps": [
+   "取鍋,加入1800cc的水煮滾,再放入黑糖冬瓜磚,拌煮均勻至黑糖冬瓜磚融化後熄火。",
+   "作法1待涼後即可飲用,亦可依個人喜好加入適量冰塊。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "2000 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 6,
+   "waiting_minutes": 0,
+   "total_minutes": 6,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-0459.jpg",
+   "original_size": [
+    800,
+    950
+   ],
+   "size": [
+    431,
+    512
+   ],
+   "ahash": "e1e1e1ffc3c3c3c3",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "黑糖冬瓜茶，台灣冬瓜茶，主要食材：冬瓜糖磚",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon sugar block"
+ },
+ {
+  "id": "ytower-I01-0538",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "黑糖冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-0538",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "冬瓜糖塊 500公克",
+    "name": "冬瓜糖磚",
+    "quantity": 500.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 500.0,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "紅糖 100公克",
+    "name": "紅糖",
+    "quantity": 100.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 100.0,
+    "en": "raw cane sugar"
+   },
+   {
+    "raw": "冷水 3500㏄",
+    "name": "水",
+    "quantity": 3500.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 3500.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜糖磚",
+   "紅糖"
+  ],
+  "main_ingredients_en": [
+   "winter melon sugar block",
+   "raw cane sugar"
+  ],
+  "steps": [
+   "在鍋中加入3500cc的冷水,放入冬瓜糖塊,以大火煮至溶化且滾沸。",
+   "加入紅糖攪拌至溶化。",
+   "待冷卻後,放入冰箱中冷藏即可。"
+  ],
+  "servings": {
+   "value": 6,
+   "estimated": true,
+   "basis": "4100 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 10,
+   "waiting_minutes": 0,
+   "total_minutes": 10,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-0538.jpg",
+   "original_size": [
+    800,
+    1047
+   ],
+   "size": [
+    391,
+    512
+   ],
+   "ahash": "fe7e76ff83030080",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "黑糖冬瓜茶，台灣冬瓜茶，主要食材：冬瓜糖磚、紅糖",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon sugar block, raw cane sugar"
+ },
+ {
+  "id": "ytower-I01-0668",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "黑糖冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-0668",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "冬瓜糖磚 300公克",
+    "name": "冬瓜糖磚",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "水 1500cc",
+    "name": "水",
+    "quantity": 1500.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1500.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "冬瓜糖磚"
+  ],
+  "main_ingredients_en": [
+   "winter melon sugar block"
+  ],
+  "steps": [
+   "取500公克的冬瓜糖磚和1500cc的水放入鍋中,煮滾後關小火,煮至糖磚融化即可。",
+   "水量多寡影響茶的甜度,可依照個人喜好調整。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "1800 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 6,
+   "waiting_minutes": 0,
+   "total_minutes": 6,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-0668.jpg",
+   "original_size": [
+    750,
+    938
+   ],
+   "size": [
+    409,
+    512
+   ],
+   "ahash": "ffff8f8f8f8f8181",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "黑糖冬瓜茶，台灣冬瓜茶，主要食材：冬瓜糖磚",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with winter melon sugar block"
+ },
+ {
+  "id": "ytower-I01-243",
+  "dish": "winter-melon-tea",
+  "dish_zh": "冬瓜茶",
+  "dish_en": "Winter melon tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "雙葉冬瓜茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-243",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "乾荷葉 10g",
+    "name": "乾荷葉",
+    "quantity": 10.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 10.0,
+    "en": "dried lotus leaves"
+   },
+   {
+    "raw": "淡竹葉 10g",
+    "name": "淡竹葉",
+    "quantity": 10.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 10.0,
+    "en": "lophatherum leaves"
+   },
+   {
+    "raw": "冬瓜糖磚 600g",
+    "name": "冬瓜糖磚",
+    "quantity": 600.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 600.0,
+    "en": "winter melon sugar block"
+   },
+   {
+    "raw": "水 1200㏄",
+    "name": "水",
+    "quantity": 1200.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1200.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "乾荷葉",
+   "淡竹葉",
+   "冬瓜糖磚"
+  ],
+  "main_ingredients_en": [
+   "dried lotus leaves",
+   "lophatherum leaves",
+   "winter melon sugar block"
+  ],
+  "steps": [
+   "將乾荷葉、竹葉洗淨後,與水一同置入鍋中,大火煮至沸騰後,轉小火再續煮15分鐘。",
+   "將冬瓜糖磚放入作法1的鍋中,再續煮約5分鐘至完全溶解時熄火,靜置放涼即可。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "1820 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 25,
+   "waiting_minutes": 5,
+   "total_minutes": 30,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-243.jpg",
+   "original_size": [
+    800,
+    999
+   ],
+   "size": [
+    410,
+    512
+   ],
+   "ahash": "ff79717b0184c080",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "雙葉冬瓜茶，台灣冬瓜茶，主要食材：乾荷葉、淡竹葉、冬瓜糖磚",
+  "clip_text_en": "Winter melon tea, a Taiwanese dish with dried lotus leaves, lophatherum leaves, winter melon sugar block"
+ },
+ {
+  "id": "ytower-F07-0567",
+  "dish": "papaya-milk",
+  "dish_zh": "木瓜牛奶",
+  "dish_en": "Papaya milk",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "木瓜牛奶",
+  "url": "https://www.ytower.com.tw/recipe/F07-0567",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "水果類",
+  "ingredients": [
+   {
+    "raw": "木瓜 150公克",
+    "name": "木瓜",
+    "quantity": 150.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 150.0,
+    "en": "papaya"
+   },
+   {
+    "raw": "鮮奶 300cc",
+    "name": "牛奶",
+    "quantity": 300.0,
+    "unit": "cc",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "milk"
+   },
+   {
+    "raw": "二砂糖 10公克",
+    "name": "糖",
+    "quantity": 10.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 10.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "冰塊 適量",
+    "name": "冰塊",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "tool",
+    "grams": null,
+    "en": "ice"
+   }
+  ],
+  "main_ingredients": [
+   "木瓜",
+   "牛奶"
+  ],
+  "main_ingredients_en": [
+   "papaya",
+   "milk"
+  ],
+  "steps": [
+   "取一成品杯,裝入適量的冰塊備用。",
+   "將木瓜去皮、去籽、切塊,放入果汁機中。",
+   "再於作法2果汁機中倒入鮮奶、二砂糖、冰塊打勻。",
+   "將作法3的木瓜牛奶倒入成品杯中即可。"
+  ],
+  "servings": {
+   "value": 1,
+   "estimated": true,
+   "basis": "450 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 12,
+   "waiting_minutes": 0,
+   "total_minutes": 12,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F07-0567.jpg",
+   "original_size": [
+    800,
+    921
+   ],
+   "size": [
+    445,
+    512
+   ],
+   "ahash": "ffff3f8081e1e1e0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "木瓜牛奶，台灣木瓜牛奶，主要食材：木瓜、牛奶",
+  "clip_text_en": "Papaya milk, a Taiwanese dish with papaya, milk"
+ },
+ {
+  "id": "ytower-F07-183",
+  "dish": "papaya-milk",
+  "dish_zh": "木瓜牛奶",
+  "dish_en": "Papaya milk",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "木瓜牛奶",
+  "url": "https://www.ytower.com.tw/recipe/F07-183",
+  "cuisine": "西式",
+  "category": "飲料",
+  "keywords": "水果類",
+  "ingredients": [
+   {
+    "raw": "紅木瓜 200g",
+    "name": "木瓜",
+    "quantity": 200.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "papaya"
+   },
+   {
+    "raw": "牛奶 200cc",
+    "name": "牛奶",
+    "quantity": 200.0,
+    "unit": "cc",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "milk"
+   },
+   {
+    "raw": "冰塊 適量",
+    "name": "冰塊",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "tool",
+    "grams": null,
+    "en": "ice"
+   },
+   {
+    "raw": "果糖 1大匙",
+    "name": "果糖",
+    "quantity": 1.0,
+    "unit": "大匙",
+    "note": null,
+    "role": "seasoning",
+    "grams": 15.0,
+    "en": "syrup"
+   },
+   {
+    "raw": "檸檬汁 1小匙",
+    "name": "檸檬汁",
+    "quantity": 1.0,
+    "unit": "小匙",
+    "note": null,
+    "role": "main",
+    "grams": 5.0,
+    "en": "lemon juice"
+   }
+  ],
+  "main_ingredients": [
+   "木瓜",
+   "牛奶",
+   "檸檬汁"
+  ],
+  "main_ingredients_en": [
+   "papaya",
+   "milk",
+   "lemon juice"
+  ],
+  "steps": [
+   "木瓜洗淨後去皮、切塊備用。",
+   "將作法1切好的木瓜與其他材料一起放入果汁機中,加入所有調味料以中速攪打均勻即可。"
+  ],
+  "servings": {
+   "value": 1,
+   "estimated": true,
+   "basis": "405 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 10,
+   "waiting_minutes": 0,
+   "total_minutes": 10,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F07-183.jpg",
+   "original_size": [
+    800,
+    1000
+   ],
+   "size": [
+    410,
+    512
+   ],
+   "ahash": "e6f0e0e0f12363e3",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "木瓜牛奶，台灣木瓜牛奶，主要食材：木瓜、牛奶、檸檬汁",
+  "clip_text_en": "Papaya milk, a Taiwanese dish with papaya, milk, lemon juice"
+ },
+ {
+  "id": "ytower-I01-207",
+  "dish": "papaya-milk",
+  "dish_zh": "木瓜牛奶",
+  "dish_en": "Papaya milk",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "木瓜牛奶",
+  "url": "https://www.ytower.com.tw/recipe/I01-207",
+  "cuisine": "西式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "木瓜 100g",
+    "name": "木瓜",
+    "quantity": 100.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 100.0,
+    "en": "papaya"
+   },
+   {
+    "raw": "脫脂鮮奶 240㏄",
+    "name": "脫脂鮮奶",
+    "quantity": 240.0,
+    "unit": "cc",
+    "note": null,
+    "role": "main",
+    "grams": 240.0,
+    "en": "skim milk"
+   }
+  ],
+  "main_ingredients": [
+   "木瓜",
+   "脫脂鮮奶"
+  ],
+  "main_ingredients_en": [
+   "papaya",
+   "skim milk"
+  ],
+  "steps": [
+   "木瓜洗淨、去皮、去籽,切成小塊備用。",
+   "將作法1的木瓜及鮮奶一起放入果汁機中,拌打約20秒即可。"
+  ],
+  "servings": {
+   "value": 1,
+   "estimated": true,
+   "basis": "340 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 8,
+   "waiting_minutes": 0,
+   "total_minutes": 8,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-207.jpg",
+   "original_size": [
+    800,
+    999
+   ],
+   "size": [
+    410,
+    512
+   ],
+   "ahash": "7f3f0fcf0707c3c0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "木瓜牛奶，台灣木瓜牛奶，主要食材：木瓜、脫脂鮮奶",
+  "clip_text_en": "Papaya milk, a Taiwanese dish with papaya, skim milk"
+ },
+ {
+  "id": "ytower-F07-0664",
+  "dish": "papaya-milk",
+  "dish_zh": "木瓜牛奶",
+  "dish_en": "Papaya milk",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "香濃木瓜牛奶",
+  "url": "https://www.ytower.com.tw/recipe/F07-0664",
+  "cuisine": "西式",
+  "category": "飲料",
+  "keywords": "水果類,素食",
+  "ingredients": [
+   {
+    "raw": "木瓜 130g",
+    "name": "木瓜",
+    "quantity": 130.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 130.0,
+    "en": "papaya"
+   },
+   {
+    "raw": "鮮奶 300cc",
+    "name": "牛奶",
+    "quantity": 300.0,
+    "unit": "cc",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "milk"
+   },
+   {
+    "raw": "二砂糖 16g",
+    "name": "糖",
+    "quantity": 16.0,
+    "unit": "g",
+    "note": null,
+    "role": "seasoning",
+    "grams": 16.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "冰塊 1/3杯",
+    "name": "冰塊",
+    "quantity": 0.3333333333333333,
+    "unit": "杯",
+    "note": null,
+    "role": "tool",
+    "grams": 40.0,
+    "en": "ice"
+   }
+  ],
+  "main_ingredients": [
+   "木瓜",
+   "牛奶"
+  ],
+  "main_ingredients_en": [
+   "papaya",
+   "milk"
+  ],
+  "steps": [
+   "木瓜蒂頭切除,用刀將皮削除,取適量果肉,將籽用湯匙刮乾淨,將果肉切成條狀。",
+   "所有材料加入果汁機中完全打碎,約1分鐘即可裝入杯中。"
+  ],
+  "servings": {
+   "value": 1,
+   "estimated": true,
+   "basis": "430 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 9,
+   "waiting_minutes": 0,
+   "total_minutes": 9,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F07-0664.jpg",
+   "original_size": [
+    360,
+    240
+   ],
+   "size": [
+    360,
+    240
+   ],
+   "ahash": "fcfefeccc8c0c8c8",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "香濃木瓜牛奶，台灣木瓜牛奶，主要食材：木瓜、牛奶",
+  "clip_text_en": "Papaya milk, a Taiwanese dish with papaya, milk"
+ },
+ {
+  "id": "ytower-F07-0514",
+  "dish": "sour-plum-drink",
+  "dish_zh": "酸梅湯",
+  "dish_en": "Sour plum drink",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "酸梅湯",
+  "url": "https://www.ytower.com.tw/recipe/F07-0514",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "水果類,素食",
+  "ingredients": [
+   {
+    "raw": "洛神花 20公克",
+    "name": "洛神花",
+    "quantity": 20.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 20.0,
+    "en": "roselle"
+   },
+   {
+    "raw": "仙渣 25公克",
+    "name": "山楂",
+    "quantity": 25.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 25.0,
+    "en": "hawthorn"
+   },
+   {
+    "raw": "甜陳皮 15公克",
+    "name": "甜陳皮",
+    "quantity": 15.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 15.0,
+    "en": "sweet tangerine peel"
+   },
+   {
+    "raw": "甜菊 2朵",
+    "name": "甜菊",
+    "quantity": 2.0,
+    "unit": "朵",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "stevia"
+   },
+   {
+    "raw": "話梅 6顆",
+    "name": "話梅",
+    "quantity": 6.0,
+    "unit": "顆",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "dried plums"
+   },
+   {
+    "raw": "糖 150公克",
+    "name": "糖",
+    "quantity": 150.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 150.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "水 2000㏄",
+    "name": "水",
+    "quantity": 2000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 2000.0,
+    "en": "water"
+   },
+   {
+    "raw": "冰塊 適量",
+    "name": "冰塊",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "tool",
+    "grams": null,
+    "en": "ice"
+   }
+  ],
+  "main_ingredients": [
+   "洛神花",
+   "山楂",
+   "甜陳皮",
+   "甜菊",
+   "話梅"
+  ],
+  "main_ingredients_en": [
+   "roselle",
+   "hawthorn",
+   "sweet tangerine peel",
+   "stevia",
+   "dried plums"
+  ],
+  "steps": [
+   "將材料A略沖洗淨後,放入2000cc的滾水中拌煮均勻,再加入話梅轉小火煮約30分鐘。",
+   "接著過濾出作法1的所有材料,再加入糖拌煮均勻至融化,待涼後即可飲用,亦可依個人喜好加入適量冰塊。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "2060 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 44,
+   "waiting_minutes": 0,
+   "total_minutes": 44,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F07-0514.jpg",
+   "original_size": [
+    800,
+    1047
+   ],
+   "size": [
+    391,
+    512
+   ],
+   "ahash": "ffefc383838303c3",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "酸梅湯，台灣酸梅湯，主要食材：洛神花、山楂、甜陳皮、甜菊、話梅",
+  "clip_text_en": "Sour plum drink, a Taiwanese dish with roselle, hawthorn, sweet tangerine peel, stevia, dried plums"
+ },
+ {
+  "id": "ytower-F07-1047",
+  "dish": "sour-plum-drink",
+  "dish_zh": "酸梅湯",
+  "dish_en": "Sour plum drink",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "酸梅湯",
+  "url": "https://www.ytower.com.tw/recipe/F07-1047",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "水果類,素食",
+  "ingredients": [
+   {
+    "raw": "甜菊梅 50公克",
+    "name": "甜菊梅",
+    "quantity": 50.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 50.0,
+    "en": "stevia plums"
+   },
+   {
+    "raw": "洛神花 10公克",
+    "name": "洛神花",
+    "quantity": 10.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 10.0,
+    "en": "roselle"
+   },
+   {
+    "raw": "鹹檸檬干 15公克",
+    "name": "鹹檸檬干",
+    "quantity": 15.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 15.0,
+    "en": "salted dried lemon"
+   },
+   {
+    "raw": "仙楂 35公克",
+    "name": "山楂",
+    "quantity": 35.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 35.0,
+    "en": "hawthorn"
+   },
+   {
+    "raw": "甘草 2公克",
+    "name": "甘草",
+    "quantity": 2.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 2.0,
+    "en": "licorice root"
+   },
+   {
+    "raw": "水 2000㏄",
+    "name": "水",
+    "quantity": 2000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 2000.0,
+    "en": "water"
+   },
+   {
+    "raw": "冰糖 80公克",
+    "name": "冰糖",
+    "quantity": 80.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 80.0,
+    "en": "rock sugar"
+   }
+  ],
+  "main_ingredients": [
+   "甜菊梅",
+   "洛神花",
+   "鹹檸檬干",
+   "山楂",
+   "甘草"
+  ],
+  "main_ingredients_en": [
+   "stevia plums",
+   "roselle",
+   "salted dried lemon",
+   "hawthorn",
+   "licorice root"
+  ],
+  "steps": [
+   "洛神花、仙楂、甘草分別洗淨備用。",
+   "將作法1材料放入鍋中,加入水煮至滾沸,放入酸梅、鹹檸檬干,轉小火煮20分鐘。",
+   "續放入冰糖煮2分鐘至糖融化。",
+   "待涼後濾出材料渣渣,即可冷藏或加入冰塊享用。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "2112 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 38,
+   "waiting_minutes": 2,
+   "total_minutes": 40,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F07-1047.jpg",
+   "original_size": [
+    800,
+    827
+   ],
+   "size": [
+    495,
+    512
+   ],
+   "ahash": "1f1f7f41c1c1c1e1",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "酸梅湯，台灣酸梅湯，主要食材：甜菊梅、洛神花、鹹檸檬干、山楂、甘草",
+  "clip_text_en": "Sour plum drink, a Taiwanese dish with stevia plums, roselle, salted dried lemon, hawthorn, licorice root"
+ },
+ {
+  "id": "ytower-I01-0553",
+  "dish": "sour-plum-drink",
+  "dish_zh": "酸梅湯",
+  "dish_en": "Sour plum drink",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "酸梅湯",
+  "url": "https://www.ytower.com.tw/recipe/I01-0553",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類",
+  "ingredients": [
+   {
+    "raw": "市售酸梅湯 1包",
+    "name": "市售酸梅湯",
+    "quantity": 1.0,
+    "unit": "包",
+    "note": null,
+    "role": "liquid",
+    "grams": null,
+    "en": "sour plum drink mix"
+   },
+   {
+    "raw": "冷水 2000㏄",
+    "name": "水",
+    "quantity": 2000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 2000.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [],
+  "main_ingredients_en": [],
+  "steps": [
+   "將市售酸梅湯中的甜陳皮取出備用。",
+   "在鍋中加入2000cc冷水,將市售酸梅湯中的其他材料放入,蓋上鍋蓋以大火煮至滾沸後,改轉小火,再放入作法1的甜陳皮煮2分鐘。",
+   "過濾掉作法2鍋中的酸梅湯材料。",
+   "待冷卻後,放入冰箱中冷藏即可。",
+   "備註:因市售酸梅湯中本身就含有甜味,所以煮時不用再特別加糖調味。"
+  ],
+  "servings": null,
+  "time": {
+   "active_minutes": 12,
+   "waiting_minutes": 0,
+   "total_minutes": 12,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-0553.jpg",
+   "original_size": [
+    800,
+    923
+   ],
+   "size": [
+    444,
+    512
+   ],
+   "ahash": "3e3203ff0702dee0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "酸梅湯，台灣酸梅湯，主要食材：",
+  "clip_text_en": "Sour plum drink, a Taiwanese dish with various ingredients"
+ },
+ {
+  "id": "ytower-F07-0821",
+  "dish": "sour-plum-drink",
+  "dish_zh": "酸梅湯",
+  "dish_en": "Sour plum drink",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "淡水酸梅湯",
+  "url": "https://www.ytower.com.tw/recipe/F07-0821",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "水果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅酸梅 7粒",
+    "name": "紅酸梅",
+    "quantity": 7.0,
+    "unit": "粒",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "red sour plums"
+   },
+   {
+    "raw": "山楂 25公克",
+    "name": "山楂",
+    "quantity": 25.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 25.0,
+    "en": "hawthorn"
+   },
+   {
+    "raw": "洛神花 2公克",
+    "name": "洛神花",
+    "quantity": 2.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 2.0,
+    "en": "roselle"
+   },
+   {
+    "raw": "甘草 4片",
+    "name": "甘草",
+    "quantity": 4.0,
+    "unit": "片",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "licorice root"
+   },
+   {
+    "raw": "甜陳皮 15公克",
+    "name": "甜陳皮",
+    "quantity": 15.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 15.0,
+    "en": "sweet tangerine peel"
+   },
+   {
+    "raw": "冰糖 適量",
+    "name": "冰糖",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "seasoning",
+    "grams": null,
+    "en": "rock sugar"
+   },
+   {
+    "raw": "水 2500㏄",
+    "name": "水",
+    "quantity": 2500.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 2500.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "紅酸梅",
+   "山楂",
+   "洛神花",
+   "甘草",
+   "甜陳皮"
+  ],
+  "main_ingredients_en": [
+   "red sour plums",
+   "hawthorn",
+   "roselle",
+   "licorice root",
+   "sweet tangerine peel"
+  ],
+  "steps": [
+   "將材料A和水一起放入深鍋內,先用大火煮至滾沸後,轉小火續煮約20~30分鐘後熄火。",
+   "將作法1鍋中材料過濾乾淨後,再加入冰糖攪拌均勻,待涼後即可飲用,冷藏後風味更佳。"
+  ],
+  "servings": {
+   "value": 4,
+   "estimated": true,
+   "basis": "2542 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 39,
+   "waiting_minutes": 0,
+   "total_minutes": 39,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F07-0821.jpg",
+   "original_size": [
+    800,
+    745
+   ],
+   "size": [
+    512,
+    477
+   ],
+   "ahash": "9e3d03a781c1c3f7",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "淡水酸梅湯，台灣酸梅湯，主要食材：紅酸梅、山楂、洛神花、甘草、甜陳皮",
+  "clip_text_en": "Sour plum drink, a Taiwanese dish with red sour plums, hawthorn, roselle, licorice root, sweet tangerine peel"
+ },
+ {
+  "id": "ytower-I01-237",
+  "dish": "sour-plum-drink",
+  "dish_zh": "酸梅湯",
+  "dish_en": "Sour plum drink",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "甘草酸梅湯",
+  "url": "https://www.ytower.com.tw/recipe/I01-237",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "烏梅 6粒",
+    "name": "烏梅",
+    "quantity": 6.0,
+    "unit": "粒",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "smoked plums"
+   },
+   {
+    "raw": "山楂 10g",
+    "name": "山楂",
+    "quantity": 10.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 10.0,
+    "en": "hawthorn"
+   },
+   {
+    "raw": "洛神花 5g",
+    "name": "洛神花",
+    "quantity": 5.0,
+    "unit": "g",
+    "note": null,
+    "role": "main",
+    "grams": 5.0,
+    "en": "roselle"
+   },
+   {
+    "raw": "甘草 3片",
+    "name": "甘草",
+    "quantity": 3.0,
+    "unit": "片",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "licorice root"
+   },
+   {
+    "raw": "桂花醬 7g",
+    "name": "桂花醬",
+    "quantity": 7.0,
+    "unit": "g",
+    "note": null,
+    "role": "seasoning",
+    "grams": 7.0,
+    "en": "osmanthus jam"
+   },
+   {
+    "raw": "冰糖 適量",
+    "name": "冰糖",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "seasoning",
+    "grams": null,
+    "en": "rock sugar"
+   },
+   {
+    "raw": "水 2500cc",
+    "name": "水",
+    "quantity": 2500.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 2500.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "烏梅",
+   "山楂",
+   "洛神花",
+   "甘草"
+  ],
+  "main_ingredients_en": [
+   "smoked plums",
+   "hawthorn",
+   "roselle",
+   "licorice root"
+  ],
+  "steps": [
+   "將材料A與水一同加入鍋中,先以大火煮至沸騰後,轉小火續煮約1小時即熄火。",
+   "先將作法1鍋中中的青草材料過濾後,再加入材料B攪拌均勻,靜置待涼即可。"
+  ],
+  "servings": null,
+  "time": {
+   "active_minutes": 72,
+   "waiting_minutes": 0,
+   "total_minutes": 72,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-237.jpg",
+   "original_size": [
+    800,
+    1000
+   ],
+   "size": [
+    410,
+    512
+   ],
+   "ahash": "ffc9c1e1fb8f0080",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "甘草酸梅湯，台灣酸梅湯，主要食材：烏梅、山楂、洛神花、甘草",
+  "clip_text_en": "Sour plum drink, a Taiwanese dish with smoked plums, hawthorn, roselle, licorice root"
+ },
+ {
+  "id": "ytower-F01-1342",
+  "dish": "grass-jelly-tea",
+  "dish_zh": "仙草茶",
+  "dish_en": "Grass jelly tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "仙草茶",
+  "url": "https://www.ytower.com.tw/recipe/F01-1342",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "根莖類,素食",
+  "ingredients": [
+   {
+    "raw": "仙草乾 120公克",
+    "name": "仙草乾",
+    "quantity": 120.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 120.0,
+    "en": "dried mesona"
+   },
+   {
+    "raw": "水 8000㏄",
+    "name": "水",
+    "quantity": 8000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 8000.0,
+    "en": "water"
+   },
+   {
+    "raw": "鹼粉 1/2小匙",
+    "name": "食用鹼",
+    "quantity": 0.5,
+    "unit": "小匙",
+    "note": null,
+    "role": "main",
+    "grams": 2.5,
+    "en": "alkaline water"
+   }
+  ],
+  "main_ingredients": [
+   "仙草乾",
+   "食用鹼"
+  ],
+  "main_ingredients_en": [
+   "dried mesona",
+   "alkaline water"
+  ],
+  "steps": [
+   "老仙草乾剪小段狀,洗淨瀝乾備用。",
+   "將作法1的老仙草乾放入鍋中,加入8000cc的水,不蓋鍋蓋以大火烹煮。",
+   "煮至滾沸後改轉小火(如果要加鹼粉,可在此時加入),蓋上鍋蓋,注意鍋蓋只能蓋九分密,並以小火燉煮3小時即可。",
+   "待作法3的仙草茶稍放涼後,過濾即可。"
+  ],
+  "servings": {
+   "value": 12,
+   "estimated": true,
+   "basis": "8122 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 192,
+   "waiting_minutes": 0,
+   "total_minutes": 192,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F01-1342.jpg",
+   "original_size": [
+    800,
+    1036
+   ],
+   "size": [
+    395,
+    512
+   ],
+   "ahash": "f3303fffc0012131",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "仙草茶，台灣仙草茶，主要食材：仙草乾、食用鹼",
+  "clip_text_en": "Grass jelly tea, a Taiwanese dish with dried mesona, alkaline water"
+ },
+ {
+  "id": "ytower-F02-0818",
+  "dish": "grass-jelly-tea",
+  "dish_zh": "仙草茶",
+  "dish_en": "Grass jelly tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "仙草茶",
+  "url": "https://www.ytower.com.tw/recipe/F02-0818",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "葉菜類,素食",
+  "ingredients": [
+   {
+    "raw": "老仙草乾 100公克",
+    "name": "仙草乾",
+    "quantity": 100.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 100.0,
+    "en": "dried mesona"
+   },
+   {
+    "raw": "水 8000㏄",
+    "name": "水",
+    "quantity": 8000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 8000.0,
+    "en": "water"
+   },
+   {
+    "raw": "冰糖 適量",
+    "name": "冰糖",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "seasoning",
+    "grams": null,
+    "en": "rock sugar"
+   },
+   {
+    "raw": "鹼粉 1/2小匙",
+    "name": "食用鹼",
+    "quantity": 0.5,
+    "unit": "小匙",
+    "note": null,
+    "role": "main",
+    "grams": 2.5,
+    "en": "alkaline water"
+   }
+  ],
+  "main_ingredients": [
+   "仙草乾",
+   "食用鹼"
+  ],
+  "main_ingredients_en": [
+   "dried mesona",
+   "alkaline water"
+  ],
+  "steps": [
+   "將老仙草乾剪成小段,洗淨瀝乾備用。",
+   "將作法1的老仙草乾放入深鍋中,倒入水,不蓋鍋蓋以大火將水煮沸。",
+   "待作法2煮至滾沸後,改轉小火,加入鹼粉,以蓋8分蓋的方式以小火燉煮3小時。",
+   "待作法3的仙草茶稍放涼後,以撈杓過濾即可。"
+  ],
+  "servings": {
+   "value": 12,
+   "estimated": true,
+   "basis": "8102 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 192,
+   "waiting_minutes": 0,
+   "total_minutes": 192,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F02-0818.jpg",
+   "original_size": [
+    800,
+    764
+   ],
+   "size": [
+    512,
+    489
+   ],
+   "ahash": "ffdfa7878383c3c1",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "仙草茶，台灣仙草茶，主要食材：仙草乾、食用鹼",
+  "clip_text_en": "Grass jelly tea, a Taiwanese dish with dried mesona, alkaline water"
+ },
+ {
+  "id": "ytower-I01-0537",
+  "dish": "grass-jelly-tea",
+  "dish_zh": "仙草茶",
+  "dish_en": "Grass jelly tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "仙草茶",
+  "url": "https://www.ytower.com.tw/recipe/I01-0537",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "飲料類,素食",
+  "ingredients": [
+   {
+    "raw": "仙草茶包 1包",
+    "name": "仙草茶包",
+    "quantity": 1.0,
+    "unit": "包",
+    "note": null,
+    "role": "main",
+    "grams": null,
+    "en": "mesona tea bag"
+   },
+   {
+    "raw": "冰糖 120公克",
+    "name": "冰糖",
+    "quantity": 120.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 120.0,
+    "en": "rock sugar"
+   },
+   {
+    "raw": "冷水 2000㏄",
+    "name": "水",
+    "quantity": 2000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 2000.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "仙草茶包"
+  ],
+  "main_ingredients_en": [
+   "mesona tea bag"
+  ],
+  "steps": [
+   "在鍋中加入2000cc冷水,將市售仙草茶包放入,蓋上鍋蓋以大火煮至滾沸,關火後燜10分鐘。",
+   "取出作法1鍋中的市售仙草茶包,並讓茶包中的湯汁盡量滴乾,再加入冰糖攪拌至溶化。",
+   "待冷卻後,放入冰箱中冷藏即可。"
+  ],
+  "servings": null,
+  "time": {
+   "active_minutes": 18,
+   "waiting_minutes": 0,
+   "total_minutes": 18,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I01-0537.jpg",
+   "original_size": [
+    800,
+    959
+   ],
+   "size": [
+    427,
+    512
+   ],
+   "ahash": "ffff3e1c00c0c0c0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "仙草茶，台灣仙草茶，主要食材：仙草茶包",
+  "clip_text_en": "Grass jelly tea, a Taiwanese dish with mesona tea bag"
+ },
+ {
+  "id": "ytower-I02-0252",
+  "dish": "grass-jelly-tea",
+  "dish_zh": "仙草茶",
+  "dish_en": "Grass jelly tea",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "仙草茶",
+  "url": "https://www.ytower.com.tw/recipe/I02-0252",
+  "cuisine": "中式",
+  "category": "飲料",
+  "keywords": "其他類別,素食",
+  "ingredients": [
+   {
+    "raw": "仙草 150公克",
+    "name": "仙草乾",
+    "quantity": 150.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 150.0,
+    "en": "dried mesona"
+   },
+   {
+    "raw": "水 3000㏄",
+    "name": "水",
+    "quantity": 3000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 3000.0,
+    "en": "water"
+   },
+   {
+    "raw": "糖 130公克",
+    "name": "糖",
+    "quantity": 130.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 130.0,
+    "en": "sugar"
+   }
+  ],
+  "main_ingredients": [
+   "仙草乾"
+  ],
+  "main_ingredients_en": [
+   "dried mesona"
+  ],
+  "steps": [
+   "仙草剪小段,洗淨後放入鍋中,加入水煮至滾沸,蓋上鍋蓋轉小火續煮2小時。",
+   "將作法1過瀘仙草後,加入糖煮至融化。",
+   "待涼後即可冷藏或加入冰塊享用。"
+  ],
+  "servings": {
+   "value": 4,
+   "estimated": true,
+   "basis": "3150 g of main ingredients / 700 g per serving"
+  },
+  "time": {
+   "active_minutes": 128,
+   "waiting_minutes": 0,
+   "total_minutes": 128,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-I02-0252.jpg",
+   "original_size": [
+    800,
+    899
+   ],
+   "size": [
+    456,
+    512
+   ],
+   "ahash": "bcecece103030343",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "仙草茶，台灣仙草茶，主要食材：仙草乾",
+  "clip_text_en": "Grass jelly tea, a Taiwanese dish with dried mesona"
+ },
+ {
+  "id": "ytower-F05-0184",
+  "dish": "mung-bean-soup",
+  "dish_zh": "綠豆湯",
+  "dish_en": "Sweet mung bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "綠豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0184",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "綠豆 300公克",
+    "name": "綠豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "mung beans"
+   },
+   {
+    "raw": "二砂糖 200公克",
+    "name": "糖",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 200.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "熱水 3000㏄",
+    "name": "水",
+    "quantity": 3000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 3000.0,
+    "en": "water"
+   },
+   {
+    "raw": "冷水 少許",
+    "name": "水",
+    "quantity": null,
+    "unit": "少許",
+    "note": null,
+    "role": "liquid",
+    "grams": null,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "綠豆"
+  ],
+  "main_ingredients_en": [
+   "mung beans"
+  ],
+  "steps": [
+   "將有破損的綠豆挑岀,放入水中洗淨,除去表面的灰塵和雜質。",
+   "取一不銹鋼鍋,放入作法1的綠豆。",
+   "於作法2的鍋中加少許冷水,冷水須淹過綠豆約兩公分。",
+   "將作法3置於爐火之上,以中火煮約10分鐘,至鍋內湯汁收乾為止。",
+   "在作法4的鍋中加入3000cc的熱水。",
+   "蓋上鍋蓋,繼續以中火燜煮約15分鐘至綠豆外觀爆開,即為熟爛。",
+   "作法6的鍋中加入二砂糖,均勻攪拌即可。"
+  ],
+  "servings": {
+   "value": 9,
+   "estimated": true,
+   "basis": "3300 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 41,
+   "waiting_minutes": 0,
+   "total_minutes": 41,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0184.jpg",
+   "original_size": [
+    800,
+    941
+   ],
+   "size": [
+    435,
+    512
+   ],
+   "ahash": "fffec30161e70080",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "綠豆湯，台灣綠豆湯，主要食材：綠豆",
+  "clip_text_en": "Sweet mung bean soup, a Taiwanese dish with mung beans"
+ },
+ {
+  "id": "ytower-F05-0400",
+  "dish": "mung-bean-soup",
+  "dish_zh": "綠豆湯",
+  "dish_en": "Sweet mung bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "綠豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0400",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "綠豆 200公克",
+    "name": "綠豆",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "mung beans"
+   },
+   {
+    "raw": "白砂糖 170公克",
+    "name": "糖",
+    "quantity": 170.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 170.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "水 3000㏄",
+    "name": "水",
+    "quantity": 3000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 3000.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "綠豆"
+  ],
+  "main_ingredients_en": [
+   "mung beans"
+  ],
+  "steps": [
+   "綠豆清洗乾淨,不需浸泡。",
+   "取一鍋,加入可蓋過綠豆的水量(份量外)煮滾,再放入綠豆汆燙去除澀味,燙約30秒後,撈出瀝乾。",
+   "另取一鍋,放入作法2燙好的綠豆,加入蓋過綠豆3公分高的水量(份量內),以中火煮至水份將乾。",
+   "於作法3中加入其餘水(份量內),以大火煮滾後撈除浮皮,接著續煮約15分鐘,加入白砂糖拌勻,煮至再次滾沸即可。"
+  ],
+  "servings": {
+   "value": 9,
+   "estimated": true,
+   "basis": "3200 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 26,
+   "waiting_minutes": 0,
+   "total_minutes": 26,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0400.jpg",
+   "original_size": [
+    800,
+    1016
+   ],
+   "size": [
+    403,
+    512
+   ],
+   "ahash": "feff81000081fef8",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "綠豆湯，台灣綠豆湯，主要食材：綠豆",
+  "clip_text_en": "Sweet mung bean soup, a Taiwanese dish with mung beans"
+ },
+ {
+  "id": "ytower-F05-0713",
+  "dish": "mung-bean-soup",
+  "dish_zh": "綠豆湯",
+  "dish_en": "Sweet mung bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "綠豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0713",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "綠豆 300公克",
+    "name": "綠豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "mung beans"
+   },
+   {
+    "raw": "水 1500cc",
+    "name": "水",
+    "quantity": 1500.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1500.0,
+    "en": "water"
+   },
+   {
+    "raw": "二砂糖 100公克",
+    "name": "糖",
+    "quantity": 100.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 100.0,
+    "en": "sugar"
+   }
+  ],
+  "main_ingredients": [
+   "綠豆"
+  ],
+  "main_ingredients_en": [
+   "mung beans"
+  ],
+  "steps": [
+   "綠豆洗淨,放入鍋中加入1500cc水浸泡30分鐘。",
+   "作法1放入電鍋,外鍋加入1又1/2杯水煮至開關跳起,燜5分鐘。",
+   "加入二砂糖攪拌均勻,外鍋再加入1/2杯水續煮至開關跳起即可。"
+  ],
+  "servings": {
+   "value": 5,
+   "estimated": true,
+   "basis": "1800 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 13,
+   "waiting_minutes": 30,
+   "total_minutes": 43,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0713.jpg",
+   "original_size": [
+    800,
+    865
+   ],
+   "size": [
+    474,
+    512
+   ],
+   "ahash": "8ffbff030101c791",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "綠豆湯，台灣綠豆湯，主要食材：綠豆",
+  "clip_text_en": "Sweet mung bean soup, a Taiwanese dish with mung beans"
+ },
+ {
+  "id": "ytower-F05-0193",
+  "dish": "mung-bean-soup",
+  "dish_zh": "綠豆湯",
+  "dish_en": "Sweet mung bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "紅薏仁綠豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0193",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅薏仁 300公克",
+    "name": "紅薏仁",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "red job's tears"
+   },
+   {
+    "raw": "綠豆 300公克",
+    "name": "綠豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "mung beans"
+   },
+   {
+    "raw": "冰糖 300公克",
+    "name": "冰糖",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 300.0,
+    "en": "rock sugar"
+   },
+   {
+    "raw": "水 4000公克",
+    "name": "水",
+    "quantity": 4000.0,
+    "unit": "公克",
+    "note": null,
+    "role": "liquid",
+    "grams": 4000.0,
+    "en": "water"
+   },
+   {
+    "raw": "粗海鹽 30公克",
+    "name": "粗海鹽",
+    "quantity": 30.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 30.0,
+    "en": "coarse sea salt"
+   }
+  ],
+  "main_ingredients": [
+   "紅薏仁",
+   "綠豆",
+   "粗海鹽"
+  ],
+  "main_ingredients_en": [
+   "red job's tears",
+   "mung beans",
+   "coarse sea salt"
+  ],
+  "steps": [
+   "紅薏仁、綠豆分別先以15公克的粗海鹽搓洗一次後,再以清水沖洗2~3次,再分別浸泡於水中4~6小時取出瀝乾水份。(水需蓋過紅薏仁、綠豆3公分以上)",
+   "將4000公克的水煮開後,加入紅薏仁煮約30分鐘,再加入綠豆續煮5分鐘熄火,蓋上蓋子燜約5~10分鐘,再開小火續煮3~5分鐘,待綠豆的皮龜裂後,再加入冰糖攪拌均勻即可。"
+  ],
+  "servings": {
+   "value": 12,
+   "estimated": true,
+   "basis": "4630 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 10,
+   "waiting_minutes": 346,
+   "total_minutes": 356,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0193.jpg",
+   "original_size": [
+    800,
+    894
+   ],
+   "size": [
+    458,
+    512
+   ],
+   "ahash": "ffff8800c0e080c1",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "紅薏仁綠豆湯，台灣綠豆湯，主要食材：紅薏仁、綠豆、粗海鹽",
+  "clip_text_en": "Sweet mung bean soup, a Taiwanese dish with red job's tears, mung beans, coarse sea salt"
+ },
+ {
+  "id": "ytower-F05-0534",
+  "dish": "mung-bean-soup",
+  "dish_zh": "綠豆湯",
+  "dish_en": "Sweet mung bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "薏仁綠豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0534",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "薏仁 100公克",
+    "name": "薏仁",
+    "quantity": 100.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 100.0,
+    "en": "job's tears"
+   },
+   {
+    "raw": "綠豆 100公克",
+    "name": "綠豆",
+    "quantity": 100.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 100.0,
+    "en": "mung beans"
+   },
+   {
+    "raw": "水 1000cc",
+    "name": "水",
+    "quantity": 1000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1000.0,
+    "en": "water"
+   },
+   {
+    "raw": "細砂糖 適量",
+    "name": "糖",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "seasoning",
+    "grams": null,
+    "en": "sugar"
+   }
+  ],
+  "main_ingredients": [
+   "薏仁",
+   "綠豆"
+  ],
+  "main_ingredients_en": [
+   "job's tears",
+   "mung beans"
+  ],
+  "steps": [
+   "薏仁、綠豆洗淨,加入1000cc的水,泡水4小時備用。",
+   "作法1浸泡完開火煮滾,滾後撈去浮沫,轉小火蓋上鍋蓋煮約40分鐘。",
+   "煮至綠豆表面有略微爆開,依個人喜好加入適量的細砂糖,略拌勻後關火燜約10分鐘即可。"
+  ],
+  "servings": {
+   "value": 3,
+   "estimated": true,
+   "basis": "1200 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 20,
+   "waiting_minutes": 280,
+   "total_minutes": 300,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0534.jpg",
+   "original_size": [
+    800,
+    985
+   ],
+   "size": [
+    416,
+    512
+   ],
+   "ahash": "c7cf83376081c1e2",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "薏仁綠豆湯，台灣綠豆湯，主要食材：薏仁、綠豆",
+  "clip_text_en": "Sweet mung bean soup, a Taiwanese dish with job's tears, mung beans"
+ },
+ {
+  "id": "ytower-F05-0183",
+  "dish": "red-bean-soup",
+  "dish_zh": "紅豆湯",
+  "dish_en": "Sweet red bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "紅豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0183",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅豆 300公克",
+    "name": "紅豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "red beans"
+   },
+   {
+    "raw": "二砂糖 200公克",
+    "name": "糖",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 200.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "冷水 3000㏄",
+    "name": "水",
+    "quantity": 3000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 3000.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "紅豆"
+  ],
+  "main_ingredients_en": [
+   "red beans"
+  ],
+  "steps": [
+   "檢查紅豆,將破損的紅豆挑岀,以保留煮紅豆湯用。",
+   "將作法1挑選出來的好紅豆洗淨後,以冷水浸泡約半小時至微軟。",
+   "取一炒鍋,放入約可淹過紅豆的水煮至滾沸時,放入作法2的紅豆汆燙約30秒去澀味,再撈起瀝乾水份。",
+   "取一快鍋,放入作法3的紅豆,倒入800cc的水。",
+   "作法4轉中火,烹煮15分鐘後熄火,鍋蓋先不要打開,燜約10分鐘,使紅豆更為鬆軟可口。",
+   "打開鍋蓋,再再以中火續煮至紅豆外觀看起來鬆軟綿密。",
+   "在作法6中,加入二砂糖。",
+   "作法7中倒入剩餘的水2200cc,以中火煮至再度滾沸時即可。"
+  ],
+  "servings": {
+   "value": 9,
+   "estimated": true,
+   "basis": "3300 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 44,
+   "waiting_minutes": 60,
+   "total_minutes": 104,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0183.jpg",
+   "original_size": [
+    800,
+    878
+   ],
+   "size": [
+    467,
+    512
+   ],
+   "ahash": "ff8301010101070f",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "紅豆湯，台灣紅豆湯，主要食材：紅豆",
+  "clip_text_en": "Sweet red bean soup, a Taiwanese dish with red beans"
+ },
+ {
+  "id": "ytower-F05-0398",
+  "dish": "red-bean-soup",
+  "dish_zh": "紅豆湯",
+  "dish_en": "Sweet red bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "紅豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0398",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅豆 200公克",
+    "name": "紅豆",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "red beans"
+   },
+   {
+    "raw": "二砂糖 170公克",
+    "name": "糖",
+    "quantity": 170.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 170.0,
+    "en": "sugar"
+   },
+   {
+    "raw": "水 3000㏄",
+    "name": "水",
+    "quantity": 3000.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 3000.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "紅豆"
+  ],
+  "main_ingredients_en": [
+   "red beans"
+  ],
+  "steps": [
+   "檢查紅豆,將破損的紅豆挑岀,保留完整的紅豆。",
+   "將作法1挑選出來的紅豆清洗乾淨。",
+   "以冷水浸泡約2小時至微軟。",
+   "取一鍋,加入可蓋過紅豆的水量煮滾,再放入紅豆汆燙去除澀味,燙約30秒後,撈出瀝乾。",
+   "另取一鍋,加入3000cc水煮滾,放入紅豆以小火煮約90分鐘。",
+   "接著蓋上鍋蓋,以小火續燜煮約30分鐘。",
+   "接著加入二砂糖輕輕拌勻,煮至再次滾沸,至糖融化即可。"
+  ],
+  "servings": {
+   "value": 9,
+   "estimated": true,
+   "basis": "3200 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 136,
+   "waiting_minutes": 120,
+   "total_minutes": 256,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0398.jpg",
+   "original_size": [
+    800,
+    941
+   ],
+   "size": [
+    435,
+    512
+   ],
+   "ahash": "ffffcf050182e480",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "紅豆湯，台灣紅豆湯，主要食材：紅豆",
+  "clip_text_en": "Sweet red bean soup, a Taiwanese dish with red beans"
+ },
+ {
+  "id": "ytower-F05-0522",
+  "dish": "red-bean-soup",
+  "dish_zh": "紅豆湯",
+  "dish_en": "Sweet red bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "紅豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0522",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅豆 300公克",
+    "name": "紅豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "red beans"
+   },
+   {
+    "raw": "水 1200cc",
+    "name": "水",
+    "quantity": 1200.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1200.0,
+    "en": "water"
+   },
+   {
+    "raw": "細砂糖 適量",
+    "name": "糖",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "seasoning",
+    "grams": null,
+    "en": "sugar"
+   }
+  ],
+  "main_ingredients": [
+   "紅豆"
+  ],
+  "main_ingredients_en": [
+   "red beans"
+  ],
+  "steps": [
+   "紅豆洗淨後放入湯鍋中,加入1200cc水浸泡約2小時。",
+   "作法1浸泡後直接以開火煮開,續後撈去浮沫後關小火,再蓋上鍋蓋煮約40分鐘。",
+   "作法2煮至紅豆表面有略微爆開,依個人喜好加入適量的糖,略拌勻後關火燜約15分鐘即可。"
+  ],
+  "servings": {
+   "value": 4,
+   "estimated": true,
+   "basis": "1500 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 23,
+   "waiting_minutes": 160,
+   "total_minutes": 183,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0522.jpg",
+   "original_size": [
+    800,
+    954
+   ],
+   "size": [
+    429,
+    512
+   ],
+   "ahash": "fff3e3830101e7e0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "紅豆湯，台灣紅豆湯，主要食材：紅豆",
+  "clip_text_en": "Sweet red bean soup, a Taiwanese dish with red beans"
+ },
+ {
+  "id": "ytower-F05-0685",
+  "dish": "red-bean-soup",
+  "dish_zh": "紅豆湯",
+  "dish_en": "Sweet red bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "紅豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-0685",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅豆 300公克",
+    "name": "紅豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "red beans"
+   },
+   {
+    "raw": "水 1200㏄",
+    "name": "水",
+    "quantity": 1200.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1200.0,
+    "en": "water"
+   },
+   {
+    "raw": "細砂糖 150公克",
+    "name": "糖",
+    "quantity": 150.0,
+    "unit": "公克",
+    "note": null,
+    "role": "seasoning",
+    "grams": 150.0,
+    "en": "sugar"
+   }
+  ],
+  "main_ingredients": [
+   "紅豆"
+  ],
+  "main_ingredients_en": [
+   "red beans"
+  ],
+  "steps": [
+   "紅豆挑除破豆和雜質,用水充分洗淨。",
+   "紅豆泡水至少泡6小時以上。",
+   "泡過的紅豆膨脹色淡,會較容易煮熟。",
+   "紅豆瀝乾,放入電鍋內鍋中,再加入1200cc的水。",
+   "外鍋倒2杯水,煮至開關跳起,燜10分鐘。重覆此步驟再煮再燜一次。",
+   "再加入細砂糖攪拌均勻,外鍋倒入1/2杯水,最後煮至開關跳起即可。"
+  ],
+  "servings": {
+   "value": 4,
+   "estimated": true,
+   "basis": "1500 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 24,
+   "waiting_minutes": 360,
+   "total_minutes": 384,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-0685.jpg",
+   "original_size": [
+    800,
+    921
+   ],
+   "size": [
+    445,
+    512
+   ],
+   "ahash": "3cff817000c1fe80",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "紅豆湯，台灣紅豆湯，主要食材：紅豆",
+  "clip_text_en": "Sweet red bean soup, a Taiwanese dish with red beans"
+ },
+ {
+  "id": "ytower-F05-074",
+  "dish": "red-bean-soup",
+  "dish_zh": "紅豆湯",
+  "dish_en": "Sweet red bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "紅糖紅豆湯",
+  "url": "https://www.ytower.com.tw/recipe/F05-074",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "種子核果類,素食",
+  "ingredients": [
+   {
+    "raw": "紅豆 200公克",
+    "name": "紅豆",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "red beans"
+   },
+   {
+    "raw": "紅糖 60公克",
+    "name": "紅糖",
+    "quantity": 60.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 60.0,
+    "en": "raw cane sugar"
+   }
+  ],
+  "main_ingredients": [
+   "紅豆",
+   "紅糖"
+  ],
+  "main_ingredients_en": [
+   "red beans",
+   "raw cane sugar"
+  ],
+  "steps": [
+   "紅豆洗淨浸泡一晚後,注入適量的水先以大火煮滾,再改以小火煮30分鐘,加入紅糖煮至完全溶化即可。"
+  ],
+  "servings": {
+   "value": 1,
+   "estimated": true,
+   "basis": "260 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 6,
+   "waiting_minutes": 510,
+   "total_minutes": 516,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-F05-074.jpg",
+   "original_size": [
+    800,
+    930
+   ],
+   "size": [
+    440,
+    512
+   ],
+   "ahash": "ff1110a087c7c080",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "紅糖紅豆湯，台灣紅豆湯，主要食材：紅豆、紅糖",
+  "clip_text_en": "Sweet red bean soup, a Taiwanese dish with red beans, raw cane sugar"
+ },
+ {
+  "id": "ytower-G01-0986",
+  "dish": "red-bean-soup",
+  "dish_zh": "紅豆湯",
+  "dish_en": "Sweet red bean soup",
+  "dish_category": "drink",
+  "tainan": false,
+  "title": "麻糬紅豆湯",
+  "url": "https://www.ytower.com.tw/recipe/G01-0986",
+  "cuisine": "中式",
+  "category": "湯",
+  "keywords": "米食及米類製品,素食",
+  "ingredients": [
+   {
+    "raw": "紅豆 300公克",
+    "name": "紅豆",
+    "quantity": 300.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 300.0,
+    "en": "red beans"
+   },
+   {
+    "raw": "水 1200cc",
+    "name": "水",
+    "quantity": 1200.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 1200.0,
+    "en": "water"
+   },
+   {
+    "raw": "細砂糖 適量",
+    "name": "糖",
+    "quantity": null,
+    "unit": "適量",
+    "note": null,
+    "role": "seasoning",
+    "grams": null,
+    "en": "sugar"
+   },
+   {
+    "raw": "糯米粉 200公克",
+    "name": "糯米粉",
+    "quantity": 200.0,
+    "unit": "公克",
+    "note": null,
+    "role": "main",
+    "grams": 200.0,
+    "en": "glutinous rice flour"
+   },
+   {
+    "raw": "60℃溫水 120cc",
+    "name": "水",
+    "quantity": 120.0,
+    "unit": "cc",
+    "note": null,
+    "role": "liquid",
+    "grams": 120.0,
+    "en": "water"
+   }
+  ],
+  "main_ingredients": [
+   "紅豆",
+   "糯米粉"
+  ],
+  "main_ingredients_en": [
+   "red beans",
+   "glutinous rice flour"
+  ],
+  "steps": [
+   "紅豆洗淨放入湯鍋中,加入1200cc的水浸泡約2小時。",
+   "作法1浸泡後以開火煮開,煮開後撈去浮沫,續關小火蓋上鍋蓋煮約40分鐘。",
+   "作法2煮至紅豆表面略微爆開,依個人喜好加入適量的糖,略拌勻後關火燜約15分鐘,裝至碗中備用。",
+   "糯米粉加入溫水揉勻後分成約40公克一份,搓成圓形。",
+   "燒一鍋水,水沸後將麻糬入鍋,以小火煮約3分鐘至浮起,撈出放置作法3的紅豆湯中即可。"
+  ],
+  "servings": {
+   "value": 5,
+   "estimated": true,
+   "basis": "1820 g of main ingredients / 350 g per serving"
+  },
+  "time": {
+   "active_minutes": 32,
+   "waiting_minutes": 160,
+   "total_minutes": 192,
+   "estimated": true
+  },
+  "image": {
+   "path": "processed/images/ytower-G01-0986.jpg",
+   "original_size": [
+    800,
+    931
+   ],
+   "size": [
+    440,
+    512
+   ],
+   "ahash": "ffc783311c80c0c0",
+   "same_photo_as": null
+  },
+  "clip_text_zh": "麻糬紅豆湯，台灣紅豆湯，主要食材：紅豆、糯米粉",
+  "clip_text_en": "Sweet red bean soup, a Taiwanese dish with red beans, glutinous rice flour"
  }
 ]

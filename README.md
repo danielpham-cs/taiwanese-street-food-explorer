@@ -21,7 +21,7 @@ Recipe photos are not in git. If `dataset/processed/images/` is missing, run `py
 
 | Part | Where |
 | --- | --- |
-| 1. Recipe dataset construction | 303 public recipes (YTower) for 52 dishes, each with photo, ingredients, steps and source URL: [dataset/](dataset/README.md) |
+| 1. Recipe dataset construction | 335 public recipes (YTower) for 58 dishes and drinks, each with photo, ingredients, steps and source URL, and sourced taste and texture tags: [dataset/](dataset/README.md) |
 | 2. Text and image preprocessing | Ingredients parsed to grams, roles and English names (685 → 435 names), servings and time estimated, CLIP texts in both languages, photos normalised: `dataset/scripts/preprocess.py` |
 | 3. CLIP-based representation | Photo and text vectors from OpenAI CLIP and Chinese-CLIP (both ViT-B/16): `dataset/scripts/embed.py`, `dataset/embeddings/` |
 | 4. Multimodal retrieval | Text, photo, cross-modal and hybrid search, with limits and ingredients read from the sentence: [explorer/](explorer/README.md), evaluated in [explorer/eval_results.md](explorer/eval_results.md) |

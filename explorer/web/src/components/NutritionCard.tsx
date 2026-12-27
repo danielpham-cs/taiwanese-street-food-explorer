@@ -90,7 +90,9 @@ export function NutritionCard({ recipe }: { recipe: Recipe }) {
       </div>
 
       <p className="mt-5 text-[13px] leading-relaxed text-ink-2">
-        {own ? t.dish.basisRecipe : t.dish.basisDish}
+        {own
+          ? t.dish.basisRecipe
+          : recipe.serving.recipe_kcal != null ? t.dish.basisImplausible(recipe.serving.recipe_kcal) : t.dish.basisDish}
         {lang === 'zh' ? '。' : '. '}
         {!own && `${t.dish.servingOf(sold.grams)}${lang === 'zh' ? '。' : '.'}`}
         {added.map((item) => `${t.dish.withStaple(lang === 'en' ? item.name.toLowerCase() : item.tfda, item.grams)}${lang === 'zh' ? '。' : '.'}`)}

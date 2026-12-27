@@ -197,6 +197,22 @@ ENGLISH.update({
     "奶粉": "milk powder", "青醬": "pesto", "香蔥蒜泥淋醬": "scallion garlic sauce", "茶包袋": "tea bag", "鍋": "pot",
 })
 
+# The drinks (冬瓜茶, 木瓜牛奶, 酸梅湯, 仙草茶, 綠豆湯, 紅豆湯).
+SYNONYMS.update({
+    "冬瓜磚": "冬瓜糖磚", "冬瓜茶磚": "冬瓜糖磚", "黑糖冬瓜磚": "冬瓜糖磚", "冬瓜糖塊": "冬瓜糖磚",
+    "仙楂": "山楂", "仙渣": "山楂", "老仙草乾": "仙草乾", "仙草": "仙草乾", "紅木瓜": "木瓜",
+    "60°C溫水": "水", "60℃溫水": "水", "鹼粉": "食用鹼",
+})
+ENGLISH.update({
+    "冬瓜糖磚": "winter melon sugar block", "冬瓜皮": "winter melon rind", "山楂": "hawthorn", "仙草乾": "dried mesona",
+    "仙草茶包": "mesona tea bag", "木瓜": "papaya", "檸檬汁": "lemon juice", "氣泡式礦泉水": "sparkling water",
+    "洛神花": "roselle", "淡竹葉": "lophatherum leaves", "乾荷葉": "dried lotus leaves", "烏梅": "smoked plums",
+    "甜菊": "stevia", "甜菊梅": "stevia plums", "甜陳皮": "sweet tangerine peel", "粗海鹽": "coarse sea salt",
+    "紅糖": "raw cane sugar", "紅薏仁": "red job's tears", "紅豆": "red beans", "紅酸梅": "red sour plums",
+    "綠豆": "mung beans", "脫脂鮮奶": "skim milk", "話梅": "dried plums", "鹹檸檬干": "salted dried lemon",
+    "桂花醬": "osmanthus jam", "市售酸梅湯": "sour plum drink mix",
+})
+
 # Grams of one piece, by the ingredient's name (or a word in it), for 顆, 個, 支…
 PIECE = {
     "雞蛋": 55, "鹹蛋黃": 15, "皮蛋": 60, "滷蛋": 60, "水煮蛋": 55, "鹹蛋": 65, "蛋白": 33,
@@ -401,7 +417,7 @@ def process_image(source: pathlib.Path, target: pathlib.Path) -> dict:
         rgb.thumbnail((512, 512), Image.Resampling.LANCZOS)
         target.parent.mkdir(parents=True, exist_ok=True)
         rgb.save(target, "JPEG", quality=90)
-        return {"path": str(target.relative_to(ROOT)), "original_size": list(original), "size": list(rgb.size), "ahash": average_hash(rgb)}
+        return {"path": target.relative_to(ROOT).as_posix(), "original_size": list(original), "size": list(rgb.size), "ahash": average_hash(rgb)}
 
 
 # ---------------------------------------------------------------- main
@@ -412,9 +428,9 @@ def clean_text(text: str) -> str:
 
 
 def main() -> None:
-    recipes = json.loads((ROOT / "recipes.json").read_text())
-    rules = {d["id"]: d for d in json.loads((ROOT / "dishes.json").read_text())["dishes"]}
-    dishes = {d["id"]: d for d in json.loads((ROOT / "source/dishes-src.json").read_text())["dishes"]}
+    recipes = json.loads((ROOT / "recipes.json").read_text(encoding="utf-8"))
+    rules = {d["id"]: d for d in json.loads((ROOT / "dishes.json").read_text(encoding="utf-8"))["dishes"]}
+    dishes = {d["id"]: d for d in json.loads((ROOT / "source/dishes-src.json").read_text(encoding="utf-8"))["dishes"]}
 
     parsed_all = [[parse_line(line) for line in recipe["ingredients"]] for recipe in recipes]
     known = {SYNONYMS.get(i["name"], i["name"]) for items in parsed_all for i in items}
@@ -468,7 +484,7 @@ def main() -> None:
             record["image"]["same_photo_as"] = same or None
 
     OUT.mkdir(exist_ok=True)
-    (OUT / "recipes.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    (OUT / "recipes.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     # Report
     lines = [i for r in out for i in r["ingredients"]]
@@ -492,7 +508,7 @@ def main() -> None:
         "photos": sum(1 for r in out if r["image"]),
         "photos_used_twice": dupes,
     }
-    (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n")
+    (OUT / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report, ensure_ascii=False, indent=1))
     print("main ingredients without English:", "、".join(no_en))
 

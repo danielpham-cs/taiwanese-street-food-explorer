@@ -6,7 +6,7 @@
 
 Both have the same image encoder size (ViT-B/16, 512-d), so the comparison is about the training data and
 language. Vectors are L2-normalised, so a dot product is the cosine similarity. Writes
-dataset/embeddings/<model>.npz with: ids, image (303×512), text (303×512), dish_ids and dish_text (one vector per
+dataset/embeddings/<model>.npz with: ids, image (335×512), text (335×512), dish_ids and dish_text (one vector per
 dish from its name, for classifying photos).
 
 Also prints a first comparison: for each photo, is its own recipe text the closest (image→text Recall@k), and
@@ -97,8 +97,8 @@ def recall_at(similarity: np.ndarray, k: int) -> float:
 
 
 def main() -> None:
-    recipes = json.loads((ROOT / "processed/recipes.json").read_text())
-    dishes = json.loads((ROOT / "dishes.json").read_text())["dishes"]
+    recipes = json.loads((ROOT / "processed/recipes.json").read_text(encoding="utf-8"))
+    dishes = json.loads((ROOT / "dishes.json").read_text(encoding="utf-8"))["dishes"]
     dish_index = {dish["id"]: i for i, dish in enumerate(dishes)}
     paths = [ROOT / recipe["image"]["path"] for recipe in recipes]
     OUT.mkdir(exist_ok=True)
@@ -120,7 +120,7 @@ def main() -> None:
         top1 = float(np.mean(predicted[:, 0] == truth))
         top5 = float(np.mean([truth[i] in predicted[i, :5] for i in range(len(truth))]))
         print(f"{key:<7} image→own recipe text R@1 {recall_at(similarity, 1):.3f} R@5 {recall_at(similarity, 5):.3f} R@10 {recall_at(similarity, 10):.3f}"
-              f" | photo→dish (52 classes) top-1 {top1:.3f} top-5 {top5:.3f}")
+              f" | photo→dish ({len(dishes)} classes) top-1 {top1:.3f} top-5 {top5:.3f}")
         del model
 
 

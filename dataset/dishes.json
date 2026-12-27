@@ -625,6 +625,73 @@
    "exclude": [
     "脆皮"
    ]
+  },
+  {
+   "id": "winter-melon-tea",
+   "zh": "冬瓜茶",
+   "en": "Winter melon tea",
+   "names": [
+    "冬瓜茶"
+   ],
+   "exclude": [
+    "仙草",
+    "檸檬"
+   ]
+  },
+  {
+   "id": "papaya-milk",
+   "zh": "木瓜牛奶",
+   "en": "Papaya milk",
+   "names": [
+    "木瓜牛奶"
+   ],
+   "exclude": [
+    "芝麻"
+   ]
+  },
+  {
+   "id": "sour-plum-drink",
+   "zh": "酸梅湯",
+   "en": "Sour plum drink",
+   "names": [
+    "酸梅湯"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "grass-jelly-tea",
+   "zh": "仙草茶",
+   "en": "Grass jelly tea",
+   "names": [
+    "仙草茶"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mung-bean-soup",
+   "zh": "綠豆湯",
+   "en": "Sweet mung bean soup",
+   "names": [
+    "綠豆湯"
+   ],
+   "exclude": [
+    "乾果"
+   ]
+  },
+  {
+   "id": "red-bean-soup",
+   "zh": "紅豆湯",
+   "en": "Sweet red bean soup",
+   "names": [
+    "紅豆湯"
+   ],
+   "exclude": [
+    "南瓜",
+    "繽紛",
+    "香草",
+    "淮山",
+    "抹茶"
+   ]
   }
  ],
  "drop": [

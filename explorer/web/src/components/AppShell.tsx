@@ -1,8 +1,10 @@
 import { Camera, Moon, Refrigerator, Search, Sun, type LucideIcon } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useT, type Lang } from '../i18n'
 import { cn } from '../lib/cn'
 import { useTheme } from '../lib/theme'
+import { ChatBox } from './ChatBox'
 import { Logo } from './Logo'
 import { PhotoSearchProvider, usePhotoSearch } from './PhotoSearch'
 
@@ -62,7 +64,7 @@ function TopBar() {
   const { pathname } = useLocation()
   const { t } = useT()
   return (
-    <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 bg-canvas/80 backdrop-blur-xl print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:h-[72px] md:px-8">
         <Link to="/" className="rounded-xl" aria-label={t.brand}>
           <Logo />
@@ -95,14 +97,29 @@ function TopBar() {
   )
 }
 
-/** Phones: a floating pill of pages, and a round camera button beside it. */
+/** Marks the page while it scrolls down, so the floating buttons on a phone can step aside (styles.css). */
+function useScrollDirection() {
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 8) return
+      document.documentElement.toggleAttribute('data-scrolling-down', y > last && y > 80)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+}
+
+/** Phones: a floating pill of pages, and a round camera button beside it (the chat button joins them). */
 function BottomNav() {
   const items = useNavItems()
   const { pathname } = useLocation()
   const { t } = useT()
   const { pick } = usePhotoSearch()
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),14px)] md:hidden">
+    <div className="float-away pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),14px)] print:hidden md:hidden">
       <nav aria-label={t.nav.menu} className="pointer-events-auto flex gap-1 rounded-full bg-card/95 p-1.5 elev-bar backdrop-blur">
         {items.map((item) => {
           const active = item.match(pathname)
@@ -134,13 +151,14 @@ function BottomNav() {
 function Footer() {
   const { t } = useT()
   return (
-    <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 text-[12px] leading-relaxed text-ink-3 md:px-8 md:pb-12">
+    <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 text-[12px] leading-relaxed text-ink-3 print:pb-0 md:px-8 md:pb-12">
       {t.footer}
     </footer>
   )
 }
 
 export function AppShell() {
+  useScrollDirection()
   return (
     <PhotoSearchProvider>
       <TopBar />
@@ -149,6 +167,7 @@ export function AppShell() {
       </main>
       <Footer />
       <BottomNav />
+      <ChatBox />
       <ScrollRestoration />
     </PhotoSearchProvider>
   )

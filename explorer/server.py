@@ -16,11 +16,12 @@ import threading
 from functools import lru_cache
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 from pydantic import BaseModel
 
+from .chat import Chat
 from .engine import DATASET, DEFAULT_MODEL, MODELS, Engine
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -31,6 +32,7 @@ THUMB_WIDTHS = (160, 320)
 DAY = "public, max-age=86400"
 
 engine = Engine()
+chat = Chat(engine)
 app = FastAPI(title="Taiwanese Street Food Explorer")
 
 # Load both models in the background so the first search doesn't wait for them.
@@ -108,6 +110,28 @@ class Fridge(BaseModel):
 @app.post("/api/fridge")
 def fridge(body: Fridge) -> dict:
     return engine.fridge(body.ingredients)
+
+
+class ChatTurn(BaseModel):
+    role: str
+    text: str
+
+
+class ChatMessage(BaseModel):
+    message: str
+    history: list[ChatTurn] = []
+    dish: str | None = None    # the dish page being read, if any
+    recipe: str | None = None
+    lang: str = "zh"
+
+
+@app.post("/api/chat")
+def chat_reply(body: ChatMessage) -> StreamingResponse:
+    """The chat box: server-sent events (see chat.py). Needs ANTHROPIC_API_KEY or an `ant auth login` profile."""
+    if not body.message.strip():
+        raise HTTPException(400, "empty message")
+    events = chat.stream(body.message, [turn.model_dump() for turn in body.history], body.dish, body.recipe, body.lang)
+    return StreamingResponse(events, media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
 @lru_cache(maxsize=1024)

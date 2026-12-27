@@ -1,4 +1,4 @@
-"""Part 4, multimodal retrieval over the 303 street food recipes.
+"""Part 4, multimodal retrieval over the 335 street food recipes and drinks.
 
 Every recipe has two vectors per model (dataset/embeddings/<model>.npz): its photo and its short text. A query is
 encoded by the same model, so text and photos are compared in one space:
@@ -8,7 +8,7 @@ encoded by the same model, so text and photos are compared in one space:
   text + photo → both of the above, weighted
 
 Cosine similarities from different pairs live on different scales (text↔text is always higher than text↔photo),
-so each list of 303 scores is turned into z-scores before they are mixed. Structured data then does what CLIP
+so each list of 335 scores is turned into z-scores before they are mixed. Structured data then does what CLIP
 cannot: ingredients named in the query give a boost, and limits (time, people, calories, seafood, excluded
 ingredients) filter. Every result says why it was found.
 """
@@ -36,6 +36,28 @@ DEFAULT_MODEL = "auto"
 LOW_KCAL = 450          # a serving at or under this counts as "not too many calories"
 HIGH_PROTEIN = 20       # grams per serving
 INGREDIENT_BOOST = 0.8  # in z-score units, for a recipe that has every ingredient the query names
+TASTE_BOOST = 0.5       # in z-score units, for a recipe whose dish has every taste or texture the query names
+PLAUSIBLE = (0.5, 2.0)  # a recipe's kcal per serving, as a share of the dish's serving as sold, that is believed
+
+# Is the query about something the collection has at all? Scores are z-scores over the 335 recipes, so some recipe
+# always comes first, even for "pizza". Raw cosines don't tell either: CLIP puts any food near any other food (墨西哥捲餅
+# scored higher than half the real street food queries). So the query is compared, zero-shot, with "a photo of X"
+# for the dishes here and for these other things; when one of them is clearly closer, the page says so. A query that
+# names one of the collection's own categories (飲料, 甜點, 早餐…) or is part of a dish's name (茶, "tea") is about the
+# collection, and is not asked: short ones like "飲料" or "a cold drink" are otherwise closer to "a photo of coffee"
+# or "of a person" than to any one drink. Measured on
+# 109 street food and drink queries and 47 others (text) and Commons photos of these dishes and of others: see README.
+OTHER_THINGS = [
+    ("披薩", "pizza"), ("壽司", "sushi"), ("生魚片", "sashimi"), ("漢堡", "hamburger"), ("薯條", "french fries"), ("牛排", "steak"),
+    ("義大利麵", "spaghetti"), ("蛋糕", "cake"), ("冰淇淋", "ice cream"), ("韓式泡菜鍋", "kimchi stew"), ("韓式拌飯", "bibimbap"),
+    ("墨西哥塔可", "tacos"), ("沙拉", "salad"), ("咖哩飯", "curry rice"), ("日式拉麵", "ramen"), ("越南河粉", "pho"), ("可頌麵包", "croissant"),
+    ("甜甜圈", "donut"), ("三明治", "sandwich"), ("天婦羅", "tempura"), ("西班牙海鮮燉飯", "paella"), ("餅乾", "cookies"), ("烤雞", "roast chicken"),
+    ("貓", "cat"), ("狗", "dog"), ("人", "person"), ("汽車", "car"), ("手機", "mobile phone"), ("電腦", "computer"), ("建築物", "building"),
+    ("風景", "landscape"), ("文件", "document"), ("花", "flower"), ("運動", "sports"),
+    ("咖啡", "coffee"), ("啤酒", "beer"), ("果汁", "fruit juice"), ("紅酒", "red wine"), ("可樂", "cola"),
+]
+OFF_TOPIC_MARGIN = {"text": 0.03, "photo": 0.0}  # how much closer another thing must be
+NEUTRAL_TEXT = ("台灣小吃", "Taiwanese street food")  # what CLIP reads when a query has only limits
 
 # ------------------------------------------------------------------------------------------------ ingredients
 
@@ -74,15 +96,47 @@ MADE_WITH = {
     "noodle": {"板條"},
 }
 MEAT = {"肉", "肉類", "meat"}
+
+# Vegetarian or not, from every ingredient line (seasonings and stocks too: 高湯, 豬油, 蠔油 and 柴魚 make a dish not
+# vegetarian). 素 before a name (素肉燥) is the vegetarian version. 五辛 are the five pungent plants that Buddhist
+# vegetarians in Taiwan also leave out: onion, garlic, scallion, chives and shallots, in any form. Bought dumplings,
+# wontons and zongzi (水餃 in 麻醬水餃) count as meat. Only the recipe's ingredient list is read: a bought stinky tofu
+# brine or sauce may still not be vegetarian, and the page says so.
+FLESH = re.compile(r"肉(?!桂|豆蔻)|雞(?!蛋)|豬|牛(?!奶|乳)|羊|鴨(?!蛋)|魚|蝦|蚵|蟹|蛤|鱔|魷|中卷|干貝|高湯|湯頭|滷汁|羹|貢丸|香腸|臘|培根|火腿|甜不辣|蠔油|水餃(?!皮)|餛飩(?!皮)|粽(?![葉繩])|糯米腸")
+EGG = re.compile(r"蛋(?!白質)|美乃滋|沙拉醬|千島")
+DAIRY = re.compile(r"(?<![豆椰])奶(?!精)|(?<![腐豆])乳|起司|起士|乾酪")
+PUNGENT = re.compile(r"蔥|蒜|韭|蕎|興渠")
+DIET_WORDS = {  # what the query says: the strictest that matches wins
+    "vegan": r"全素|純素|(?<![a-z])vegan(?![a-z])",
+    "vegetarian": r"蛋奶素|奶蛋素|五辛素|素食|吃素|素的|(?<![a-z])(?:vegetarian|veggie)(?![a-z])",
+}
+NO_PUNGENT = r"五辛素|不(?:吃|要|含|加)?五辛|沒有五辛|(?<![a-z])(?:no|without) (?:onions? (?:or|and) garlic|garlic (?:or|and) onions?|pungent)(?![a-z])"
 # Other words for an ingredient that no recipe uses.
 SHORT_FOR = {"牛": "牛肉", "雞": "雞肉", "羊": "羊肉", "蝦子": "蝦", "白米飯": "白飯"}
 IN_CHINESE = {"cilantro": "香菜", "sesame": "芝麻", "green onion": "蔥", "spring onion": "蔥", "chilli": "辣椒",
               "spicy": "辣", "white rice": "白飯"}
 # Names with another food's name in them: onions and shallots are not scallions, soy milk is not milk.
 LOOK_ALIKES = {"蔥": "洋蔥|紅蔥|油蔥", "糖": "無糖", "milk": "soy milk"}
+# Taste and texture words in a query (dataset/taste.json has which dishes are described so, and by whom). Not 酸菜,
+# 甜辣醬, 冰糖, 熱量 or 甜不辣, which are things, not tastes.
+TASTE_WORDS = {
+    "sweet": r"(?<!不)甜(?![辣椒不])|(?<![a-z])sweet(?![a-z])",
+    "salty": r"(?<!不)鹹|(?<![a-z])(?:salty|savou?ry)(?![a-z])",
+    "sour": r"(?<!不)酸(?!菜|辣湯)|(?<![a-z])(?:sour|tangy)(?![a-z])",
+    "spicy": r"(?<![不甜])辣(?!椒醬)|(?<![a-z])spicy(?![a-z])",
+    "crispy": r"酥脆|香酥|(?<![a-z])(?:crispy|crunchy|crisp)(?![a-z])|[酥脆](?![皮餅])",
+    "chewy": r"[QＱ]彈?|彈牙|嚼勁|咬勁|(?<![a-z])(?:chewy|springy|bouncy)(?![a-z])",
+    "tender": r"軟嫩|滑嫩|鮮嫩|嫩|(?<![a-z])tender(?![a-z])",
+    "smooth": r"綿密|滑順|濃稠|(?<![a-z])(?:smooth|creamy|silky)(?![a-z])",
+    "cold": r"冰涼|冰鎮|冰的|冰(?![糖塊箱淇])|涼(?!拌)|消暑|解渴|夏天|(?<![a-z])(?:cold|iced|chilled|cool(?:ing)?|summer)(?![a-z])",
+    "hot": r"熱騰騰|熱呼呼|熱(?!量|狗)|暖|冬天|(?<![a-z])(?:hot(?! dog)|warm(?:ing)?|winter)(?![a-z])",
+    "light": r"清爽|爽口",
+    "rich": r"濃郁|濃厚|香濃|重口味|(?<![a-z])(?:rich|hearty)(?![a-z])",
+}
+
 CATEGORY_WORDS = {
     "soup": ("湯", "soup"), "noodles": ("麵食",), "rice": ("飯類",), "breakfast": ("早餐", "breakfast"),
-    "dessert": ("甜點", "甜品", "dessert"), "drink": ("飲料", "飲品", "drink"), "snack": ("點心", "小點", "snack"),
+    "dessert": ("甜點", "甜品", "dessert"), "drink": ("飲料", "飲品", "熱飲", "冷飲", "drink", "beverage"), "snack": ("點心", "小點", "snack"),
     "congee": ("粥", "congee", "porridge"), "dumplings": ("餃", "dumpling"), "bento": ("便當", "bento"),
 }
 
@@ -187,12 +241,16 @@ class Parsed:
     min_protein: int | None = None
     seafood: bool | None = None
     category: str | None = None
+    diet: str | None = None                                  # "vegan" or "vegetarian"
+    no_pungent: bool | None = None                           # 五辛素: no onion, garlic, scallion, chives, shallots
+    tastes: list[str] = field(default_factory=list)        # taste and texture tags to boost
 
     def chips(self, name=lambda zh: {"zh": zh, "en": zh}) -> list[dict]:
         """Language-neutral: the page writes the label. `name` gives an ingredient's Chinese and English names."""
         out = [{"key": f"group:{g}", "kind": "boost", "type": "group", "value": g} for g in self.groups]
         out += [{"key": f"ing:{n}", "kind": "boost", "type": "ing", "value": name(n)} for n in self.ingredients]
-        for key in ("max_minutes", "people", "max_kcal", "min_protein", "seafood", "category"):
+        out += [{"key": f"taste:{tag}", "kind": "boost", "type": "taste", "value": tag} for tag in self.tastes]
+        for key in ("max_minutes", "people", "max_kcal", "min_protein", "seafood", "category", "diet", "no_pungent"):
             if getattr(self, key):
                 out.append({"key": key, "kind": "filter", "type": key, "value": getattr(self, key)})
         out += [{"key": f"exclude:{w}", "kind": "filter", "type": "exclude", "value": w} for w in self.exclude]
@@ -255,6 +313,15 @@ def parse_query(text: str, ingredient_names: list[str], foods: str) -> Parsed:
     elif cut(r"高蛋白質?|蛋白質(?:含量)?[高多]|high[- ](?:in )?protein"):
         parsed.min_protein = HIGH_PROTEIN
 
+    # vegetarian: 素食, 全素, 五辛素, vegan
+    if cut(NO_PUNGENT):
+        parsed.no_pungent, parsed.diet = True, "vegetarian"
+    for diet, pattern in DIET_WORDS.items():
+        if cut(pattern):
+            parsed.diet = parsed.diet if parsed.diet == "vegan" else diet
+            while cut(pattern):
+                pass
+
     # people: 適合兩個人吃, 2 人份, for two people
     if match := (cut(rf"(?:適合)?(?P<number>{NUMBER})\s*個?(?:人份|人吃|人)(?:吃|食用)?")
                  or cut(rf"(?:(?<![a-z])for\s+)?(?P<number>{NUMBER})[\s-]*(?:people|persons?)(?![a-z])")
@@ -276,6 +343,9 @@ def parse_query(text: str, ingredient_names: list[str], foods: str) -> Parsed:
             parsed.category = category if category in ("dessert", "drink", "breakfast", "bento", "congee") else None
             if parsed.category:
                 break
+
+    # taste and texture: CLIP still reads the words, the tags only add to the dishes described so
+    parsed.tastes = [tag for tag, pattern in TASTE_WORDS.items() if re.search(pattern, rest, re.I)]
 
     # ingredients to boost: exact names from the recipes first (longest first), then groups
     taken = re.sub(NOT_FOOD, " ", rest)
@@ -310,7 +380,7 @@ def parse_query(text: str, ingredient_names: list[str], foods: str) -> Parsed:
     else:
         clip_text = "，".join(pieces)
     # only limits, nothing to describe: every recipe is street food
-    parsed.clip_text = clip_text or ("台灣小吃" if re.search(r"[\u4e00-\u9fff]", text) else "Taiwanese street food")
+    parsed.clip_text = clip_text or NEUTRAL_TEXT[0 if re.search(r"[\u4e00-\u9fff]", text) else 1]
     return parsed
 
 
@@ -338,13 +408,16 @@ def percentile_rank(values: np.ndarray) -> np.ndarray:
 
 class Engine:
     def __init__(self) -> None:
-        self.recipes = json.loads((DATASET / "processed/recipes.json").read_text())
+        self.recipes = json.loads((DATASET / "processed/recipes.json").read_text(encoding="utf-8"))
         self.index = {r["id"]: i for i, r in enumerate(self.recipes)}
-        self.dishes = {d["id"]: d for d in json.loads((DATASET / "dishes.json").read_text())["dishes"]}
-        nutrition = json.loads((DATASET / "processed/nutrition.json").read_text())
+        self.dishes = {d["id"]: d for d in json.loads((DATASET / "dishes.json").read_text(encoding="utf-8"))["dishes"]}
+        nutrition = json.loads((DATASET / "processed/nutrition.json").read_text(encoding="utf-8"))
         self.recipe_nutrition = nutrition["recipes"]
         self.dish_nutrition = nutrition["dishes"]
-        tfda = {f["id"]: f for f in json.loads((DATASET / "source/tfda-foods.json").read_text())}
+        tfda = {f["id"]: f for f in json.loads((DATASET / "source/tfda-foods.json").read_text(encoding="utf-8"))}
+        taste = json.loads((DATASET / "taste.json").read_text(encoding="utf-8"))
+        self.taste_tags, self.taste_sources = taste["tags"], taste["sources"]
+        self.taste = {dish: {entry["tag"]: entry for entry in entries} for dish, entries in taste["dishes"].items()}
 
         self.vectors = {}
         for key in MODELS:
@@ -377,7 +450,12 @@ class Engine:
             wordings = {*names, *map(written, lines)}
             if "飯" in recipe["title"] and "rice" not in groups:
                 wordings.add("白飯")  # a recipe for the topping alone doesn't list the rice
-            self.meta.append({"names": names, "en": [singular(self.en_of.get(n, "").lower()) for n in real],
+            kind = {n: tfda[items[n]["tfda_id"]]["category"] if items.get(n, {}).get("tfda_id") else "" for n in real}
+            flesh = any(FLESH.search(n) or kind[n] in ("肉類", "魚貝類") for n in real)
+            eggs_or_dairy = any(EGG.search(n) or DAIRY.search(n) or kind[n] in ("蛋類", "乳品類") for n in real)
+            diet = None if flesh else "vegetarian" if eggs_or_dairy else "vegan"
+            self.meta.append({"diet": diet, "pungent": any(PUNGENT.search(n) for n in real),
+                              "names": names, "en": [singular(self.en_of.get(n, "").lower()) for n in real],
                               "written": wordings, "called": {recipe["title"], recipe["dish_zh"], recipe["dish_en"].lower()},
                               "groups": groups, "serving": self.serving(recipe)})
 
@@ -409,6 +487,7 @@ class Engine:
                         for dish, members in self.dish_members.items()}
 
         self._models: dict = {}
+        self._open_set: dict = {}
         self._lock = threading.Lock()
 
     def ready(self) -> dict:
@@ -422,6 +501,16 @@ class Engine:
 
     def parse(self, text: str) -> Parsed:
         return parse_query(text, self.ingredient_names, self.foods)
+
+    def about_collection(self, parsed: Parsed) -> bool:
+        """The query names one of the collection's categories, or is part of a dish's name ("茶", "tea", "麵")."""
+        if parsed.category or parsed.clip_text in NEUTRAL_TEXT:
+            return True
+        text = parsed.clip_text.strip().lower()
+        for dish in self.dishes.values():
+            if any(text in name for name in [dish["zh"], *dish["names"]]) or re.search(rf"(?<![a-z]){re.escape(text)}(?![a-z])", dish["en"].lower()):
+                return True
+        return False
 
     def has_word(self, i: int, word: str, any_form: bool = False) -> bool:
         """Does recipe i have this ingredient? The word may be a group (雞肉, pork), part of a Chinese name, or an
@@ -447,12 +536,20 @@ class Engine:
         return any(f" {bare(en, one)}".endswith(f" {one}") for en in meta["en"])
 
     def serving(self, recipe: dict) -> dict:
-        """The serving the page shows and filters on: the recipe's own estimate when it has servings and most
-        ingredients counted, else the dish's serving as sold."""
+        """The serving the page shows and filters on: the recipe's own estimate when it has servings, most
+        ingredients counted, and calories within PLAUSIBLE of the dish's serving as sold; else that serving.
+
+        A recipe's serving rests on an estimated number of servings, so one wrong guess (a recipe for 3 read as 1)
+        moves its calories threefold: 鹽酥雞 came out anywhere from 249 to 1333 kcal against 544 as sold. Outside
+        half to twice the serving as sold, the estimate is more likely wrong than the recipe unusual."""
         own = self.recipe_nutrition[recipe["id"]]
+        sold = self.dish_nutrition[recipe["dish"]]["serving"]
         if own["per_serving"] and own["coverage"] >= 0.8:
-            return {**own["per_serving"], "source": "recipe"}
-        return {**self.dish_nutrition[recipe["dish"]]["serving"], "source": "dish"}
+            low, high = PLAUSIBLE
+            if low * sold["kcal"] <= own["per_serving"]["kcal"] <= high * sold["kcal"]:
+                return {**own["per_serving"], "source": "recipe"}
+            return {**sold, "source": "dish", "recipe_kcal": own["per_serving"]["kcal"]}
+        return {**sold, "source": "dish"}
 
     def card(self, i: int) -> dict:
         recipe = self.recipes[i]
@@ -463,6 +560,7 @@ class Engine:
             "servings": (recipe.get("servings") or {}).get("value"), "serving": self.meta[i]["serving"],
             "main_ingredients": [self.name(n) for n in recipe["main_ingredients"]],
             "dish_recipes": len(self.dish_members[recipe["dish"]]), "tainan": bool(recipe.get("tainan")),
+            "diet": self.meta[i]["diet"], "pungent": self.meta[i]["pungent"],
         }
 
     def detail(self, recipe_id: str, model: str = DEFAULT_MODEL) -> dict:
@@ -506,10 +604,18 @@ class Engine:
     def dish_list(self) -> list[dict]:
         return [self.dish_card(dish_id) for dish_id in self.dishes]
 
+    def taste_entry(self, dish_id: str, tag: str) -> dict:
+        """A taste or texture of a dish, in both languages, with the sentence that says it and its source."""
+        entry = self.taste[dish_id][tag]
+        source = self.taste_sources[entry["source"]]
+        return {"tag": tag, **self.taste_tags[tag], "quote": entry["quote"], "url": entry["url"],
+                "source": {"zh": source["zh"], "en": source["en"]}}
+
     def dish(self, dish_id: str) -> dict:
         """A dish page: the dish, its serving as sold (TFDA), and every recipe for it."""
         return {**self.dish_card(dish_id), "names": self.dishes[dish_id].get("names", []),
                 "serving": self.dish_nutrition[dish_id],
+                "taste": [self.taste_entry(dish_id, tag) for tag in self.taste.get(dish_id, {})],
                 "recipe_list": [self.card(i) for i in self.dish_members[dish_id]]}
 
     # ---------------------------------------------------------------- models
@@ -560,17 +666,38 @@ class Engine:
             vector = vector / vector.norm(dim=-1, keepdim=True)
         return vector[0].cpu().float().numpy()
 
+    def open_set(self, key: str) -> tuple[np.ndarray, np.ndarray]:
+        """"A photo of X" for each dish here and for each of OTHER_THINGS, in the model's language. Computed once."""
+        if key not in self._open_set:
+            dishes = list(self.dishes.values())
+            if key == "cnclip":
+                here, other = [f"一張{d['zh']}的照片" for d in dishes], [f"一張{zh}的照片" for zh, _ in OTHER_THINGS]
+            else:
+                here, other = [f"a photo of {d['en']}" for d in dishes], [f"a photo of {en}" for _, en in OTHER_THINGS]
+            self._open_set[key] = (np.stack([self.encode_text(key, t) for t in here]), np.stack([self.encode_text(key, t) for t in other]))
+        return self._open_set[key]
+
+    def off_topic(self, key: str, vector: np.ndarray, kind: str) -> dict | None:
+        """When the query is closer to something else (pizza, a car) than to any dish here: that thing."""
+        here, other = self.open_set(key)
+        closest_here, scores = float((here @ vector).max()), other @ vector
+        if float(scores.max()) - closest_here <= OFF_TOPIC_MARGIN[kind]:
+            return None
+        zh, en = OTHER_THINGS[int(scores.argmax())]
+        return {"looks_like": {"zh": zh, "en": en}, "margin": round(float(scores.max()) - closest_here, 3)}
+
     # ---------------------------------------------------------------- search
 
     def search(self, *, text: str = "", image: bytes | None = None, photo_of: str | None = None,
                model: str = DEFAULT_MODEL, text_weight: float = 0.5, text_photo_share: float = 0.5,
                filters: dict | None = None, ignore: list[str] | None = None, group_by_dish: bool = False,
                exclude_dish_of_photo: bool = False, k: int = 24, photo_text_share: float = 0.2,
-               use_structure: bool = True) -> dict:
+               use_structure: bool = True, check_topic: bool = True) -> dict:
         """text_weight: share of the text side when both text and a photo are given.
         text_photo_share: for the text side, how much comes from recipe photos (cross-modal) vs recipe texts.
         photo_text_share: for the photo side, how much comes from recipe texts (cross-modal) vs recipe photos.
-        use_structure: False turns off the ingredient boost and the limits read from the sentence (for evaluation)."""
+        use_structure: False turns off the ingredient boost and the limits read from the sentence (for evaluation).
+        check_topic: False skips asking whether the query is about street food at all (for evaluation)."""
         filters = dict(filters or {})
         ignore = set(ignore or [])
         n = len(self.recipes)
@@ -587,8 +714,11 @@ class Engine:
 
         components: dict[str, np.ndarray] = {}  # raw cosines, for the explanations
         text_side = photo_side = None
+        off_topic: dict[str, dict] = {}  # "text", "photo": what the query looks more like than any dish here
         if parsed and parsed.clip_text:
             q = self.encode_text(text_model, parsed.clip_text)
+            if check_topic and not self.about_collection(parsed) and (found := self.off_topic(text_model, q, "text")):
+                off_topic["text"] = found
             components["text→photo"] = tvec["image"] @ q
             components["text→recipe"] = tvec["text"] @ q
             text_side = text_photo_share * zscore(components["text→photo"]) + (1 - text_photo_share) * zscore(components["text→recipe"])
@@ -597,6 +727,8 @@ class Engine:
         image_vector = None
         if image:
             image_vector = self.encode_image(photo_model, image)
+            if check_topic and (found := self.off_topic(photo_model, image_vector, "photo")):
+                off_topic["photo"] = found
         elif query_index is not None:
             image_vector = pvec["image"][query_index]
         if image_vector is not None:
@@ -631,10 +763,18 @@ class Engine:
             fraction = np.array([len(m) / len(boost_terms) for m in matched_terms])
             score = score + INGREDIENT_BOOST * fraction
 
+        # taste and texture boost: what the sources say about the recipe's dish
+        tastes = [tag for tag in (parsed.tastes if parsed else []) if f"taste:{tag}" not in ignore]
+        matched_tastes: list[list[dict]] = [[] for _ in range(n)]
+        if tastes:
+            for i, recipe in enumerate(self.recipes):
+                matched_tastes[i] = [self.taste_entry(recipe["dish"], tag) for tag in tastes if tag in self.taste.get(recipe["dish"], {})]
+            score = score + TASTE_BOOST * np.array([len(m) / len(tastes) for m in matched_tastes])
+
         # limits: from the sentence (unless the chip was removed), overridden by the form
         limits = {}
         if parsed:
-            for key in ("max_minutes", "people", "max_kcal", "min_protein", "seafood", "category"):
+            for key in ("max_minutes", "people", "max_kcal", "min_protein", "seafood", "category", "diet", "no_pungent"):
                 value = getattr(parsed, key)
                 if value and key not in ignore:
                     limits[key] = value
@@ -674,20 +814,23 @@ class Engine:
             candidates = grouped
 
         percentiles = {name: percentile_rank(values) for name, values in components.items()}
+        # Being among the closest of these recipes says nothing when the query is about something else.
+        unsaid = {name for name in components if name.split("→")[0] in off_topic}
         results = []
         for rank, (value, i, met) in enumerate(candidates[:k], 1):
             signals = {name: {"cosine": round(float(components[name][i]), 3), "percentile": round(float(percentiles[name][i]), 3)}
                        for name in components}
             results.append({**self.card(i), "rank": rank, "score": round(value, 3), "signals": signals,
                             "dish_matches": dish_counts[self.recipes[i]["dish"]],
-                            "reasons": self.reasons(signals, matched_terms[i], met)})
+                            "reasons": self.reasons({name: value for name, value in signals.items() if name not in unsaid},
+                                                    matched_terms[i], met, matched_tastes[i])})
 
         answer = {
             "model": model, "models_used": {"text": MODELS[text_model]["label"] if text_side is not None else None,
                                              "photo": MODELS[photo_model]["label"] if photo_side is not None else None},
             "results": results, "total_matches": total_matches, "total_dishes": len(dish_counts),
             "parsed": {"clip_text": parsed.clip_text, "chips": parsed.chips(self.name)} if parsed else None,
-            "ignored": sorted(ignore), "limits": limits, "excludes": excludes,
+            "ignored": sorted(ignore), "limits": limits, "excludes": excludes, "off_topic": off_topic,
             "mode": "hybrid" if text_side is not None and photo_side is not None else "text" if text_side is not None else "photo" if photo_side is not None else "browse",
         }
         if image_vector is not None:
@@ -724,6 +867,14 @@ class Engine:
             if not found:
                 return False, []
             met.append({"type": "seafood", "value": True, "actual": [self.name(x) for x in found]})
+        if (diet := limits.get("diet")):
+            if meta["diet"] not in (("vegan",) if diet == "vegan" else ("vegan", "vegetarian")):
+                return False, []
+            met.append({"type": "diet", "value": diet, "actual": meta["diet"]})
+        if limits.get("no_pungent"):
+            if meta["pungent"]:
+                return False, []
+            met.append({"type": "no_pungent", "value": True})
         if (cat := limits.get("category")):
             if recipe["dish_category"] != cat:
                 return False, []
@@ -739,7 +890,7 @@ class Engine:
         return True, met
 
     @staticmethod
-    def reasons(signals: dict, matched: list[dict], met: list[dict]) -> list[dict]:
+    def reasons(signals: dict, matched: list[dict], met: list[dict], tastes: list[dict] = ()) -> list[dict]:
         """Why a recipe was found, as data; the page words it in the reader's language."""
         out = []
         for name, value in signals.items():
@@ -748,12 +899,14 @@ class Engine:
                 out.append({"kind": "similarity", "signal": name, "cosine": value["cosine"], "top": round(max(top, 0.01), 3)})
         if matched:
             out.append({"kind": "ingredient", "matches": matched})
+        if tastes:
+            out.append({"kind": "taste", "tags": list(tastes)})
         for line in met:
             out.append({"kind": "condition", **line})
         return out
 
     def guess_dish(self, model: str, image_vector: np.ndarray, photo_sims: np.ndarray, skip: int | None) -> list[dict]:
-        """Two views of "what dish is this": zero-shot against the 52 dish names, and a vote of the 10 most similar
+        """Two views of "what dish is this": zero-shot against the 58 dish names, and a vote of the 10 most similar
         photos in the collection (k-nearest neighbours)."""
         vec = self.vectors[model]
         logits = 100 * (vec["dish_text"] @ image_vector)

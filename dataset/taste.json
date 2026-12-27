@@ -1,0 +1,407 @@
+{
+ "about": "Taste and texture of each dish, as others describe it: every tag has the sentence that says so and where it is from. Only sentences about the dish as eaten in Taiwan were kept (not its sauces or other countries' versions), so a dish without a tag is not known to lack it. Built by dataset/scripts/taste_reviewed.py from the sources fetched by crawl_taste.py.",
+ "tags": {
+  "sweet": {
+   "zh": "甜",
+   "en": "sweet"
+  },
+  "salty": {
+   "zh": "鹹",
+   "en": "salty"
+  },
+  "sour": {
+   "zh": "酸",
+   "en": "sour"
+  },
+  "spicy": {
+   "zh": "辣",
+   "en": "spicy"
+  },
+  "crispy": {
+   "zh": "酥脆",
+   "en": "crispy"
+  },
+  "chewy": {
+   "zh": "Q彈",
+   "en": "chewy"
+  },
+  "tender": {
+   "zh": "軟嫩",
+   "en": "tender"
+  },
+  "smooth": {
+   "zh": "綿密滑順",
+   "en": "smooth"
+  },
+  "cold": {
+   "zh": "冰涼",
+   "en": "served cold"
+  },
+  "hot": {
+   "zh": "熱食",
+   "en": "served hot"
+  },
+  "light": {
+   "zh": "清爽",
+   "en": "light"
+  },
+  "rich": {
+   "zh": "濃郁",
+   "en": "rich"
+  }
+ },
+ "sources": {
+  "觀光署": {
+   "zh": "交通部觀光署 臺灣觀光資訊網〈小吃飲品〉",
+   "en": "Taiwan Tourism Administration, Snacks and drinks",
+   "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+  },
+  "維基百科": {
+   "zh": "中文維基百科",
+   "en": "Chinese Wikipedia (CC BY-SA 4.0)",
+   "url": "https://zh.wikipedia.org/"
+  }
+ },
+ "dishes": {
+  "savory-congee": [
+   {
+    "tag": "salty",
+    "quote": "鹹粥是許多臺南人共同的兒時回憶，粒粒分明的米粒，放肉片、小魚及紅蔥頭等食材，反映臺灣早期生活的簡樸純厚。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "popcorn-chicken": [
+   {
+    "tag": "crispy",
+    "quote": "鹹酥雞的氣味濃郁、口感酥脆，因此使許多饕客趨之若鶩，是少數不在夜市也能存活的小吃種類之一。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%B9%B9%E9%85%A5%E9%9B%9E"
+   },
+   {
+    "tag": "salty",
+    "quote": "臺灣的鹽酥雞採用無骨或帶細骨的雞肉塊，切成小塊醃漬後，再裹濕粉下鍋油炸後，灑上胡椒鹽、辣椒粉後即成美味的小點心。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "lu-rou-fan": [
+   {
+    "tag": "chewy",
+    "quote": "一鍋熱騰騰、香噴噴的滷肉及滷汁，淋在香Q彈牙的米飯上，可以說是當時一般民眾最頂級的享受。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "hot",
+    "quote": "一鍋熱騰騰、香噴噴的滷肉及滷汁，淋在香Q彈牙的米飯上，可以說是當時一般民眾最頂級的享受。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "soy-milk": [
+   {
+    "tag": "sweet",
+    "quote": "由於外省族群來自中國大陸各地，經過長期的文化融合後，形成了台灣獨自的「豆漿文化」，包括全台各地豆漿（清漿和甜漿）有不少名店，以及出自江浙地區一帶的鹹豆漿（鹹漿），這些甜鹹豆漿與小籠包、牛肉麵等麵食並列為代表性的戰後台式飲食。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%86%E6%B5%86"
+   }
+  ],
+  "douhua": [
+   {
+    "tag": "smooth",
+    "quote": "豆花是臺灣小吃文化不可抹滅的味道，口感細膩搭配豐富餡料，無論春夏秋冬皆適合品嚐。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "tender",
+    "quote": "豆花又稱為豆腐腦，是由黃豆漿凝結而成，比豆腐更嫩。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "sweet",
+    "quote": "傳統上，甜食主要分佈於華南、香港，並傳入台灣和東南亞各地；鹹食則為中國北方，辣食主要分佈於中國西南。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%86%E8%8A%B1"
+   }
+  ],
+  "run-bing": [
+   {
+    "tag": "chewy",
+    "quote": "現做潤餅皮薄Q彈，搭配豐富多樣的內餡，像是清脆爽口的高麗菜、豆芽菜、紅蘿蔔絲、肥瘦摻半的紅燒肉…等，再灑上大量的香甜花生粉，廣受大眾喜愛。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "beef-noodle-soup": [
+   {
+    "tag": "spicy",
+    "quote": "將辣豆瓣醬炒過加入牛肉、水及其它食材燉成牛肉湯，與四川的紅燒牛肉相似，但四川的紅燒牛肉為一道菜餚，加入麵條後製成紅燒牛肉麵則是臺灣特有的作法。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "stinky-tofu": [
+   {
+    "tag": "crispy",
+    "quote": "臺灣的臭豆腐是將醃漬好的豆腐，以高溫油炸至外皮酥脆，搭配口感酸甜的臺式泡菜食用。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "fried-chicken-cutlet": [
+   {
+    "tag": "crispy",
+    "quote": "做法以獨家配方醃製雞排裏上酥脆粉，下鍋油炸至金黃油亮，亦有再以炭火燒烤，搭配酥、香、脆的外皮，香氣溢滿的肉汁瞬間在口中散開。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "eel-noodles": [
+   {
+    "tag": "sweet",
+    "quote": "鱔魚意麵是台灣夜市及台菜館、台菜餐廳普遍常見料理；尤以台南鱔魚意麵最富盛名；鱔魚香脆，燴麵湯汁濃郁酸甜，美味令人食指大動，鱔魚極富蛋白質、鐵質，亦被視為食補補身聖品。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%94%E9%AD%9A%E6%84%8F%E9%BA%B5"
+   },
+   {
+    "tag": "sour",
+    "quote": "鱔魚意麵是台灣夜市及台菜館、台菜餐廳普遍常見料理；尤以台南鱔魚意麵最富盛名；鱔魚香脆，燴麵湯汁濃郁酸甜，美味令人食指大動，鱔魚極富蛋白質、鐵質，亦被視為食補補身聖品。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%94%E9%AD%9A%E6%84%8F%E9%BA%B5"
+   },
+   {
+    "tag": "crispy",
+    "quote": "鱔魚意麵是台灣夜市及台菜館、台菜餐廳普遍常見料理；尤以台南鱔魚意麵最富盛名；鱔魚香脆，燴麵湯汁濃郁酸甜，美味令人食指大動，鱔魚極富蛋白質、鐵質，亦被視為食補補身聖品。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%94%E9%AD%9A%E6%84%8F%E9%BA%B5"
+   },
+   {
+    "tag": "rich",
+    "quote": "鱔魚意麵是台灣夜市及台菜館、台菜餐廳普遍常見料理；尤以台南鱔魚意麵最富盛名；鱔魚香脆，燴麵湯汁濃郁酸甜，美味令人食指大動，鱔魚極富蛋白質、鐵質，亦被視為食補補身聖品。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%94%E9%AD%9A%E6%84%8F%E9%BA%B5"
+   },
+   {
+    "tag": "chewy",
+    "quote": "先將新鮮鱔魚用蒜頭辣椒洋蔥大火爆炒，再將新鮮蔬菜放入，加入烏醋、醬油、糖等調味，將意麵先煮熟，麵條蓬鬆Q軟，然後再將炒好的鱔魚和意麵混合，麵條上吸飽醬汁，氣味十足，脆嫩的口感最讓人驚喜。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "papaya-milk": [
+   {
+    "tag": "cold",
+    "quote": "將新鮮的木瓜與鮮奶加入果汁機攪拌，再加入些許的冰及砂糖，一杯現打的木瓜牛奶就大功告成了。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "sweet",
+    "quote": "將新鮮的木瓜與鮮奶加入果汁機攪拌，再加入些許的冰及砂糖，一杯現打的木瓜牛奶就大功告成了。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "oyster-vermicelli": [
+   {
+    "tag": "smooth",
+    "quote": "為臺灣小吃中極具有特色的一道，主要原料為蚵仔（小牡蠣）和麵線，蚵仔通常需先拌太白粉煮熟，麵線柔軟滑順，細而不爛，精心熬煮的湯頭，香氣濃郁十足，加入一顆顆飽滿蚵仔，入口鮮美清甜，加上一點點烏醋、蒜泥，滋味酸甜鹹香、口感稠密滑順，一塊蚵仔一口麵線，香氣融為一體，齒頰留香，大大滿足挑剔的味蕾，獲得顧客的喜愛。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "salty",
+    "quote": "為臺灣小吃中極具有特色的一道，主要原料為蚵仔（小牡蠣）和麵線，蚵仔通常需先拌太白粉煮熟，麵線柔軟滑順，細而不爛，精心熬煮的湯頭，香氣濃郁十足，加入一顆顆飽滿蚵仔，入口鮮美清甜，加上一點點烏醋、蒜泥，滋味酸甜鹹香、口感稠密滑順，一塊蚵仔一口麵線，香氣融為一體，齒頰留香，大大滿足挑剔的味蕾，獲得顧客的喜愛。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "rich",
+    "quote": "為臺灣小吃中極具有特色的一道，主要原料為蚵仔（小牡蠣）和麵線，蚵仔通常需先拌太白粉煮熟，麵線柔軟滑順，細而不爛，精心熬煮的湯頭，香氣濃郁十足，加入一顆顆飽滿蚵仔，入口鮮美清甜，加上一點點烏醋、蒜泥，滋味酸甜鹹香、口感稠密滑順，一塊蚵仔一口麵線，香氣融為一體，齒頰留香，大大滿足挑剔的味蕾，獲得顧客的喜愛。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "mackerel-thick-soup": [
+   {
+    "tag": "crispy",
+    "quote": "將新鮮土魠魚切塊，經由獨門醬料醃漬入味、沾粉後下油鍋，油炸至金黃酥脆，香氣四溢，再搭配鮮甜濃稠的羹湯，炸過的土魠魚塊外皮酥香，咬下一口，魚肉鮮嫩多汁，配上味美鮮甜的羹湯，更襯托出土魠魚美味，滿足每張挑剔的嘴。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "sweet",
+    "quote": "將新鮮土魠魚切塊，經由獨門醬料醃漬入味、沾粉後下油鍋，油炸至金黃酥脆，香氣四溢，再搭配鮮甜濃稠的羹湯，炸過的土魠魚塊外皮酥香，咬下一口，魚肉鮮嫩多汁，配上味美鮮甜的羹湯，更襯托出土魠魚美味，滿足每張挑剔的嘴。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "smooth",
+    "quote": "將新鮮土魠魚切塊，經由獨門醬料醃漬入味、沾粉後下油鍋，油炸至金黃酥脆，香氣四溢，再搭配鮮甜濃稠的羹湯，炸過的土魠魚塊外皮酥香，咬下一口，魚肉鮮嫩多汁，配上味美鮮甜的羹湯，更襯托出土魠魚美味，滿足每張挑剔的嘴。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "tender",
+    "quote": "將新鮮土魠魚切塊，經由獨門醬料醃漬入味、沾粉後下油鍋，油炸至金黃酥脆，香氣四溢，再搭配鮮甜濃稠的羹湯，炸過的土魠魚塊外皮酥香，咬下一口，魚肉鮮嫩多汁，配上味美鮮甜的羹湯，更襯托出土魠魚美味，滿足每張挑剔的嘴。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "bubble-milk-tea": [
+   {
+    "tag": "chewy",
+    "quote": "將傳統市場中的粉圓加入奶茶中，喝下香順濃密的奶茶時，同時吃進彈牙的粉圓，創造出意想不到的新口感。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   },
+   {
+    "tag": "sweet",
+    "quote": "奶茶採用的奶精種類，包括液狀、粉狀等，臺灣珍珠奶茶一般採用粉狀奶精但也有採用鮮奶（紅茶拿鐵），由於粉狀奶精熱量較高，且木薯珍珠也具有極高熱量（一顆約數大卡不等），珍珠奶茶主要是冷飲，但舌頭在品嚐冷飲時會因為低溫的麻痺對味道較不敏感，所以冷飲要比熱飲加入大量糖分，才可以來帶出相同程度的甜味。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%8F%8D%E7%8F%A0%E5%A5%B6%E8%8C%B6"
+   },
+   {
+    "tag": "cold",
+    "quote": "奶茶採用的奶精種類，包括液狀、粉狀等，臺灣珍珠奶茶一般採用粉狀奶精但也有採用鮮奶（紅茶拿鐵），由於粉狀奶精熱量較高，且木薯珍珠也具有極高熱量（一顆約數大卡不等），珍珠奶茶主要是冷飲，但舌頭在品嚐冷飲時會因為低溫的麻痺對味道較不敏感，所以冷飲要比熱飲加入大量糖分，才可以來帶出相同程度的甜味。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%8F%8D%E7%8F%A0%E5%A5%B6%E8%8C%B6"
+   }
+  ],
+  "mung-bean-soup": [
+   {
+    "tag": "sweet",
+    "quote": "綠豆湯是華人地區常見的甜品之一，主要材料是綠豆。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%BB%BF%E8%B1%86%E6%B1%A4"
+   },
+   {
+    "tag": "cold",
+    "quote": "這是夏天清涼解渴的消暑聖品。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%BB%BF%E8%B1%86%E6%B1%A4"
+   }
+  ],
+  "red-bean-soup": [
+   {
+    "tag": "sweet",
+    "quote": "紅豆湯是華人地區常見的糖水甜品之一，主要材料是紅豆和糖。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E8%B1%86%E6%B9%AF"
+   }
+  ],
+  "sausage-in-rice-sausage": [
+   {
+    "tag": "hot",
+    "quote": "臺灣某些地區的夜市也會提供豪華版本的大腸包小腸，除了香腸之外，還會加上各種配料，如香菜、花生粉、臺式酸菜、生大蒜、九層塔等，淋上些醬料一起大口咬下，香噴噴、熱騰騰，創造更豐富的口味及口感，大大滿足民眾的味蕾。",
+    "source": "觀光署",
+    "url": "https://www.taiwan.net.tw/m1.aspx?sNo=0000072"
+   }
+  ],
+  "coffin-bread": [
+   {
+    "tag": "sweet",
+    "quote": "而由於形狀和偏甜的口味都很特殊，使得棺材板一炮而紅，在1970至1990年代左右成為台南著名小吃之一，在沙卡里巴或赤崁樓附近皆有攤販。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E6%A3%BA%E6%9D%90%E6%9D%BF"
+   },
+   {
+    "tag": "hot",
+    "quote": "需趁熱吃，涼了外殼變軟、餡料易膩。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E6%A3%BA%E6%9D%90%E6%9D%BF"
+   }
+  ],
+  "wa-gui": [
+   {
+    "tag": "salty",
+    "quote": "因成品置於碗內，故名；分甜、鹹二類：甜碗粿是米漿經糊化後拌入糖蒸熟而成；鹹碗粿則是將糊化的米漿蒸過一次，將配料鋪於其上再蒸熟而得，並搭配醬油膏或甜辣醬食用。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%A2%97%E7%B2%BF"
+   }
+  ],
+  "potstickers": [
+   {
+    "tag": "crispy",
+    "quote": "這時太祖幾天也沒好生進補，此時香味勾起了食慾，就讓御廚鏟幾個嘗嘗，這一嘗不要緊，直覺得焦脆軟香，煞是好吃，一連吃了四、五個。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%94%85%E8%B4%B4"
+   }
+  ],
+  "gua-bao": [
+   {
+    "tag": "sweet",
+    "quote": "花生粉置入一般與糖混合，有甜味。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E5%88%88%E5%8C%85"
+   }
+  ],
+  "shaobing-youtiao": [
+   {
+    "tag": "crispy",
+    "quote": "油條，是流行於大中華地區的一種長條形中空的油炸麵食，口感鬆脆有韌勁，是中國傳統的早點之一。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E6%B2%B9%E6%9D%A1"
+   }
+  ],
+  "century-egg-tofu": [
+   {
+    "tag": "tender",
+    "quote": "皮蛋豆腐則以皮蛋搭配嫩豆腐，淋上醬油、麻油，佐以蔥花、嫩薑涼拌而成，在上海、臺灣等地尤為常見。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%9A%AE%E8%9B%8B"
+   },
+   {
+    "tag": "cold",
+    "quote": "皮蛋豆腐則以皮蛋搭配嫩豆腐，淋上醬油、麻油，佐以蔥花、嫩薑涼拌而成，在上海、臺灣等地尤為常見。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E7%9A%AE%E8%9B%8B"
+   }
+  ],
+  "winter-melon-tea": [
+   {
+    "tag": "sweet",
+    "quote": "這種飲料具有天然甜味和清涼感的特點，通常在夏季被人們冰鎮後飲用。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E5%86%AC%E7%93%9C%E8%8C%B6"
+   },
+   {
+    "tag": "cold",
+    "quote": "這種飲料具有天然甜味和清涼感的特點，通常在夏季被人們冰鎮後飲用。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E5%86%AC%E7%93%9C%E8%8C%B6"
+   }
+  ],
+  "sour-plum-drink": [
+   {
+    "tag": "sour",
+    "quote": "酸梅湯是中國傳統消暑飲品，口味酸甜，主要以烏梅、桂花、冰糖等為原料製成，通常在夏季冰鎮後飲用，具有清涼解暑的功效。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%85%B8%E6%A2%85%E6%B1%A4"
+   },
+   {
+    "tag": "sweet",
+    "quote": "酸梅湯是中國傳統消暑飲品，口味酸甜，主要以烏梅、桂花、冰糖等為原料製成，通常在夏季冰鎮後飲用，具有清涼解暑的功效。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%85%B8%E6%A2%85%E6%B1%A4"
+   },
+   {
+    "tag": "cold",
+    "quote": "酸梅湯是中國傳統消暑飲品，口味酸甜，主要以烏梅、桂花、冰糖等為原料製成，通常在夏季冰鎮後飲用，具有清涼解暑的功效。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E9%85%B8%E6%A2%85%E6%B1%A4"
+   }
+  ],
+  "grass-jelly-tea": [
+   {
+    "tag": "cold",
+    "quote": "由於其神奇的消暑功效，被譽為「仙草」。",
+    "source": "維基百科",
+    "url": "https://zh.wikipedia.org/zh-tw/%E4%BB%99%E8%8D%89"
+   }
+  ]
+ }
+}

@@ -40644,6 +40644,1439 @@
      }
     }
    ]
+  },
+  "ytower-F04-0741": {
+   "total": {
+    "kcal": 648,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 167.6,
+    "fiber": 0.4,
+    "sodium_mg": 32
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 216,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 55.9,
+    "fiber": 0.1,
+    "sodium_mg": 11
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "冬瓜磚 180公克",
+     "grams": 180.0,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "kcal": 648,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 167.6,
+     "fiber": 0.4,
+     "sodium_mg": 32
+    }
+   ]
+  },
+  "ytower-F04-0870": {
+   "total": {
+    "kcal": 611,
+    "protein": 0.4,
+    "fat": 0.5,
+    "carbs": 158.3,
+    "fiber": 1.6,
+    "sodium_mg": 2
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 204,
+    "protein": 0.1,
+    "fat": 0.2,
+    "carbs": 52.8,
+    "fiber": 0.5,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅棗",
+     "raw": "紅棗 10粒",
+     "grams": 40.0,
+     "tfda": "國產紅棗",
+     "tfda_id": "D3100301",
+     "kcal": 35,
+     "protein": 0.4,
+     "fat": 0.0,
+     "carbs": 9.2,
+     "fiber": 1.6,
+     "sodium_mg": 0
+    },
+    {
+     "name": "紅糖",
+     "raw": "紅糖 100公克",
+     "grams": 100.0,
+     "tfda": "紅砂糖",
+     "tfda_id": "N0100301",
+     "kcal": 384,
+     "protein": 0.0,
+     "fat": 0.5,
+     "carbs": 99.3,
+     "fiber": 0.0,
+     "sodium_mg": 1
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 50公克",
+     "grams": 50.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 192,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 49.8,
+     "fiber": 0.0,
+     "sodium_mg": 1
+    }
+   ]
+  },
+  "ytower-I01-0460": {
+   "total": {
+    "kcal": 540,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 139.7,
+    "fiber": 0.3,
+    "sodium_mg": 27
+   },
+   "servings": 2,
+   "per_serving": {
+    "kcal": 270,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 69.8,
+    "fiber": 0.1,
+    "sodium_mg": 14
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "冬瓜磚 150公克",
+     "grams": 150.0,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "kcal": 540,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 139.7,
+     "fiber": 0.3,
+     "sodium_mg": 27
+    }
+   ]
+  },
+  "ytower-I01-074": {
+   "total": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "servings": null,
+   "per_serving": null,
+   "added": [],
+   "coverage": 0.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "冬瓜茶磚 1塊",
+     "grams": null,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "note": {
+      "kind": "no_amount"
+     }
+    }
+   ]
+  },
+  "ytower-I01-0459": {
+   "total": {
+    "kcal": 720,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 186.2,
+    "fiber": 0.4,
+    "sodium_mg": 36
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 240,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 62.1,
+    "fiber": 0.1,
+    "sodium_mg": 12
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "黑糖冬瓜磚 200公克",
+     "grams": 200.0,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "kcal": 720,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 186.2,
+     "fiber": 0.4,
+     "sodium_mg": 36
+    }
+   ]
+  },
+  "ytower-I01-0538": {
+   "total": {
+    "kcal": 2184,
+    "protein": 0.0,
+    "fat": 0.5,
+    "carbs": 564.8,
+    "fiber": 1.0,
+    "sodium_mg": 91
+   },
+   "servings": 6,
+   "per_serving": {
+    "kcal": 364,
+    "protein": 0.0,
+    "fat": 0.1,
+    "carbs": 94.1,
+    "fiber": 0.2,
+    "sodium_mg": 15
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "冬瓜糖塊 500公克",
+     "grams": 500.0,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "kcal": 1800,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 465.5,
+     "fiber": 1.0,
+     "sodium_mg": 90
+    },
+    {
+     "name": "紅糖",
+     "raw": "紅糖 100公克",
+     "grams": 100.0,
+     "tfda": "紅砂糖",
+     "tfda_id": "N0100301",
+     "kcal": 384,
+     "protein": 0.0,
+     "fat": 0.5,
+     "carbs": 99.3,
+     "fiber": 0.0,
+     "sodium_mg": 1
+    }
+   ]
+  },
+  "ytower-I01-0668": {
+   "total": {
+    "kcal": 1080,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 279.3,
+    "fiber": 0.6,
+    "sodium_mg": 54
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 360,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 93.1,
+    "fiber": 0.2,
+    "sodium_mg": 18
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "冬瓜糖磚 300公克",
+     "grams": 300.0,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "kcal": 1080,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 279.3,
+     "fiber": 0.6,
+     "sodium_mg": 54
+    }
+   ]
+  },
+  "ytower-I01-243": {
+   "total": {
+    "kcal": 2160,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 558.6,
+    "fiber": 1.2,
+    "sodium_mg": 108
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 720,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 186.2,
+    "fiber": 0.4,
+    "sodium_mg": 36
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冬瓜糖磚",
+     "raw": "冬瓜糖磚 600g",
+     "grams": 600.0,
+     "tfda": "冬瓜糖磚",
+     "tfda_id": "N0900101",
+     "kcal": 2160,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 558.6,
+     "fiber": 1.2,
+     "sodium_mg": 108
+    }
+   ]
+  },
+  "ytower-F07-0567": {
+   "total": {
+    "kcal": 300,
+    "protein": 7.8,
+    "fat": 8.0,
+    "carbs": 51.5,
+    "fiber": 2.1,
+    "sodium_mg": 194
+   },
+   "servings": 1,
+   "per_serving": {
+    "kcal": 300,
+    "protein": 7.8,
+    "fat": 8.0,
+    "carbs": 51.5,
+    "fiber": 2.1,
+    "sodium_mg": 194
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "木瓜",
+     "raw": "木瓜 150公克",
+     "grams": 150.0,
+     "tfda": "木瓜平均值",
+     "tfda_id": "D02001",
+     "kcal": 57,
+     "protein": 0.9,
+     "fat": 0.1,
+     "carbs": 14.8,
+     "fiber": 2.1,
+     "sodium_mg": 4
+    },
+    {
+     "name": "牛奶",
+     "raw": "鮮奶 300cc",
+     "grams": 300.0,
+     "tfda": "中脂調味乳(鈣強化)",
+     "tfda_id": "L0124401",
+     "kcal": 204,
+     "protein": 6.9,
+     "fat": 7.8,
+     "carbs": 26.7,
+     "fiber": 0.0,
+     "sodium_mg": 189
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 10公克",
+     "grams": 10.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 38,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 10.0,
+     "fiber": 0.0,
+     "sodium_mg": 0
+    }
+   ]
+  },
+  "ytower-F07-183": {
+   "total": {
+    "kcal": 258,
+    "protein": 5.8,
+    "fat": 5.4,
+    "carbs": 49.5,
+    "fiber": 2.8,
+    "sodium_mg": 132
+   },
+   "servings": 1,
+   "per_serving": {
+    "kcal": 258,
+    "protein": 5.8,
+    "fat": 5.4,
+    "carbs": 49.5,
+    "fiber": 2.8,
+    "sodium_mg": 132
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "木瓜",
+     "raw": "紅木瓜 200g",
+     "grams": 200.0,
+     "tfda": "木瓜平均值",
+     "tfda_id": "D02001",
+     "kcal": 76,
+     "protein": 1.2,
+     "fat": 0.2,
+     "carbs": 19.8,
+     "fiber": 2.8,
+     "sodium_mg": 6
+    },
+    {
+     "name": "牛奶",
+     "raw": "牛奶 200cc",
+     "grams": 200.0,
+     "tfda": "中脂調味乳(鈣強化)",
+     "tfda_id": "L0124401",
+     "kcal": 136,
+     "protein": 4.6,
+     "fat": 5.2,
+     "carbs": 17.8,
+     "fiber": 0.0,
+     "sodium_mg": 126
+    },
+    {
+     "name": "果糖",
+     "raw": "果糖 1大匙",
+     "grams": 15.0,
+     "tfda": "果糖",
+     "tfda_id": "N0300101",
+     "kcal": 45,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 11.5,
+     "fiber": 0.0,
+     "sodium_mg": 0
+    },
+    {
+     "name": "檸檬汁",
+     "raw": "檸檬汁 1小匙",
+     "grams": 5.0,
+     "tfda": "檸檬汁平均值",
+     "tfda_id": "D38003",
+     "kcal": 2,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 0.3,
+     "fiber": 0.0,
+     "sodium_mg": 0
+    }
+   ]
+  },
+  "ytower-I01-207": {
+   "total": {
+    "kcal": 139,
+    "protein": 9.0,
+    "fat": 0.8,
+    "carbs": 25.0,
+    "fiber": 1.4,
+    "sodium_mg": 121
+   },
+   "servings": 1,
+   "per_serving": {
+    "kcal": 139,
+    "protein": 9.0,
+    "fat": 0.8,
+    "carbs": 25.0,
+    "fiber": 1.4,
+    "sodium_mg": 121
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "木瓜",
+     "raw": "木瓜 100g",
+     "grams": 100.0,
+     "tfda": "木瓜平均值",
+     "tfda_id": "D02001",
+     "kcal": 38,
+     "protein": 0.6,
+     "fat": 0.1,
+     "carbs": 9.9,
+     "fiber": 1.4,
+     "sodium_mg": 3
+    },
+    {
+     "name": "脫脂鮮奶",
+     "raw": "脫脂鮮奶 240㏄",
+     "grams": 240.0,
+     "tfda": "脫脂強化鮮乳(鈣強化)",
+     "tfda_id": "L0118101",
+     "kcal": 101,
+     "protein": 8.4,
+     "fat": 0.7,
+     "carbs": 15.1,
+     "fiber": 0.0,
+     "sodium_mg": 118
+    }
+   ]
+  },
+  "ytower-F07-0664": {
+   "total": {
+    "kcal": 315,
+    "protein": 7.7,
+    "fat": 7.9,
+    "carbs": 55.5,
+    "fiber": 1.8,
+    "sodium_mg": 193
+   },
+   "servings": 1,
+   "per_serving": {
+    "kcal": 315,
+    "protein": 7.7,
+    "fat": 7.9,
+    "carbs": 55.5,
+    "fiber": 1.8,
+    "sodium_mg": 193
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "木瓜",
+     "raw": "木瓜 130g",
+     "grams": 130.0,
+     "tfda": "木瓜平均值",
+     "tfda_id": "D02001",
+     "kcal": 49,
+     "protein": 0.8,
+     "fat": 0.1,
+     "carbs": 12.9,
+     "fiber": 1.8,
+     "sodium_mg": 4
+    },
+    {
+     "name": "牛奶",
+     "raw": "鮮奶 300cc",
+     "grams": 300.0,
+     "tfda": "中脂調味乳(鈣強化)",
+     "tfda_id": "L0124401",
+     "kcal": 204,
+     "protein": 6.9,
+     "fat": 7.8,
+     "carbs": 26.7,
+     "fiber": 0.0,
+     "sodium_mg": 189
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 16g",
+     "grams": 16.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 62,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 15.9,
+     "fiber": 0.0,
+     "sodium_mg": 0
+    }
+   ]
+  },
+  "ytower-F07-0514": {
+   "total": {
+    "kcal": 578,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 149.4,
+    "fiber": 0.0,
+    "sodium_mg": 3
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 192,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 49.8,
+    "fiber": 0.0,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "糖",
+     "raw": "糖 150公克",
+     "grams": 150.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 578,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 149.4,
+     "fiber": 0.0,
+     "sodium_mg": 3
+    }
+   ]
+  },
+  "ytower-F07-1047": {
+   "total": {
+    "kcal": 310,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 79.9,
+    "fiber": 0.0,
+    "sodium_mg": 1
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 103,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 26.6,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冰糖",
+     "raw": "冰糖 80公克",
+     "grams": 80.0,
+     "tfda": "冰糖",
+     "tfda_id": "N0100201",
+     "kcal": 310,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 79.9,
+     "fiber": 0.0,
+     "sodium_mg": 1
+    }
+   ]
+  },
+  "ytower-I01-0553": {
+   "total": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "servings": null,
+   "per_serving": null,
+   "added": [],
+   "coverage": 0.0,
+   "items": [
+    {
+     "name": "市售酸梅湯",
+     "raw": "市售酸梅湯 1包",
+     "grams": null,
+     "tfda": null
+    }
+   ]
+  },
+  "ytower-F07-0821": {
+   "total": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "servings": 4,
+   "per_serving": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "added": [],
+   "coverage": 0.0,
+   "items": [
+    {
+     "name": "冰糖",
+     "raw": "冰糖 適量",
+     "grams": null,
+     "tfda": "冰糖",
+     "tfda_id": "N0100201",
+     "note": {
+      "kind": "no_amount"
+     }
+    }
+   ]
+  },
+  "ytower-I01-237": {
+   "total": {
+    "kcal": 21,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 5.4,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "servings": null,
+   "per_serving": null,
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "桂花醬",
+     "raw": "桂花醬 7g",
+     "grams": 7.0,
+     "tfda": "果糖",
+     "tfda_id": "N0300101",
+     "kcal": 21,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 5.4,
+     "fiber": 0.0,
+     "sodium_mg": 0
+    },
+    {
+     "name": "冰糖",
+     "raw": "冰糖 適量",
+     "grams": null,
+     "tfda": "冰糖",
+     "tfda_id": "N0100201",
+     "note": {
+      "kind": "no_amount"
+     }
+    }
+   ]
+  },
+  "ytower-F01-1342": {
+   "total": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "servings": 12,
+   "per_serving": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "added": [],
+   "coverage": 0.0,
+   "items": []
+  },
+  "ytower-F02-0818": {
+   "total": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "servings": 12,
+   "per_serving": {
+    "kcal": 0,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 0.0,
+    "fiber": 0.0,
+    "sodium_mg": 0
+   },
+   "added": [],
+   "coverage": 0.0,
+   "items": [
+    {
+     "name": "冰糖",
+     "raw": "冰糖 適量",
+     "grams": null,
+     "tfda": "冰糖",
+     "tfda_id": "N0100201",
+     "note": {
+      "kind": "no_amount"
+     }
+    }
+   ]
+  },
+  "ytower-I01-0537": {
+   "total": {
+    "kcal": 464,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 119.9,
+    "fiber": 0.0,
+    "sodium_mg": 1
+   },
+   "servings": null,
+   "per_serving": null,
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "冰糖",
+     "raw": "冰糖 120公克",
+     "grams": 120.0,
+     "tfda": "冰糖",
+     "tfda_id": "N0100201",
+     "kcal": 464,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 119.9,
+     "fiber": 0.0,
+     "sodium_mg": 1
+    }
+   ]
+  },
+  "ytower-I02-0252": {
+   "total": {
+    "kcal": 500,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 129.5,
+    "fiber": 0.0,
+    "sodium_mg": 3
+   },
+   "servings": 4,
+   "per_serving": {
+    "kcal": 125,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 32.4,
+    "fiber": 0.0,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "糖",
+     "raw": "糖 130公克",
+     "grams": 130.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 500,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 129.5,
+     "fiber": 0.0,
+     "sodium_mg": 3
+    }
+   ]
+  },
+  "ytower-F05-0184": {
+   "total": {
+    "kcal": 1802,
+    "protein": 68.4,
+    "fat": 3.3,
+    "carbs": 388.2,
+    "fiber": 47.4,
+    "sodium_mg": 7
+   },
+   "servings": 9,
+   "per_serving": {
+    "kcal": 200,
+    "protein": 7.6,
+    "fat": 0.4,
+    "carbs": 43.1,
+    "fiber": 5.3,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "綠豆",
+     "raw": "綠豆 300公克",
+     "grams": 300.0,
+     "tfda": "綠豆",
+     "tfda_id": "H0705102",
+     "kcal": 1032,
+     "protein": 68.4,
+     "fat": 3.3,
+     "carbs": 189.0,
+     "fiber": 47.4,
+     "sodium_mg": 3
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 200公克",
+     "grams": 200.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 770,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 199.2,
+     "fiber": 0.0,
+     "sodium_mg": 4
+    }
+   ]
+  },
+  "ytower-F05-0400": {
+   "total": {
+    "kcal": 1342,
+    "protein": 45.6,
+    "fat": 2.2,
+    "carbs": 295.3,
+    "fiber": 31.6,
+    "sodium_mg": 5
+   },
+   "servings": 9,
+   "per_serving": {
+    "kcal": 149,
+    "protein": 5.1,
+    "fat": 0.2,
+    "carbs": 32.8,
+    "fiber": 3.5,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "綠豆",
+     "raw": "綠豆 200公克",
+     "grams": 200.0,
+     "tfda": "綠豆",
+     "tfda_id": "H0705102",
+     "kcal": 688,
+     "protein": 45.6,
+     "fat": 2.2,
+     "carbs": 126.0,
+     "fiber": 31.6,
+     "sodium_mg": 2
+    },
+    {
+     "name": "糖",
+     "raw": "白砂糖 170公克",
+     "grams": 170.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 654,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 169.3,
+     "fiber": 0.0,
+     "sodium_mg": 3
+    }
+   ]
+  },
+  "ytower-F05-0713": {
+   "total": {
+    "kcal": 1417,
+    "protein": 68.4,
+    "fat": 3.3,
+    "carbs": 288.6,
+    "fiber": 47.4,
+    "sodium_mg": 5
+   },
+   "servings": 5,
+   "per_serving": {
+    "kcal": 283,
+    "protein": 13.7,
+    "fat": 0.7,
+    "carbs": 57.7,
+    "fiber": 9.5,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "綠豆",
+     "raw": "綠豆 300公克",
+     "grams": 300.0,
+     "tfda": "綠豆",
+     "tfda_id": "H0705102",
+     "kcal": 1032,
+     "protein": 68.4,
+     "fat": 3.3,
+     "carbs": 189.0,
+     "fiber": 47.4,
+     "sodium_mg": 3
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 100公克",
+     "grams": 100.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 385,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 99.6,
+     "fiber": 0.0,
+     "sodium_mg": 2
+    }
+   ]
+  },
+  "ytower-F05-0193": {
+   "total": {
+    "kcal": 3355,
+    "protein": 109.5,
+    "fat": 25.5,
+    "carbs": 686.5,
+    "fiber": 58.8,
+    "sodium_mg": 10349
+   },
+   "servings": 12,
+   "per_serving": {
+    "kcal": 280,
+    "protein": 9.1,
+    "fat": 2.1,
+    "carbs": 57.2,
+    "fiber": 4.9,
+    "sodium_mg": 862
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅薏仁",
+     "raw": "紅薏仁 300公克",
+     "grams": 300.0,
+     "tfda": "糙薏仁",
+     "tfda_id": "A1000201",
+     "kcal": 1161,
+     "protein": 41.1,
+     "fat": 22.2,
+     "carbs": 197.7,
+     "fiber": 11.4,
+     "sodium_mg": 3
+    },
+    {
+     "name": "綠豆",
+     "raw": "綠豆 300公克",
+     "grams": 300.0,
+     "tfda": "綠豆",
+     "tfda_id": "H0705102",
+     "kcal": 1032,
+     "protein": 68.4,
+     "fat": 3.3,
+     "carbs": 189.0,
+     "fiber": 47.4,
+     "sodium_mg": 3
+    },
+    {
+     "name": "冰糖",
+     "raw": "冰糖 300公克",
+     "grams": 300.0,
+     "tfda": "冰糖",
+     "tfda_id": "N0100201",
+     "kcal": 1161,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 299.7,
+     "fiber": 0.0,
+     "sodium_mg": 3
+    },
+    {
+     "name": "粗海鹽",
+     "raw": "粗海鹽 30公克",
+     "grams": 30.0,
+     "tfda": "岩鹽",
+     "tfda_id": "P0300101",
+     "kcal": 1,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 0.1,
+     "fiber": 0.0,
+     "sodium_mg": 10340
+    }
+   ]
+  },
+  "ytower-F05-0534": {
+   "total": {
+    "kcal": 722,
+    "protein": 36.9,
+    "fat": 7.2,
+    "carbs": 129.2,
+    "fiber": 17.6,
+    "sodium_mg": 3
+   },
+   "servings": 3,
+   "per_serving": {
+    "kcal": 241,
+    "protein": 12.3,
+    "fat": 2.4,
+    "carbs": 43.1,
+    "fiber": 5.9,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "薏仁",
+     "raw": "薏仁 100公克",
+     "grams": 100.0,
+     "tfda": "薏仁",
+     "tfda_id": "A1000101",
+     "kcal": 378,
+     "protein": 14.1,
+     "fat": 6.1,
+     "carbs": 66.2,
+     "fiber": 1.8,
+     "sodium_mg": 2
+    },
+    {
+     "name": "綠豆",
+     "raw": "綠豆 100公克",
+     "grams": 100.0,
+     "tfda": "綠豆",
+     "tfda_id": "H0705102",
+     "kcal": 344,
+     "protein": 22.8,
+     "fat": 1.1,
+     "carbs": 63.0,
+     "fiber": 15.8,
+     "sodium_mg": 1
+    },
+    {
+     "name": "糖",
+     "raw": "細砂糖 適量",
+     "grams": null,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "note": {
+      "kind": "no_amount"
+     }
+    }
+   ]
+  },
+  "ytower-F05-0183": {
+   "total": {
+    "kcal": 1754,
+    "protein": 62.7,
+    "fat": 1.8,
+    "carbs": 383.7,
+    "fiber": 55.5,
+    "sodium_mg": 7
+   },
+   "servings": 9,
+   "per_serving": {
+    "kcal": 195,
+    "protein": 7.0,
+    "fat": 0.2,
+    "carbs": 42.6,
+    "fiber": 6.2,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅豆",
+     "raw": "紅豆 300公克",
+     "grams": 300.0,
+     "tfda": "紅豆",
+     "tfda_id": "H0405101",
+     "kcal": 984,
+     "protein": 62.7,
+     "fat": 1.8,
+     "carbs": 184.5,
+     "fiber": 55.5,
+     "sodium_mg": 3
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 200公克",
+     "grams": 200.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 770,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 199.2,
+     "fiber": 0.0,
+     "sodium_mg": 4
+    }
+   ]
+  },
+  "ytower-F05-0398": {
+   "total": {
+    "kcal": 1310,
+    "protein": 41.8,
+    "fat": 1.2,
+    "carbs": 292.3,
+    "fiber": 37.0,
+    "sodium_mg": 5
+   },
+   "servings": 9,
+   "per_serving": {
+    "kcal": 146,
+    "protein": 4.6,
+    "fat": 0.1,
+    "carbs": 32.5,
+    "fiber": 4.1,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅豆",
+     "raw": "紅豆 200公克",
+     "grams": 200.0,
+     "tfda": "紅豆",
+     "tfda_id": "H0405101",
+     "kcal": 656,
+     "protein": 41.8,
+     "fat": 1.2,
+     "carbs": 123.0,
+     "fiber": 37.0,
+     "sodium_mg": 2
+    },
+    {
+     "name": "糖",
+     "raw": "二砂糖 170公克",
+     "grams": 170.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 654,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 169.3,
+     "fiber": 0.0,
+     "sodium_mg": 3
+    }
+   ]
+  },
+  "ytower-F05-0522": {
+   "total": {
+    "kcal": 984,
+    "protein": 62.7,
+    "fat": 1.8,
+    "carbs": 184.5,
+    "fiber": 55.5,
+    "sodium_mg": 3
+   },
+   "servings": 4,
+   "per_serving": {
+    "kcal": 246,
+    "protein": 15.7,
+    "fat": 0.5,
+    "carbs": 46.1,
+    "fiber": 13.9,
+    "sodium_mg": 1
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅豆",
+     "raw": "紅豆 300公克",
+     "grams": 300.0,
+     "tfda": "紅豆",
+     "tfda_id": "H0405101",
+     "kcal": 984,
+     "protein": 62.7,
+     "fat": 1.8,
+     "carbs": 184.5,
+     "fiber": 55.5,
+     "sodium_mg": 3
+    },
+    {
+     "name": "糖",
+     "raw": "細砂糖 適量",
+     "grams": null,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "note": {
+      "kind": "no_amount"
+     }
+    }
+   ]
+  },
+  "ytower-F05-0685": {
+   "total": {
+    "kcal": 1562,
+    "protein": 62.7,
+    "fat": 1.8,
+    "carbs": 333.9,
+    "fiber": 55.5,
+    "sodium_mg": 6
+   },
+   "servings": 4,
+   "per_serving": {
+    "kcal": 390,
+    "protein": 15.7,
+    "fat": 0.5,
+    "carbs": 83.5,
+    "fiber": 13.9,
+    "sodium_mg": 2
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅豆",
+     "raw": "紅豆 300公克",
+     "grams": 300.0,
+     "tfda": "紅豆",
+     "tfda_id": "H0405101",
+     "kcal": 984,
+     "protein": 62.7,
+     "fat": 1.8,
+     "carbs": 184.5,
+     "fiber": 55.5,
+     "sodium_mg": 3
+    },
+    {
+     "name": "糖",
+     "raw": "細砂糖 150公克",
+     "grams": 150.0,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "kcal": 578,
+     "protein": 0.0,
+     "fat": 0.0,
+     "carbs": 149.4,
+     "fiber": 0.0,
+     "sodium_mg": 3
+    }
+   ]
+  },
+  "ytower-F05-074": {
+   "total": {
+    "kcal": 886,
+    "protein": 41.8,
+    "fat": 1.5,
+    "carbs": 182.6,
+    "fiber": 37.0,
+    "sodium_mg": 3
+   },
+   "servings": 1,
+   "per_serving": {
+    "kcal": 886,
+    "protein": 41.8,
+    "fat": 1.5,
+    "carbs": 182.6,
+    "fiber": 37.0,
+    "sodium_mg": 3
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅豆",
+     "raw": "紅豆 200公克",
+     "grams": 200.0,
+     "tfda": "紅豆",
+     "tfda_id": "H0405101",
+     "kcal": 656,
+     "protein": 41.8,
+     "fat": 1.2,
+     "carbs": 123.0,
+     "fiber": 37.0,
+     "sodium_mg": 2
+    },
+    {
+     "name": "紅糖",
+     "raw": "紅糖 60公克",
+     "grams": 60.0,
+     "tfda": "紅砂糖",
+     "tfda_id": "N0100301",
+     "kcal": 230,
+     "protein": 0.0,
+     "fat": 0.3,
+     "carbs": 59.6,
+     "fiber": 0.0,
+     "sodium_mg": 1
+    }
+   ]
+  },
+  "ytower-G01-0986": {
+   "total": {
+    "kcal": 1704,
+    "protein": 71.7,
+    "fat": 2.6,
+    "carbs": 349.1,
+    "fiber": 56.7,
+    "sodium_mg": 35
+   },
+   "servings": 5,
+   "per_serving": {
+    "kcal": 341,
+    "protein": 14.3,
+    "fat": 0.5,
+    "carbs": 69.8,
+    "fiber": 11.3,
+    "sodium_mg": 7
+   },
+   "added": [],
+   "coverage": 1.0,
+   "items": [
+    {
+     "name": "紅豆",
+     "raw": "紅豆 300公克",
+     "grams": 300.0,
+     "tfda": "紅豆",
+     "tfda_id": "H0405101",
+     "kcal": 984,
+     "protein": 62.7,
+     "fat": 1.8,
+     "carbs": 184.5,
+     "fiber": 55.5,
+     "sodium_mg": 3
+    },
+    {
+     "name": "糖",
+     "raw": "細砂糖 適量",
+     "grams": null,
+     "tfda": "方糖",
+     "tfda_id": "N0100101",
+     "note": {
+      "kind": "no_amount"
+     }
+    },
+    {
+     "name": "糯米粉",
+     "raw": "糯米粉 200公克",
+     "grams": 200.0,
+     "tfda": "白糯米粉",
+     "tfda_id": "A0520401",
+     "kcal": 720,
+     "protein": 9.0,
+     "fat": 0.8,
+     "carbs": 164.6,
+     "fiber": 1.2,
+     "sodium_mg": 32
+    }
+   ]
   }
  },
  "dishes": {
@@ -42652,6 +44085,144 @@
      "tfda": "柴魚片",
      "grams": 2,
      "kcal": 8
+    }
+   ]
+  },
+  "winter-melon-tea": {
+   "serving": {
+    "kcal": 231,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 58.1,
+    "fiber": 0.0,
+    "sodium_mg": 112
+   },
+   "grams": 700,
+   "items": [
+    {
+     "name": "Winter melon tea",
+     "tfda": "冬瓜茶",
+     "grams": 700,
+     "kcal": 231
+    }
+   ]
+  },
+  "papaya-milk": {
+   "serving": {
+    "kcal": 294,
+    "protein": 11.9,
+    "fat": 4.2,
+    "carbs": 53.9,
+    "fiber": 4.9,
+    "sodium_mg": 63
+   },
+   "grams": 700,
+   "items": [
+    {
+     "name": "Papaya milk",
+     "tfda": "木瓜牛奶",
+     "grams": 700,
+     "kcal": 294
+    }
+   ]
+  },
+  "sour-plum-drink": {
+   "serving": {
+    "kcal": 406,
+    "protein": 2.1,
+    "fat": 1.4,
+    "carbs": 96.6,
+    "fiber": 1.4,
+    "sodium_mg": 70
+   },
+   "grams": 700,
+   "items": [
+    {
+     "name": "Sour plum drink",
+     "tfda": "烏梅汁",
+     "grams": 700,
+     "kcal": 406
+    }
+   ]
+  },
+  "grass-jelly-tea": {
+   "serving": {
+    "kcal": 245,
+    "protein": 0.0,
+    "fat": 0.0,
+    "carbs": 61.6,
+    "fiber": 0.7,
+    "sodium_mg": 336
+   },
+   "grams": 700,
+   "items": [
+    {
+     "name": "Grass jelly drink",
+     "tfda": "仙草蜜",
+     "grams": 700,
+     "kcal": 245
+    }
+   ]
+  },
+  "mung-bean-soup": {
+   "serving": {
+    "kcal": 216,
+    "protein": 8.0,
+    "fat": 0.4,
+    "carbs": 46.9,
+    "fiber": 5.5,
+    "sodium_mg": 1
+   },
+   "grams": 350,
+   "items": [
+    {
+     "name": "Mung beans, dry",
+     "tfda": "綠豆",
+     "grams": 35,
+     "kcal": 120
+    },
+    {
+     "name": "Sugar",
+     "tfda": "方糖",
+     "grams": 25,
+     "kcal": 96
+    },
+    {
+     "name": "Water",
+     "tfda": "水",
+     "grams": 290,
+     "kcal": 0
+    }
+   ]
+  },
+  "red-bean-soup": {
+   "serving": {
+    "kcal": 227,
+    "protein": 8.4,
+    "fat": 0.2,
+    "carbs": 49.5,
+    "fiber": 7.4,
+    "sodium_mg": 1
+   },
+   "grams": 350,
+   "items": [
+    {
+     "name": "Red beans, dry",
+     "tfda": "紅豆",
+     "grams": 40,
+     "kcal": 131
+    },
+    {
+     "name": "Sugar",
+     "tfda": "方糖",
+     "grams": 25,
+     "kcal": 96
+    },
+    {
+     "name": "Water",
+     "tfda": "水",
+     "grams": 285,
+     "kcal": 0
     }
    ]
   }

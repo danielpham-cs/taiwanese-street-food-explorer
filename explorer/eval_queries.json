@@ -51,6 +51,12 @@
     {"q": "拌了肉醬、沒有湯的麵", "dishes": ["dry-noodles"], "lang": "zh"},
     {"q": "糯米飯上鋪肉燥和魚鬆", "dishes": ["mi-gao"], "lang": "zh"},
     {"q": "鹹的粥，裡面有魚和蚵仔", "dishes": ["savory-congee", "milkfish-belly-congee"], "lang": "zh"},
+    {"q": "冬瓜和黑糖熬煮的古早味甜茶", "dishes": ["winter-melon-tea"], "lang": "zh"},
+    {"q": "木瓜和鮮奶打成的果汁", "dishes": ["papaya-milk"], "lang": "zh"},
+    {"q": "烏梅、山楂和洛神花煮成的酸甜飲料", "dishes": ["sour-plum-drink"], "lang": "zh"},
+    {"q": "仙草乾熬煮的黑色涼茶", "dishes": ["grass-jelly-tea"], "lang": "zh"},
+    {"q": "綠豆加糖煮成的消暑甜湯", "dishes": ["mung-bean-soup"], "lang": "zh"},
+    {"q": "紅豆煮到軟爛的甜湯", "dishes": ["red-bean-soup"], "lang": "zh"},
     {"q": "crispy omelette with oysters", "dishes": ["oyster-omelette"], "lang": "en"},
     {"q": "braised minced pork over rice", "dishes": ["lu-rou-fan"], "lang": "en"},
     {"q": "milk tea with tapioca pearls", "dishes": ["bubble-milk-tea"], "lang": "en"},
@@ -60,6 +66,8 @@
     {"q": "sticky rice wrapped in bamboo leaves", "dishes": ["rou-zong", "cai-zong"], "lang": "en"},
     {"q": "steamed bun with braised pork belly", "dishes": ["gua-bao"], "lang": "en"},
     {"q": "soft tofu pudding in sweet syrup", "dishes": ["douhua"], "lang": "en"},
-    {"q": "fermented fried tofu with pickled cabbage", "dishes": ["stinky-tofu"], "lang": "en"}
+    {"q": "fermented fried tofu with pickled cabbage", "dishes": ["stinky-tofu"], "lang": "en"},
+    {"q": "papaya blended with milk", "dishes": ["papaya-milk"], "lang": "en"},
+    {"q": "sweet soup of boiled red beans", "dishes": ["red-bean-soup"], "lang": "en"}
   ]
 }

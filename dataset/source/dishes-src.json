@@ -117,6 +117,19 @@
     {"id": "braised-egg", "zh": "滷蛋", "en": "Braised egg", "aliases": ["Soy braised egg", "Lu dan", "Marinated egg"], "tainan": false, "category": "side", "portions": "one",
      "items": [["Braised egg", "K0120101", 55]]},
     {"id": "century-egg-tofu", "zh": "皮蛋豆腐", "en": "Century egg tofu", "aliases": ["Silken tofu with century egg", "Preserved egg tofu"], "tainan": false, "category": "side", "portions": "plate",
-     "items": [["Silken tofu", "R4701201", 150], ["Century egg", "K0213101", 50], ["Thick soy sauce", "P0700701", 15], ["Bonito flakes", "J0800401", 2]]}
+     "items": [["Silken tofu", "R4701201", 150], ["Century egg", "K0213101", 50], ["Thick soy sauce", "P0700701", 15], ["Bonito flakes", "J0800401", 2]]},
+
+    {"id": "winter-melon-tea", "zh": "冬瓜茶", "en": "Winter melon tea", "aliases": ["Wax gourd tea", "Winter melon drink", "Dong gua cha"], "tainan": false, "category": "drink", "portions": "drink",
+     "items": [["Winter melon tea", "O0702801", 700]]},
+    {"id": "papaya-milk", "zh": "木瓜牛奶", "en": "Papaya milk", "aliases": ["Papaya milkshake", "Papaya milk smoothie"], "tainan": false, "category": "drink", "portions": "drink",
+     "items": [["Papaya milk", "L1000201", 700]]},
+    {"id": "sour-plum-drink", "zh": "酸梅湯", "en": "Sour plum drink", "aliases": ["Sour plum juice", "Smoked plum drink", "Suanmeitang"], "tainan": false, "category": "drink", "portions": "drink",
+     "items": [["Sour plum drink", "O0100501", 700]]},
+    {"id": "grass-jelly-tea", "zh": "仙草茶", "en": "Grass jelly tea", "aliases": ["Grass jelly drink", "Mesona tea", "Hsian-tsao tea"], "tainan": false, "category": "drink", "portions": "drink",
+     "items": [["Grass jelly drink", "O0200201", 700]]},
+    {"id": "mung-bean-soup", "zh": "綠豆湯", "en": "Sweet mung bean soup", "aliases": ["Mung bean soup", "Green bean soup", "Mung bean dessert soup"], "tainan": false, "category": "drink", "portions": "bowl",
+     "items": [["Mung beans, dry", "H0705102", 35], ["Sugar", "N0100101", 25], ["Water", null, 290]]},
+    {"id": "red-bean-soup", "zh": "紅豆湯", "en": "Sweet red bean soup", "aliases": ["Red bean soup", "Adzuki bean soup", "Red bean dessert soup"], "tainan": false, "category": "drink", "portions": "bowl",
+     "items": [["Red beans, dry", "H0405101", 40], ["Sugar", "N0100101", 25], ["Water", null, 285]]}
   ]
 }
