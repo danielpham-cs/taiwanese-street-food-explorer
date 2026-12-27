@@ -20,9 +20,10 @@ two CLIP models, which download once (about 1.4 GB) and load in about 10 seconds
 
 The page is in Traditional Chinese and English: the 中文 / EN switch at the top right, remembered by the browser,
 or `?lang=en` in the address. The server returns language-neutral data (keys, numbers, and both names of every
-dish and ingredient) and the page writes every sentence. Recipe titles and steps stay in the original Chinese;
-in English the dish's English name leads, ingredients show their English name with the Chinese beside it, and
-queries and fridge ingredients can be typed in either language.
+dish and ingredient) and the page writes every sentence. Recipe titles stay in the original Chinese; in English
+the dish's English name leads, ingredients show their English name with the Chinese beside it, the cooking steps
+are in English (translated, see `dataset/README.md`), and queries and fridge ingredients can be typed in either
+language.
 
 | Course scenario | On the page |
 | --- | --- |
@@ -40,7 +41,41 @@ queries and fridge ingredients can be typed in either language.
 | Where to eat | On a dish page: a Google Maps search for the dish in Tainan, Taipei, Taichung or Kaohsiung, loaded only when asked, or near you in Google Maps |
 | Keep and share | Save a dish (kept in this browser), share or print its page, copy or share a shopping list of its ingredients, or let "今晚吃什麼？" pick one at random |
 | Cook mode | 開始料理 on a dish page: one step at a time in large type, big buttons (or swipe, or the arrow keys), the screen kept on where the browser allows it, a timer for each time a step names (a range times its shorter end), and the amounts of the ingredients the step names. The step is in the address (`?cook=3`), so back leaves cook mode; timers keep running after it is closed |
-| Not street food | "義大利披薩", "咖啡" or a photo of a car: the page says what the query looks like instead, and that the results are only the nearest there are |
+| Not street food | "義大利披薩" or "咖啡": the page says what the sentence looks like instead, and that the results are only the nearest there are; a photo that isn't food (a car, a cat) gets the "Not food?" warning below |
+
+Also on the page:
+
+- **全部 58 道小吃 / All 58 dishes:** the home page lists every dish by category (小吃 13, 麵類 9, 飯類 8, 飲料 8, …), each with its
+  photo, both names and how many recipes it has. The category picked stays in the address (`/?c=noodles`).
+- **The dish a search is about:** when a text search is clearly about one dish, a card above the results shows it,
+  with the median calories per serving and time of its recipes, how many recipes there are, and buttons to its page
+  and its map. Clearly means that the query names the dish (by any of its names in `dataset/dishes.json`, so 肉燥飯
+  finds 滷肉飯) and the dish comes first or the query is nothing but its name, or that the first dish scores at
+  least 1.3 times as much as the next (`web/src/lib/dish-answer.ts`). On the 60 labelled queries, which mostly
+  avoid dish names, the card appeared for 38 and named a right dish every time; the most a wrong first dish led
+  the next by was 1.22 times.
+- **Cooking from a dish page:** a tap crosses an ingredient or a step off, and the page counts what is done; the
+  ticks are kept for the browser tab, so a reload keeps them. 列印食譜 / Print recipe prints only the dish's name and
+  numbers, the ingredients (each with an empty circle to tick by hand) and the method, with the source link, dark
+  on white also in dark mode.
+- **Model:** 自動 / Chinese-CLIP / OpenAI CLIP beside the results (`&model=clip` in the address), and the
+  summary says which model read the text and the photo, so the two models can be compared on the same query.
+- **Not food?** An uploaded photo is compared zero-shot with 5 food prompts and 8 other kinds of picture (an
+  animal, a person, a landscape, a screenshot…). If the food prompts get less than half of the probability, a
+  warning says the results may mean little. On the 335 recipe photos the lowest food probability is 0.97 with
+  Chinese-CLIP and 0.83 with OpenAI CLIP (甘草酸梅湯), and 4 other food photos scored at least 0.96 and 0.86; 39 pictures of animals, flowers, landscapes,
+  sport and objects were all flagged (highest 0.35 and 0.43).
+- **評估 / Evaluation:** the numbers of `eval_results.json` as bar charts per task, with a table view.
+- **向量空間 / Embedding map:** every recipe photo and text placed by t-SNE (`dataset/scripts/space.py`), in 3D or
+  flat in 2D; hover a point for its recipe, or pick a dish to join its photos to their texts. In 3D each photo is
+  drawn as itself: drag to turn the space, pinch, Ctrl + scroll or the buttons to zoom, the arrow keys and + − work
+  too. It turns slowly by itself until touched, with a pause button, and not at all for visitors who ask for reduced
+  motion. The photos come from one image of all 335 (`/api/space/atlas.jpg`), which the server makes from the
+  photos when it starts and never stores, so it is not in the repository either.
+- **Google Maps:** 在地圖上找店家 / Find shops on the map, on a dish page and on the dish card above search results,
+  opens Google's map of the places that sell the dish in a window over the page: Google's embedded map (no key needed) searching for the dish's Chinese name,
+  which Google answers around where the visitor is. It needs an internet connection; the map loads only when the
+  window is opened.
 
 ## How a search is scored (`engine.py`)
 
@@ -58,7 +93,7 @@ queries and fridge ingredients can be typed in either language.
 - Leaving an ingredient out (不要香菜, "without pork", a peanut allergy) also leaves out what is made with it
   (sausages and lard for pork) and dishes named after it.
 - Model: "auto" reads Chinese text and photos with Chinese-CLIP and English text with OpenAI CLIP, which is
-  what the evaluation found best for each language.
+  what the evaluation found best for each language. Choosing a model on the page uses it for both.
 
 ### Vegetarian
 
@@ -87,11 +122,10 @@ short reply. Questions go to Anthropic; the chat box says so.
 ### Is the query about street food at all?
 
 Some recipe always comes first, even for "pizza", and raw cosines don't tell: CLIP puts any food near any other
-(墨西哥捲餅 scores higher than half the real street food queries). So the query is also compared, zero-shot, with
+(墨西哥捲餅 scores higher than half the real street food queries). So a text query is also compared, zero-shot, with
 "一張X的照片" / "a photo of X" for the 58 dishes and for 39 other things (pizza, sushi, ramen, coffee, beer, a car, a
-cat…, `OTHER_THINGS`). When one of those is closer than every dish by more than a margin (0.03 for text, 0 for
-photos), the page says what the query looks like and that the results are only the nearest ones; similarity is
-then not given as a reason, and a photo gets no "這看起來是…" guess. A query that names one of the site's
+cat…, `OTHER_THINGS`). When one of those is closer than every dish by more than 0.03, the page says what the
+query looks like and that the results are only the nearest ones; similarity is then not given as a reason. A query that names one of the site's
 categories (飲料, 甜點, 早餐…) or is part of a dish's name (茶, "tea") is not asked: "飲料" alone is otherwise closer to
 "a photo of coffee" than to any one drink.
 
@@ -101,11 +135,10 @@ categories (飲料, 甜點, 早餐…) or is part of a dish's name (茶, "tea") 
 | 22 drink queries (飲料, 冰涼的飲料, tea, 冬瓜茶, papaya milk…) | 0 |
 | 15 other foods and things named in the list (pizza, sushi, a cute cat…) | 15 |
 | 32 others not in the list (lasagna, macaron, piano, coffee, orange juice…) | 28; missed 提拉米蘇 and tiramisu, naan bread and thai green curry just under the margin |
-| 335 recipe photos | 10 |
-| 33 Wikimedia Commons photos of these dishes, taken by others | 0 |
-| 18 Commons photos of other things | 13; missed fish and chips (2), naan, ramen (2) |
 
-The Commons photos also show how much harder real photos are: the dish was guessed right for 24 of the 33
+Photos were checked the same way at first (margin 0), but that flagged 10 of the 335 recipe photos and let 5 of
+18 Wikimedia Commons photos of other foods through (fish and chips, naan, ramen), so an uploaded photo now gets the
+"Not food?" check instead, which flags none of the 335. The Commons photos also show how much harder real photos are: the dish was guessed right for 24 of the 33
 (0.73), against 0.78 for the site's own photos left out one at a time (below). No Commons photos of the new drinks
 were found to test with.
 
@@ -153,8 +186,11 @@ does (Q彈有嚼勁的 finds no 肉圓). Twelve English and twelve taste queries
 differences, and the rules were written while looking at these queries, so the numbers are on the kind side.
 
 `dataset/.venv/bin/python -m unittest explorer.test_engine` checks how sentences are read, what is left out, the
-numbers per serving, vegetarian labels, and what the chat sends (without calling the Claude API).
-`npx vitest run` in `explorer/web` checks the page's own logic, among it how cook mode reads times and ingredients out of a step (`src/lib/cook.ts`). Of the 1,358 steps, 431 name a time and 1,057 name at least one ingredient; the ingredient match is by text, so it can miss one or list one an earlier step already used.
+numbers per serving, vegetarian labels, the English steps, and what the chat sends (without calling the Claude API);
+`npm test` in `explorer/web` checks the page's own logic (amounts, the address, the two languages, which dish a
+search is about, and how cook mode reads times and ingredients out of a step, `src/lib/cook.ts`). Of the 1,358
+steps, 431 name a time and 1,057 name at least one ingredient; the ingredient match is by text, so it can miss one
+or list one an earlier step already used.
 
 ## Files
 
@@ -162,7 +198,7 @@ numbers per serving, vegetarian labels, and what the chat sends (without calling
 | --- | --- |
 | `engine.py` | Retrieval, query parsing, explanations, fridge recommendation |
 | `chat.py` | The chat box: search, then Claude answers from what was found |
-| `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/photos/…`, the page |
+| `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/api/eval`, `/api/space`, `/api/space/atlas.jpg`, `/api/chat`, `/photos/…`, the page |
 | `static/` | The page, built from `web/` (React, Tailwind): `npm install && npm run build` in `explorer/web` |
 | `evaluate.py`, `eval_queries.json`, `eval_taste_queries.json`, `eval_results.md` | Evaluation |
 | `test_engine.py` | Tests |

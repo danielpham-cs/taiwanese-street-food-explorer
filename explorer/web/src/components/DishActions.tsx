@@ -1,5 +1,5 @@
-// Save, share and print, for a dish page. Saved dishes stay in this browser (lib/saved.ts).
-import { Check, Heart, Printer, Share2 } from 'lucide-react'
+// Save and share, for a dish page (printing is the recipe's own button). Saved dishes stay in this browser (lib/saved.ts).
+import { Check, Heart, Share2 } from 'lucide-react'
 import { useState } from 'react'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
@@ -48,10 +48,6 @@ export function DishActions({ id, title }: { id: string; title: string }) {
       >
         {copied ? <Check size={16} className="text-accent" /> : <Share2 size={16} />}
         {copied ? t.actions.copied : t.actions.share}
-      </button>
-      <button type="button" onClick={() => window.print()} className={cn(button, 'bg-card text-ink-2 ring-1 ring-line hover:text-ink')}>
-        <Printer size={16} />
-        {t.actions.print}
       </button>
     </div>
   )

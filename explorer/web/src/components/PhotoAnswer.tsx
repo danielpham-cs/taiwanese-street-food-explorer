@@ -1,12 +1,28 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router'
-import type { Guess } from '../api'
+import type { Guess, SearchResponse } from '../api'
 import { useT } from '../i18n'
 
-/** "What is this photo?": the most likely dish, how sure, and the runners-up. */
-export function PhotoAnswer({ guesses, photo }: { guesses: Guess[]; photo?: string }) {
+/** "What is this photo?": the most likely dish, how sure, and the runners-up. When the photo doesn't look like
+ *  food at all (zero-shot, see FOOD_PROMPTS in engine.py), a warning takes the guess's place: CLIP always has a
+ *  closest dish, and naming one for a photo of a car would only mislead. */
+export function PhotoAnswer({ guesses, photo, food }: { guesses: Guess[]; photo?: string; food?: SearchResponse['food'] }) {
   const { t, name, other } = useT()
   const [top, ...rest] = guesses
+  if (food && !food.looks_like_food) {
+    return (
+      <div role="status" className="rise flex items-center gap-4 rounded-card bg-accent-soft p-3 pr-4 md:gap-6 md:p-4 md:pr-6">
+        {photo && <img src={photo} alt="" className="size-24 shrink-0 rounded-tile object-cover md:size-32" />}
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2 text-[18px] font-bold text-ink md:text-[20px]">
+            <TriangleAlert size={20} className="shrink-0 text-accent-ink" />
+            {t.photo.notFoodTitle}
+          </p>
+          <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{t.photo.notFoodBody(t.pct(food.score))}</p>
+        </div>
+      </div>
+    )
+  }
   if (!top) return null
   return (
     <section

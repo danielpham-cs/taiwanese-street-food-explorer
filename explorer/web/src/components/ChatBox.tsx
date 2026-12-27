@@ -2,7 +2,7 @@
 // found (explorer/chat.py); the dishes found are shown as links under the reply. On a dish page the page tells
 // the server which dish and recipe is open, so "這道要怎麼做？" works.
 import { ArrowUp, MessageCircle, RotateCcw, X } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
 import { api, photoAt, type ChatEvent, type ChatLink } from '../api'
 import { useT } from '../i18n'
@@ -11,6 +11,20 @@ import { cn } from '../lib/cn'
 type Message = { role: 'user' | 'assistant'; text: string; dishes?: ChatLink[]; error?: string; pending?: boolean }
 
 const STORE = 'chat-messages'
+
+// Open or closed, shared with the bottom bar on phones, which holds the chat's button there (AppShell).
+let chatOpen = false
+const openListeners = new Set<() => void>()
+export function setChatOpen(next: boolean | ((open: boolean) => boolean)) {
+  chatOpen = typeof next === 'function' ? next(chatOpen) : next
+  openListeners.forEach((listener) => listener())
+}
+export function useChatOpen(): boolean {
+  return useSyncExternalStore((listener) => {
+    openListeners.add(listener)
+    return () => openListeners.delete(listener)
+  }, () => chatOpen)
+}
 
 function load(): Message[] {
   try {
@@ -48,7 +62,8 @@ function Rich({ text }: { text: string }) {
 export function ChatBox() {
   const { t, lang } = useT()
   const { pathname, search } = useLocation()
-  const [open, setOpen] = useState(false)
+  const open = useChatOpen()
+  const setOpen = setChatOpen
   const [messages, setMessages] = useState<Message[]>(load)
   const [draft, setDraft] = useState('')
   const busy = messages.some((m) => m.pending)
@@ -206,11 +221,8 @@ export function ChatBox() {
         </section>
       )}
 
-      {/* phones: beside the camera button, in the row of page buttons, and out of the way while scrolling down */}
-      <div
-        data-open={open || undefined}
-        className="float-away fixed bottom-[calc(max(env(safe-area-inset-bottom),14px)_+_4px)] right-[92px] z-50 md:bottom-6 md:right-6"
-      >
+      {/* tablets and computers; on phones the button is in the bottom bar (AppShell) */}
+      <div className="fixed bottom-6 right-6 z-50 hidden md:block">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}

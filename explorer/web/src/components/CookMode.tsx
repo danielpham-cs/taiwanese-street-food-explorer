@@ -124,7 +124,9 @@ export function CookMode({ recipe, dish, step, onStep, onClose }: {
   const swipe = useRef<{ x: number; y: number } | null>(null)
   const count = recipe.steps.length
   const last = step === count - 1
+  // times and ingredients are read from the Chinese step; English readers see the translation where there is one
   const text = recipe.steps[step]
+  const english = lang === 'en' ? recipe.steps_en?.[step] : undefined
   const times = durations(text, lang)
   const uses = usedIn(text, recipe.ingredients)
   const next = () => (last ? onClose() : onStep(step + 1))
@@ -228,8 +230,8 @@ export function CookMode({ recipe, dish, step, onStep, onClose }: {
         onPointerUp={onPointerUp}
         onPointerCancel={() => (swipe.current = null)}
       >
-        <p key={step} className="rise text-pretty text-[26px] font-semibold leading-[1.6] md:text-[34px]" lang="zh-Hant">
-          {tidy(text)}
+        <p key={step} className="rise text-pretty text-[26px] font-semibold leading-[1.6] md:text-[34px]" lang={english ? 'en' : 'zh-Hant'}>
+          {english ?? tidy(text)}
         </p>
 
         {times.length > 0 && (

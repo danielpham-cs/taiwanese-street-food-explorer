@@ -52,6 +52,9 @@ Run `python3 dataset/scripts/stats.py` for the current numbers.
 | `scripts/nutrition.py`, `ingredient_tfda.json` | Part 5: `processed/nutrition.json` |
 | `scripts/preprocess.py` | Part 2: `processed/recipes.json`, `processed/report.json`, `processed/images/` |
 | `scripts/crawl_taste.py`, `scripts/taste_reviewed.py` | `taste.json`: taste and texture tags with their sources (below) |
+
+| `processed/steps_en.json` | The cooking steps in English, for the English page (below) |
+| `scripts/space.py` | The embedding map: `processed/space.json` (below) |
 | `images/` | Recipe photos, `<recipe>.webp`, 800 px (not in git) |
 | `raw/` | Cached sitemaps and pages (not in git) |
 
@@ -195,6 +198,37 @@ The search boosts dishes with a tag the query names (`酥脆的炸物`, `a sweet
 sentence. The tags only add, never filter: 32 dishes have no tag at all and 蝦捲 and 蔥油餅 are crispy without any
 source saying so here, so a missing tag says nothing. Wikipedia text is CC BY-SA 4.0; only single sentences are
 quoted, with their source.
+
+## English cooking steps (`processed/steps_en.json`)
+
+The 1,358 steps of the 335 recipes, translated into English with Claude (an AI model) so the English page can
+show the method: one English step for each Chinese step, in the same order, with amounts, temperatures and
+times as written and the same English ingredient names as the page (油麵 → yellow noodles, 海山醬 → sweet red
+sauce). Where the source is broken it says so (step 2 of `ytower-A03-0989` is only `甲、` and reads
+"This step is missing from the original recipe"). A script checked that every recipe is there with the same
+number of steps as `processed/recipes.json` and that no Chinese is left; no person has read every translation.
+The 1,244 steps of the first 303 recipes were translated first; the 114 steps of the six drinks added later
+(冬瓜茶, 木瓜牛奶, 酸梅湯, 仙草茶, 綠豆湯, 紅豆湯) the same way, with the page's English ingredient names.
+The page falls back to the Chinese steps for any recipe whose counts don't match.
+
+## Embedding map (`processed/space.json`)
+
+`dataset/.venv/bin/python dataset/scripts/space.py` puts the 670 vectors of each model (335 photos and 335
+texts together) on one 2-D map with t-SNE, and once more in 3-D (exact t-SNE, written in numpy: perplexity 30,
+1,000 iterations, seed 0; under a minute for both models), for the page's 向量空間 / Embedding map. The 3-D
+layout is turned so its widest spread runs left to right with the photos on the left, the view the page opens
+on; turning changes no distance. Recipes of the same dish gather together, and photos and texts sit in two
+separate regions (the "modality gap"): on both maps the 10 nearest points of every point are all the same kind
+(photo or text), and about half are the same dish (2-D 0.48 Chinese-CLIP and 0.44 OpenAI CLIP, 3-D 0.49 and
+0.46). It also records the mean cosines:
+
+| | Photo · its own text | Photo · another recipe's text | Photo · another photo |
+| --- | --- | --- | --- |
+| Chinese-CLIP | 0.423 | 0.297 | 0.714 |
+| OpenAI CLIP | 0.319 | 0.235 | 0.734 |
+
+A photo is closer to any other photo than to its own recipe's text, which is why the search turns each list of
+cosines into z-scores before mixing photo and text similarities.
 
 ## Known gaps
 

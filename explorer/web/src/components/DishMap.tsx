@@ -1,7 +1,8 @@
 // Where to eat the dish: a Google Maps search for it, in a city or near the person. The map is only loaded when
 // asked for, since it sends the search to Google; the site holds no shop data of its own.
 import { ArrowUpRight, LocateFixed, MapPin } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
 
@@ -15,9 +16,15 @@ export function DishMap({ zh }: { zh: string }) {
   const query = `${t.map.cityZh[city]} ${zh}`
   const embed = `https://maps.google.com/maps?q=${encodeURIComponent(query)}&hl=${lang === 'en' ? 'en' : 'zh-TW'}&z=13&output=embed`
   const open = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+  // the search page's dish card links here as /dish/<id>#map
+  const { hash } = useLocation()
+  const section = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (hash === '#map') section.current?.scrollIntoView({ block: 'start' })
+  }, [hash])
 
   return (
-    <section aria-labelledby="map-title" className="mt-14 print:hidden md:mt-20">
+    <section ref={section} id="map" aria-labelledby="map-title" className="mt-14 scroll-mt-24 print:hidden md:mt-20">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="map-title" className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[28px]">{t.map.title}</h2>
@@ -58,10 +65,10 @@ export function DishMap({ zh }: { zh: string }) {
             src={embed}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="block h-[360px] w-full border-0 md:h-[420px]"
+            className="block h-[480px] w-full border-0 md:h-[640px]"
           />
         ) : (
-          <div className="flex h-[220px] flex-col items-center justify-center gap-3 px-6 text-center">
+          <div className="flex h-[300px] flex-col items-center justify-center gap-3 px-6 text-center md:h-[360px]">
             <MapPin size={26} className="text-accent" />
             <button
               type="button"

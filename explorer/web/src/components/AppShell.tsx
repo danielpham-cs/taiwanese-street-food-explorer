@@ -1,10 +1,10 @@
-import { Camera, Moon, Refrigerator, Search, Sun, type LucideIcon } from 'lucide-react'
+import { Camera, ChartBar, ChartScatter, MessageCircle, Moon, Refrigerator, Search, Sun, X, type LucideIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { useT, type Lang } from '../i18n'
 import { cn } from '../lib/cn'
 import { useTheme } from '../lib/theme'
-import { ChatBox } from './ChatBox'
+import { ChatBox, setChatOpen, useChatOpen } from './ChatBox'
 import { Logo } from './Logo'
 import { PhotoSearchProvider, usePhotoSearch } from './PhotoSearch'
 
@@ -15,6 +15,8 @@ function useNavItems(): NavItem[] {
   return [
     { to: '/', label: t.nav.search, icon: Search, match: (p) => p === '/' || p.startsWith('/search') || p.startsWith('/dish/') },
     { to: '/fridge', label: t.nav.fridge, icon: Refrigerator, match: (p) => p.startsWith('/fridge') },
+    { to: '/eval', label: t.nav.eval, icon: ChartBar, match: (p) => p.startsWith('/eval') },
+    { to: '/space', label: t.nav.space, icon: ChartScatter, match: (p) => p.startsWith('/space') },
   ]
 }
 
@@ -112,14 +114,18 @@ function useScrollDirection() {
   }, [])
 }
 
-/** Phones: a floating pill of pages, and a round camera button beside it (the chat button joins them). */
+/** Phones: a floating pill of the pages and the chat, and a round camera button beside it. */
 function BottomNav() {
   const items = useNavItems()
   const { pathname } = useLocation()
   const { t } = useT()
   const { pick } = usePhotoSearch()
+  const chat = useChatOpen()
   return (
-    <div className="float-away pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),14px)] print:hidden md:hidden">
+    <div
+      data-open={chat || undefined}
+      className="float-away pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),14px)] md:hidden print:hidden"
+    >
       <nav aria-label={t.nav.menu} className="pointer-events-auto flex gap-1 rounded-full bg-card/95 p-1.5 elev-bar backdrop-blur">
         {items.map((item) => {
           const active = item.match(pathname)
@@ -129,12 +135,21 @@ function BottomNav() {
               to={item.to}
               aria-label={item.label}
               aria-current={active ? 'page' : undefined}
-              className={cn('grid size-12 place-items-center rounded-full transition', active ? 'bg-fill text-ink' : 'text-ink-2')}
+              className={cn('grid size-11 place-items-center rounded-full transition', active ? 'bg-fill text-ink' : 'text-ink-2')}
             >
               <item.icon size={22} strokeWidth={active ? 2.4 : 2} />
             </Link>
           )
         })}
+        <button
+          type="button"
+          onClick={() => setChatOpen((open) => !open)}
+          aria-label={chat ? t.chat.close : t.chat.open}
+          aria-expanded={chat}
+          className={cn('grid size-11 place-items-center rounded-full transition', chat ? 'bg-ink text-on-ink' : 'text-ink-2')}
+        >
+          {chat ? <X size={22} /> : <MessageCircle size={22} strokeWidth={2} />}
+        </button>
       </nav>
       <button
         type="button"
@@ -151,7 +166,7 @@ function BottomNav() {
 function Footer() {
   const { t } = useT()
   return (
-    <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 text-[12px] leading-relaxed text-ink-3 print:pb-0 md:px-8 md:pb-12">
+    <footer className="mx-auto max-w-6xl px-5 pb-32 pt-16 text-[12px] leading-relaxed text-ink-3 md:px-8 md:pb-12 print:hidden">
       {t.footer}
     </footer>
   )

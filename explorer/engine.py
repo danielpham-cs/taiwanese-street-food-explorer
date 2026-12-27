@@ -20,6 +20,7 @@ import pathlib
 import re
 import threading
 from dataclasses import dataclass, field
+from statistics import median_high
 
 import numpy as np
 
@@ -33,20 +34,33 @@ MODELS = {
              "revision": "57c216476eefef5ab752ec549e440a49ae4ae5f3", "max_length": 77},
 }
 DEFAULT_MODEL = "auto"
+# Is an uploaded photo food at all? CLIP always has a nearest dish, even for a photo of a cat, so the photo is also
+# compared zero-shot with a few broad kinds of picture. The share of the probability that goes to the food prompts
+# is its food score; under NOT_FOOD_BELOW the page warns that the results are only the closest matches.
+FOOD_PROMPTS = {
+    "cnclip": (["一張食物的照片", "一盤菜的照片", "一碗湯或麵的照片", "一杯飲料的照片", "一張小吃的照片"],
+               ["一張動物的照片", "一張花或植物的照片", "一張人的照片", "一張風景的照片", "一張車子的照片",
+                "一張建築物的照片", "一張文件或螢幕截圖", "一張日常用品的照片"]),
+    "clip": (["a photo of food", "a photo of a plate of food", "a photo of a bowl of soup or noodles", "a photo of a drink",
+              "a photo of a snack"],
+             ["a photo of an animal", "a photo of a flower or a plant", "a photo of a person", "a photo of a landscape",
+              "a photo of a car", "a photo of a building", "a photo of a document or a screenshot", "a photo of an everyday object"]),
+}
+NOT_FOOD_BELOW = 0.5
 LOW_KCAL = 450          # a serving at or under this counts as "not too many calories"
 HIGH_PROTEIN = 20       # grams per serving
 INGREDIENT_BOOST = 0.8  # in z-score units, for a recipe that has every ingredient the query names
 TASTE_BOOST = 0.5       # in z-score units, for a recipe whose dish has every taste or texture the query names
 PLAUSIBLE = (0.5, 2.0)  # a recipe's kcal per serving, as a share of the dish's serving as sold, that is believed
 
-# Is the query about something the collection has at all? Scores are z-scores over the 335 recipes, so some recipe
+# Is a text query about something the collection has at all? Scores are z-scores over the 335 recipes, so some recipe
 # always comes first, even for "pizza". Raw cosines don't tell either: CLIP puts any food near any other food (墨西哥捲餅
 # scored higher than half the real street food queries). So the query is compared, zero-shot, with "a photo of X"
 # for the dishes here and for these other things; when one of them is clearly closer, the page says so. A query that
 # names one of the collection's own categories (飲料, 甜點, 早餐…) or is part of a dish's name (茶, "tea") is about the
 # collection, and is not asked: short ones like "飲料" or "a cold drink" are otherwise closer to "a photo of coffee"
-# or "of a person" than to any one drink. Measured on
-# 109 street food and drink queries and 47 others (text) and Commons photos of these dishes and of others: see README.
+# or "of a person" than to any one drink. Measured on 109 street food and drink queries and 47 others: see README.
+# An uploaded photo is not asked this; food_score asks whether it is food at all (FOOD_PROMPTS).
 OTHER_THINGS = [
     ("披薩", "pizza"), ("壽司", "sushi"), ("生魚片", "sashimi"), ("漢堡", "hamburger"), ("薯條", "french fries"), ("牛排", "steak"),
     ("義大利麵", "spaghetti"), ("蛋糕", "cake"), ("冰淇淋", "ice cream"), ("韓式泡菜鍋", "kimchi stew"), ("韓式拌飯", "bibimbap"),
@@ -56,7 +70,7 @@ OTHER_THINGS = [
     ("風景", "landscape"), ("文件", "document"), ("花", "flower"), ("運動", "sports"),
     ("咖啡", "coffee"), ("啤酒", "beer"), ("果汁", "fruit juice"), ("紅酒", "red wine"), ("可樂", "cola"),
 ]
-OFF_TOPIC_MARGIN = {"text": 0.03, "photo": 0.0}  # how much closer another thing must be
+OFF_TOPIC_MARGIN = {"text": 0.03}  # how much closer another thing must be
 NEUTRAL_TEXT = ("台灣小吃", "Taiwanese street food")  # what CLIP reads when a query has only limits
 
 # ------------------------------------------------------------------------------------------------ ingredients
@@ -419,6 +433,11 @@ class Engine:
         self.taste_tags, self.taste_sources = taste["tags"], taste["sources"]
         self.taste = {dish: {entry["tag"]: entry for entry in entries} for dish, entries in taste["dishes"].items()}
 
+        # the cooking steps in English, one list per recipe, one step per Chinese step (see dataset/README.md)
+        steps_en = DATASET / "processed/steps_en.json"
+        self.steps_en = json.loads(steps_en.read_text()) if steps_en.exists() else {}
+        self._food_vectors: dict[str, tuple[np.ndarray, int]] = {}
+
         self.vectors = {}
         for key in MODELS:
             data = np.load(DATASET / f"embeddings/{key}.npz")
@@ -586,6 +605,7 @@ class Engine:
                              "note": line.get("note"), "nutrition": next((it for it in nutrition["items"] if it["raw"] == line["raw"]), None)}
                             for line in recipe["ingredients"]],
             "steps": recipe["steps"],
+            "steps_en": english if len(english := self.steps_en.get(recipe_id) or []) == len(recipe["steps"]) else None,
             "nutrition": {"recipe_total": nutrition["total"], "recipe_per_serving": nutrition["per_serving"],
                           "servings": nutrition["servings"], "coverage": nutrition["coverage"], "added": nutrition["added"],
                           "dish_serving": self.dish_nutrition[recipe["dish"]]},
@@ -593,12 +613,14 @@ class Engine:
         }
 
     def dish_card(self, dish_id: str) -> dict:
+        """A dish in short: its names, the photo of its typical recipe, and the median time and calories per serving
+        of its recipes (the serving as sold is in dish())."""
         dish, i = self.dishes[dish_id], self.typical[dish_id]
-        recipe = self.recipes[i]
-        minutes = sorted(self.recipes[j]["time"]["total_minutes"] for j in self.dish_members[dish_id])
-        return {"id": dish_id, "zh": dish["zh"], "en": dish["en"], "category": recipe["dish_category"],
-                "tainan": bool(recipe.get("tainan")), "kcal": self.dish_nutrition[dish_id]["serving"]["kcal"],
-                "recipes": len(self.dish_members[dish_id]), "minutes": minutes[len(minutes) // 2],
+        recipe, members = self.recipes[i], self.dish_members[dish_id]
+        return {"id": dish_id, "zh": dish["zh"], "en": dish["en"], "names": dish.get("names", []),
+                "category": recipe["dish_category"], "tainan": bool(recipe.get("tainan")),
+                "kcal": median_high(self.meta[j]["serving"]["kcal"] for j in members),
+                "recipes": len(members), "minutes": median_high(self.recipes[j]["time"]["total_minutes"] for j in members),
                 "photo": f"/photos/{recipe['id']}.jpg", "recipe": recipe["id"], "first": recipe["id"]}
 
     def dish_list(self) -> list[dict]:
@@ -613,8 +635,7 @@ class Engine:
 
     def dish(self, dish_id: str) -> dict:
         """A dish page: the dish, its serving as sold (TFDA), and every recipe for it."""
-        return {**self.dish_card(dish_id), "names": self.dishes[dish_id].get("names", []),
-                "serving": self.dish_nutrition[dish_id],
+        return {**self.dish_card(dish_id), "serving": self.dish_nutrition[dish_id],
                 "taste": [self.taste_entry(dish_id, tag) for tag in self.taste.get(dish_id, {})],
                 "recipe_list": [self.card(i) for i in self.dish_members[dish_id]]}
 
@@ -714,7 +735,7 @@ class Engine:
 
         components: dict[str, np.ndarray] = {}  # raw cosines, for the explanations
         text_side = photo_side = None
-        off_topic: dict[str, dict] = {}  # "text", "photo": what the query looks more like than any dish here
+        off_topic: dict[str, dict] = {}  # "text": what the sentence looks more like than any dish here
         if parsed and parsed.clip_text:
             q = self.encode_text(text_model, parsed.clip_text)
             if check_topic and not self.about_collection(parsed) and (found := self.off_topic(text_model, q, "text")):
@@ -726,9 +747,8 @@ class Engine:
         query_index = self.index.get(photo_of) if photo_of else None
         image_vector = None
         if image:
+            # whether an uploaded photo is food at all is food_score's question (the "food" of the answer)
             image_vector = self.encode_image(photo_model, image)
-            if check_topic and (found := self.off_topic(photo_model, image_vector, "photo")):
-                off_topic["photo"] = found
         elif query_index is not None:
             image_vector = pvec["image"][query_index]
         if image_vector is not None:
@@ -835,6 +855,9 @@ class Engine:
         }
         if image_vector is not None:
             answer["dish_guess"] = self.guess_dish(photo_model, image_vector, components["photo→photo"], query_index)
+        if image:
+            score = self.food_score(photo_model, image_vector)
+            answer["food"] = {"score": round(score, 3), "looks_like_food": score >= NOT_FOOD_BELOW}
         if query_index is not None:
             answer["query_photo"] = self.card(query_index)
         return answer
@@ -904,6 +927,17 @@ class Engine:
         for line in met:
             out.append({"kind": "condition", **line})
         return out
+
+    def food_score(self, model: str, image_vector: np.ndarray) -> float:
+        """How much the photo looks like food rather than some other kind of picture, zero-shot (0 to 1)."""
+        if model not in self._food_vectors:
+            food, other = FOOD_PROMPTS[model]
+            self._food_vectors[model] = (np.stack([self.encode_text(model, p) for p in food + other]), len(food))
+        vectors, n_food = self._food_vectors[model]
+        logits = 100 * (vectors @ image_vector)
+        prob = np.exp(logits - logits.max())
+        prob /= prob.sum()
+        return float(prob[:n_food].sum())
 
     def guess_dish(self, model: str, image_vector: np.ndarray, photo_sims: np.ndarray, skip: int | None) -> list[dict]:
         """Two views of "what dish is this": zero-shot against the 58 dish names, and a vote of the 10 most similar

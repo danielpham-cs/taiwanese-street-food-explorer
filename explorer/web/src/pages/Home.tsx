@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, Camera, Dices, Heart, Refrigerator, ScanSearch } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
 import { api } from '../api'
+import { DishBrowser } from '../components/DishBrowser'
 import { Photo } from '../components/Photo'
 import { usePhotoSearch } from '../components/PhotoSearch'
 import { SearchBar } from '../components/SearchBar'
@@ -161,6 +162,8 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {data && <DishBrowser dishes={data.dishes} />}
     </div>
   )
 }
