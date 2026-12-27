@@ -5,16 +5,17 @@
    and each way of scoring: recipe photos only (cross-modal), recipe texts only, both, and both plus the
    structured data (ingredient boost and limits read from the sentence). BM25 is the baseline without a model, on
    its own and added to the site's score.
-2. Photo search: leave-one-out. Every recipe photo is the query, the other 302 recipes are searched, and recipes
+   Also the queries asking for a taste or texture (eval_taste_queries.json), with and without the taste tags.
+2. Photo search: leave-one-out. Every recipe photo is the query, the other 334 recipes are searched, and recipes
    of the same dish are the relevant ones (photos of dishes with a single recipe are skipped). Photo→photo only,
    photo→recipe text only, and the 80/20 mix the site uses.
 3. Hybrid search: each Chinese description with each photo of a dish it describes, the photo's own recipe left out.
    Text only, photo only, and both with more or less weight on the text. Averaged per description first, so a
    dish with many photos doesn't count more.
-4. "What dish is this photo": top-1 accuracy of zero-shot classification over the 52 dish names, the vote of the
+4. "What dish is this photo": top-1 accuracy of zero-shot classification over the 58 dish names, the vote of the
    10 nearest photos, and their average (what the page shows).
 
-Metrics, over the full ranking of 303 recipes: Hit@1 (the first result is relevant), P@5 (share of the top 5
+Metrics, over the full ranking of 335 recipes: Hit@1 (the first result is relevant), P@5 (share of the top 5
 that is relevant), MRR (1 / rank of the first relevant result) and nDCG@10 (binary gains).
 
 Run from the repository root: dataset/.venv/bin/python -m explorer.evaluate
@@ -92,7 +93,7 @@ class BM25:
 
 def main() -> None:
     engine = Engine()
-    queries = json.loads((HERE / "eval_queries.json").read_text())["queries"]
+    queries = json.loads((HERE / "eval_queries.json").read_text(encoding="utf-8"))["queries"]
     dish_of = [r["dish"] for r in engine.recipes]
     n = len(engine.recipes)
     report = ["# Search evaluation", "",
@@ -143,6 +144,18 @@ def main() -> None:
         results[f"text/{lang}/auto+bm25"] = rows[-1][1]
         report.append(table(f"Text search, {'Chinese' if lang == 'zh' else 'English'} descriptions", rows))
 
+    # ------------------------------------------------------------------ 1b. taste and texture words
+    taste_queries = json.loads((HERE / "eval_taste_queries.json").read_text(encoding="utf-8"))["queries"]
+    rows = []
+    for name, off in (("site without the taste tags", True), ("site (taste tags from dataset/taste.json)", False)):
+        per_query = []
+        for query in taste_queries:
+            ignore = [f"taste:{tag}" for tag in engine.parse(query["q"]).tastes] if off else []
+            per_query.append(metrics([r["dish"] for r in engine.search(text=query["q"], k=n, ignore=ignore)["results"]], set(query["dishes"])))
+        rows.append((f"Auto · {name}", mean(per_query), len(taste_queries)))
+        results[f"taste/{'without' if off else 'with'}"] = rows[-1][1]
+    report.append(table("Taste and texture queries (酥脆的炸物, a sweet cold drink…)", rows))
+
     # ------------------------------------------------------------------ 2. photo search (leave-one-out)
     counts = {dish: dish_of.count(dish) for dish in set(dish_of)}
     photo_settings = [
@@ -186,7 +199,7 @@ def main() -> None:
     report.append(table(f"Hybrid search, {len(pairs)} Chinese descriptions, each with the photos of its dish", rows))
 
     # ------------------------------------------------------------------ 4. what dish is this photo
-    report += ["### Photo → dish name (top-1 accuracy over 52 dishes, leave-one-out)", "",
+    report += ["### Photo → dish name (top-1 accuracy over 58 dishes, leave-one-out)", "",
                "| Model | Zero-shot (dish names) | 10 nearest photos | Average (site) |", "| --- | --- | --- | --- |"]
     for model in MODELS:
         vec = engine.vectors[model]
@@ -209,8 +222,8 @@ def main() -> None:
     report.append("")
     report.append("Dishes with a single recipe can never be found by the nearest-photo vote, which counts against it.")
 
-    (HERE / "eval_results.md").write_text("\n".join(report) + "\n")
-    (HERE / "eval_results.json").write_text(json.dumps(results, indent=1))
+    (HERE / "eval_results.md").write_text("\n".join(report) + "\n", encoding="utf-8", newline="\n")
+    (HERE / "eval_results.json").write_text(json.dumps(results, indent=1), encoding="utf-8", newline="\n")
     print("\n".join(report))
 
 

@@ -1,12 +1,10 @@
 // Above the results of a text search that is clearly about one dish (lib/dish-answer.ts): the dish in short, with
 // the median calories per serving and time of its recipes, how many there are, and the way to its page and to the
-// map of where it's sold.
+// map of where it's sold (the dish page's 去哪裡吃).
 import { ArrowRight, MapPin } from 'lucide-react'
-import { useState } from 'react'
 import { Link } from 'react-router'
 import { useT } from '../i18n'
 import type { DishAnswer as Answer } from '../lib/dish-answer'
-import { MapDialog } from './MapDialog'
 import { Photo } from './Photo'
 
 function Fact({ label, value }: { label: string; value: string }) {
@@ -22,7 +20,6 @@ function Fact({ label, value }: { label: string; value: string }) {
  *  the name, and from md the buttons on the right. */
 export function DishAnswer({ answer }: { answer: Answer }) {
   const { t, name, other } = useT()
-  const [mapOpen, setMapOpen] = useState(false)
   const { dish, why } = answer
   const href = `/dish/${dish.id}`
   return (
@@ -58,17 +55,14 @@ export function DishAnswer({ answer }: { answer: Answer }) {
           {t.answer.open(dish.recipes)}
           <ArrowRight size={17} />
         </Link>
-        <button
-          type="button"
-          onClick={() => setMapOpen(true)}
-          aria-haspopup="dialog"
+        <Link
+          to={`${href}#map`}
           className="inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-fill px-5 text-[15px] font-semibold transition hover:bg-fill-2 md:flex-none"
         >
           <MapPin size={16} className="text-accent" />
           {t.dish.maps}
-        </button>
+        </Link>
       </div>
-      <MapDialog dish={dish} open={mapOpen} onClose={() => setMapOpen(false)} />
     </section>
   )
 }

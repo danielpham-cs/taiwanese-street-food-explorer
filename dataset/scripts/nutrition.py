@@ -47,14 +47,14 @@ def listed(items: list[dict]) -> list[dict]:
 
 
 def main() -> int:
-    tfda = json.loads(TFDA.read_text())
+    tfda = json.loads(TFDA.read_text(encoding="utf-8"))
     by_name: dict[str, dict] = {}
     for food in tfda:
         by_name.setdefault(food["name"], food)
     for food in tfda:
         for alias in food.get("aliases", []):
             by_name.setdefault(alias, food)
-    mapping = json.loads(MAPPING.read_text())
+    mapping = json.loads(MAPPING.read_text(encoding="utf-8"))
     zero = set(mapping["zero"])
 
     resolved: dict[str, tuple[dict, float]] = {}
@@ -79,8 +79,8 @@ def main() -> int:
             return by_name[name], 1.0
         return None
 
-    recipes = json.loads((ROOT / "processed/recipes.json").read_text())
-    sold = {dish["id"]: dish["items"] for dish in json.loads(DISH_NUTRITION.read_text())["dishes"]}
+    recipes = json.loads((ROOT / "processed/recipes.json").read_text(encoding="utf-8"))
+    sold = {dish["id"]: dish["items"] for dish in json.loads(DISH_NUTRITION.read_text(encoding="utf-8"))["dishes"]}
     out_recipes = {}
     coverages, unmatched_grams = [], {}
     for recipe in recipes:
@@ -140,7 +140,7 @@ def main() -> int:
         "about": "Per recipe: TFDA nutrition of its ingredients (total, per estimated serving, coverage by grams). "
                  "Per dish: one serving as sold. Built by dataset/scripts/nutrition.py.",
         "recipes": out_recipes, "dishes": dishes,
-    }, ensure_ascii=False, indent=1))
+    }, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
     with_serving = [r for r in out_recipes.values() if r["per_serving"]]
     print(f"{len(out_recipes)} recipes; coverage by grams median {statistics.median(coverages):.2f}, "

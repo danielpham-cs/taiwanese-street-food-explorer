@@ -1,5 +1,5 @@
 import * as Popover from '@radix-ui/react-popover'
-import { Check, Clock, Flame, Image as ImageIcon, Info, ListChecks, Type } from 'lucide-react'
+import { Check, Clock, Flame, Image as ImageIcon, Info, Leaf, ListChecks, Quote, Type } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import type { Reason, Result, Signal, SignalName } from '../api'
@@ -36,6 +36,7 @@ function ReasonIcon({ reason }: { reason: Reason }) {
   const props = { size: 15, className: 'mt-[2px] shrink-0 text-accent', strokeWidth: 2.4 }
   if (reason.kind === 'ingredient') return <Check {...props} />
   if (reason.kind === 'condition') return <ListChecks {...props} />
+  if (reason.kind === 'taste') return <Quote {...props} />
   return reason.signal.endsWith('photo') ? <ImageIcon {...props} /> : <Type {...props} />
 }
 
@@ -62,7 +63,14 @@ export function WhyPopover({ result, className }: { result: Result; className?: 
             {result.reasons.map((reason, i) => (
               <li key={i} className="flex gap-2.5 text-[13px] leading-snug">
                 <ReasonIcon reason={reason} />
-                <span>{reasonText(reason, words)}</span>
+                <span>
+                  {reasonText(reason, words)}
+                  {reason.kind === 'taste' && reason.tags.map((tag) => (
+                    <a key={tag.tag} href={tag.url} target="_blank" rel="noreferrer" className="mt-1 block text-[12px] text-ink-2 underline-offset-2 hover:text-ink hover:underline">
+                      「{tag.quote}」{t.paren(words.name(tag.source))}
+                    </a>
+                  ))}
+                </span>
               </li>
             ))}
           </ul>
@@ -114,6 +122,12 @@ export function ResultCard({ result, grouped, index }: { result: Result; grouped
               <Flame size={14} aria-hidden="true" />
               {t.results.kcal(result.serving.kcal)}
             </span>
+            {result.diet && (
+              <span className="inline-flex items-center gap-1">
+                <Leaf size={14} aria-hidden="true" />
+                {t.diets[result.diet]}
+              </span>
+            )}
             {grouped && result.dish_recipes > 1 && (
               <span className="hidden sm:ml-auto sm:inline">{t.results.recipesN(result.dish_recipes)}</span>
             )}

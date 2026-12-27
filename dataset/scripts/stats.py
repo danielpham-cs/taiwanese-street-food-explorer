@@ -10,8 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def main() -> None:
-    recipes = json.loads((ROOT / "recipes.json").read_text())
-    dishes = json.loads((ROOT / "dishes.json").read_text())["dishes"]
+    recipes = json.loads((ROOT / "recipes.json").read_text(encoding="utf-8"))
+    dishes = json.loads((ROOT / "dishes.json").read_text(encoding="utf-8"))["dishes"]
     per_dish = collections.Counter(recipe["dish"] for recipe in recipes)
     photos = sum(1 for recipe in recipes if recipe["image"] and (ROOT / recipe["image"]).exists())
 

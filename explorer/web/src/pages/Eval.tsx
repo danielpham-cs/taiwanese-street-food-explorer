@@ -11,7 +11,7 @@ import { useTitle } from '../lib/title'
 
 type Metric = keyof Metrics
 type Row = { key: string; site?: boolean }
-type SectionId = 'textZh' | 'textEn' | 'photo' | 'hybrid' | 'dish'
+type SectionId = 'textZh' | 'textEn' | 'taste' | 'photo' | 'hybrid' | 'dish'
 
 const METRICS: Metric[] = ['hit@1', 'p@5', 'mrr', 'ndcg@10']
 
@@ -37,6 +37,14 @@ const SECTIONS: { id: SectionId; rows: Row[] }[] = [
       { key: 'text/en/clip/text → photos + texts (50/50)' },
       { key: 'text/en/cnclip/photos + texts + structured data (site)' },
       { key: 'text/en/auto', site: true },
+    ],
+  },
+  {
+    // the taste and texture queries, with and without dataset/taste.json
+    id: 'taste',
+    rows: [
+      { key: 'taste/without' },
+      { key: 'taste/with', site: true },
     ],
   },
   {

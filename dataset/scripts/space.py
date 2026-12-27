@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A map of the CLIP embedding space, for the page's "Embedding space" view.
 
-Every recipe has a photo vector and a text vector per model (dataset/embeddings/<model>.npz). This puts all 606
+Every recipe has a photo vector and a text vector per model (dataset/embeddings/<model>.npz). This puts all 670
 of them, photos and texts together, on one 2-D map with t-SNE, so that points that are close in the 512-d space
 are close on the map, and once more in 3-D for the page's turnable view. Two things show on both:
 
@@ -10,7 +10,7 @@ are close on the map, and once more in 3-D for the page's turnable view. Two thi
     "modality gap" (Liang et al. 2022, Mind the Gap). It is why the search turns each list of cosines into
     z-scores before mixing text and photo similarities.
 
-t-SNE is written out here with numpy (exact, 606 points), so no other package is needed. It also prints the
+t-SNE is written out here with numpy (exact, 670 points), so no other package is needed. It also prints the
 average cosine of a photo with its own text, with another recipe's text, and of two photos, as a check.
 
 Writes dataset/processed/space.json. Run: dataset/.venv/bin/python dataset/scripts/space.py

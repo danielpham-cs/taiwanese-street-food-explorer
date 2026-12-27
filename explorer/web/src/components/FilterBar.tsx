@@ -1,7 +1,7 @@
 // Conditions, in one row of pills. What the system read from the sentence shows up here as pills too, so there
 // is one idea to learn: a pill is a condition, × removes it.
 import * as Popover from '@radix-ui/react-popover'
-import { Check, ChevronDown, Fish, Plus, RotateCcw, X } from 'lucide-react'
+import { Check, ChevronDown, Fish, Leaf, Plus, RotateCcw, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import type { Chip } from '../api'
 import { useT } from '../i18n'
@@ -10,7 +10,9 @@ import { chipLabel } from '../lib/reasons'
 import type { Filters, SearchState } from '../lib/search-state'
 
 // which chip read from the sentence a form filter replaces
-const chipFor: Partial<Record<keyof Filters, Chip['type']>> = { time: 'max_minutes', people: 'people', kcal: 'max_kcal', seafood: 'seafood' }
+const chipFor: Partial<Record<keyof Filters, Chip['type']>> = {
+  time: 'max_minutes', people: 'people', kcal: 'max_kcal', seafood: 'seafood', diet: 'diet', noPungent: 'no_pungent',
+}
 
 const pillBase = 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-3.5 text-[13px] font-semibold transition'
 
@@ -164,6 +166,8 @@ export function FilterBar({ state, chips, onChange }: { state: SearchState; chip
   if (f.people) pills.push(<Pill key="f-people" kind="filter" onRemove={() => dropFilter('people')} removeLabel={t.filters.remove}>{t.filters.peopleOption(f.people)}</Pill>)
   if (f.kcal) pills.push(<Pill key="f-kcal" kind="filter" onRemove={() => dropFilter('kcal')} removeLabel={t.filters.remove}>{t.filters.kcalOption(f.kcal)}</Pill>)
   if (f.seafood) pills.push(<Pill key="f-seafood" kind="filter" onRemove={() => dropFilter('seafood')} removeLabel={t.filters.remove}>{t.chip.seafood()}</Pill>)
+  if (f.diet) pills.push(<Pill key="f-diet" kind="filter" onRemove={() => dropFilter('diet')} removeLabel={t.filters.remove}>{t.chip.diet(f.diet)}</Pill>)
+  if (f.noPungent) pills.push(<Pill key="f-pungent" kind="filter" onRemove={() => dropFilter('noPungent')} removeLabel={t.filters.remove}>{t.chip.no_pungent()}</Pill>)
   for (const word of f.no ?? []) pills.push(<Pill key={`f-no-${word}`} kind="filter" onRemove={() => dropFilter('no', word)} removeLabel={t.filters.remove}>{t.chip.exclude(word)}</Pill>)
   for (const word of f.has ?? []) pills.push(<Pill key={`f-has-${word}`} kind="filter" onRemove={() => dropFilter('has', word)} removeLabel={t.filters.remove}>{t.chip.include(word)}</Pill>)
 
@@ -196,6 +200,28 @@ export function FilterBar({ state, chips, onChange }: { state: SearchState; chip
           <Fish size={14} />
           {t.filters.seafood}
         </button>
+      )}
+      {!covered('diet') && (
+        <AddFilter label={t.filters.diet}>
+          {(close) => (
+            <div className="flex flex-col">
+              {(['vegetarian', 'vegan', 'pungentFree'] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => {
+                    setFilter(option === 'pungentFree' ? { diet: 'vegetarian', noPungent: true } : { diet: option })
+                    close()
+                  }}
+                  className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-[14px] font-medium transition hover:bg-fill"
+                >
+                  <Leaf size={14} className="text-ink-3" />
+                  {t.filters.dietOptions[option]}
+                </button>
+              ))}
+            </div>
+          )}
+        </AddFilter>
       )}
       <AddFilter label={t.filters.exclude}>
         {(close) => (

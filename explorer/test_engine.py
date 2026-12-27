@@ -3,10 +3,11 @@ numbers per serving. They need the processed dataset but no model.
 
 Run from the repository root: dataset/.venv/bin/python -m unittest explorer.test_engine
 """
+import json
 import re
 import unittest
 
-from .engine import Engine
+from .engine import PLAUSIBLE, TASTE_WORDS, Engine
 
 engine = Engine()
 
@@ -30,7 +31,7 @@ class ReadingASentence(unittest.TestCase):
 
     def test_the_assignments_own_sentences(self):
         self.check({
-            "外皮酥脆、裡面有蚵仔和雞蛋的台灣小吃。": {"ingredients": ["蚵仔", "雞蛋"]},
+            "外皮酥脆、裡面有蚵仔和雞蛋的台灣小吃。": {"ingredients": ["蚵仔", "雞蛋"], "tastes": ["crispy"]},
             "希望找一道有雞肉、蔬菜，且熱量不要太高的料理。": {"groups": ["chicken", "vegetable"], "max_kcal": 450},
             "我想找一道適合兩個人吃、含有海鮮，而且製作時間不超過 30 分鐘的台灣料理。": {"max_minutes": 30, "people": 2, "seafood": True},
         })
@@ -63,10 +64,10 @@ class ReadingASentence(unittest.TestCase):
 
     def test_words_inside_other_words(self):
         self.check({
-            "十分酥脆的小吃": {},
+            "十分酥脆的小吃": {"tastes": ["crispy"]},
             "Taiwanese breakfast": {"category": "breakfast"},
             "fast food": {},
-            "slightly sweet, a delight": {},
+            "slightly sweet, a delight": {"tastes": ["sweet"]},
             "low price eggplant": {},
             "一道好吃的菜": {},
             "晚飯": {},
@@ -175,11 +176,113 @@ class Servings(unittest.TestCase):
                     self.assertTrue(has_rice or nutrition["added"])
                     self.assertGreater(nutrition["per_serving"]["carbs"], 40)
 
+    def test_an_implausible_estimate_is_not_shown(self):
+        # a recipe's own serving is believed only within half to twice the dish's serving as sold
+        low, high = PLAUSIBLE
+        for i, recipe in enumerate(engine.recipes):
+            serving, sold = engine.card(i)["serving"], engine.dish_nutrition[recipe["dish"]]["serving"]["kcal"]
+            with self.subTest(recipe["title"], id=recipe["id"]):
+                self.assertTrue(serving["source"] == "dish" or low * sold <= serving["kcal"] <= high * sold)
+        shown = sorted({engine.card(i)["serving"]["kcal"] for i in engine.dish_members["popcorn-chicken"]})
+        self.assertNotIn(249, shown)
+        self.assertNotIn(1333, shown)
+
     def test_the_calorie_limit_holds_for_the_number_shown(self):
         for i in range(len(engine.recipes)):
             if engine.passes(i, {"max_kcal": 450}, [], [])[0]:
                 self.assertLessEqual(engine.card(i)["serving"]["kcal"], 450)
 
+
+class Topic(unittest.TestCase):
+    def test_a_query_about_the_collection_is_not_asked_whether_it_is(self):
+        # naming a category or part of a dish's name: "飲料" and "tea" are closer to "a photo of coffee" than to any drink
+        for text in ("飲料", "冰涼的飲料", "有沒有什麼熱飲", "茶", "tea", "a cold drink", "甜點", "便宜的早餐", "500 大卡以下"):
+            with self.subTest(text):
+                self.assertTrue(engine.about_collection(engine.parse(text)))
+        for text in ("義大利披薩", "pizza", "咖啡", "a cup of coffee", "啤酒", "紅酒", "steak", "日式拉麵"):
+            with self.subTest(text):
+                self.assertFalse(engine.about_collection(engine.parse(text)))
+
+
+class Drinks(unittest.TestCase):
+    def test_every_dish_has_recipes_and_a_serving_as_sold(self):
+        for dish in engine.dishes:
+            with self.subTest(dish):
+                self.assertTrue(engine.dish_members[dish])
+                self.assertGreater(engine.dish_nutrition[dish]["serving"]["kcal"], 0)
+
+    def test_a_drink_query_keeps_to_drinks(self):
+        self.assertEqual(read("冰涼的飲料"), {"category": "drink", "tastes": ["cold"]})
+        drinks = {recipe["dish"] for recipe in engine.recipes if recipe["dish_category"] == "drink"}
+        self.assertTrue({"winter-melon-tea", "papaya-milk", "sour-plum-drink", "grass-jelly-tea", "mung-bean-soup", "red-bean-soup"} <= drinks)
+
+
+class Taste(unittest.TestCase):
+    def test_taste_words_and_the_things_that_only_look_like_them(self):
+        for text, tastes in {"酥脆的炸物": ["crispy"], "酸酸甜甜的": ["sweet", "sour"], "冰涼消暑的甜湯": ["sweet", "cold"],
+                             "a sweet cold drink": ["sweet", "cold"], "Q彈有嚼勁的": ["chewy"], "適合冬天吃的": ["hot"],
+                             "酸菜": [], "甜辣醬": [], "冰糖": [], "熱狗": [], "熱量不要太高": [], "不要太辣": []}.items():
+            with self.subTest(text):
+                self.assertEqual(engine.parse(text).tastes, tastes)
+
+    def test_every_tag_has_its_sentence_and_source(self):
+        for dish, tags in engine.taste.items():
+            self.assertIn(dish, engine.dishes)
+            for tag in tags:
+                entry = engine.taste_entry(dish, tag)
+                with self.subTest(dish, tag=tag):
+                    self.assertIn(tag, TASTE_WORDS)
+                    self.assertTrue(entry["quote"] and entry["url"].startswith("https://") and entry["source"]["zh"])
+
+
+class Vegetarian(unittest.TestCase):
+    def test_reading_it_from_a_sentence(self):
+        for text, (diet, no_pungent) in {"素食的早餐": ("vegetarian", None), "全素的甜點": ("vegan", None), "五辛素": ("vegetarian", True),
+                                         "我吃素，不吃五辛": ("vegetarian", True), "vegan drink": ("vegan", None), "素肉燥飯": (None, None)}.items():
+            with self.subTest(text):
+                parsed = engine.parse(text)
+                self.assertEqual((parsed.diet, parsed.no_pungent), (diet, no_pungent))
+
+    def test_a_vegetarian_recipe_has_no_meat_or_fish(self):
+        for i, recipe in enumerate(engine.recipes):
+            if engine.meta[i]["diet"]:
+                with self.subTest(recipe["title"], id=recipe["id"]):
+                    self.assertFalse(engine.meta[i]["groups"].keys() & {"chicken", "pork", "beef", "seafood", "fish", "shrimp", "oyster"})
+        dumplings = [i for i, r in enumerate(engine.recipes) if r["title"] == "麻醬水餃"]
+        self.assertTrue(dumplings and engine.meta[dumplings[0]]["diet"] is None)  # bought dumplings have meat
+
+    def test_the_filter(self):
+        for i in range(len(engine.recipes)):
+            ok, _ = engine.passes(i, {"diet": "vegan", "no_pungent": True}, [], [])
+            self.assertEqual(ok, engine.meta[i]["diet"] == "vegan" and not engine.meta[i]["pungent"])
+
+
+class Chatting(unittest.TestCase):
+    def test_the_site_data_sent_with_a_question(self):
+        from .chat import Chat
+        chat = Chat(engine)
+        data, links = chat.site_data("素食的早餐", "soy-milk", engine.recipes[engine.dish_members["soy-milk"][0]]["id"])
+        self.assertTrue(links and all(link["dish"] in engine.dishes for link in links))
+        self.assertIn("diet", data["search"]["read as"])
+        self.assertEqual(data["page"]["dish"], "soy-milk")
+        self.assertIn("ingredients", data["page"]["recipe being read"])
+        self.assertEqual(len(chat.catalog().splitlines()), len(engine.dishes))
+
+    def test_without_credentials_it_says_so(self):
+        from .chat import Chat
+
+        class NoKey:  # what the SDK does when it finds no credentials, without calling the API
+            class beta:
+                class messages:
+                    @staticmethod
+                    def stream(**kwargs):
+                        raise TypeError("Could not resolve authentication method. Expected one of api_key, auth_token")
+
+        chat = Chat(engine)
+        chat._client = NoKey()
+        events = [json.loads(line[6:]) for chunk in chat.stream("有什麼素食早餐？", [], None, None, "zh") for line in chunk.splitlines() if line]
+        self.assertEqual(events[0]["type"], "dishes")
+        self.assertEqual(events[-1], {"type": "error", "code": "setup"})
 
 class EnglishSteps(unittest.TestCase):
     def test_every_recipe_has_one_english_step_per_chinese_step(self):

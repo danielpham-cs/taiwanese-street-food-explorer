@@ -108,7 +108,17 @@ export function SearchPage() {
         <p className="mt-4 rounded-2xl bg-accent-soft px-4 py-3 text-[14px] text-accent-ink">{t.results.uploadLost}</p>
       )}
 
-      {data?.dish_guess && !state.others && (
+      {data && (['photo', 'text'] as const).map((kind) => {
+        const found = data.off_topic?.[kind]
+        return found && (
+          <div key={kind} role="status" className="mt-4 rounded-2xl bg-accent-soft px-4 py-3 text-[14px] text-accent-ink">
+            <p className="font-semibold">{t.results.offTopic(kind, name(found.looks_like))}</p>
+            <p className="mt-0.5">{t.results.offTopicNote}</p>
+          </div>
+        )
+      })}
+
+      {data?.dish_guess && !state.others && !data.off_topic?.photo && (
         <div className="mt-5">
           <PhotoAnswer guesses={data.dish_guess} photo={photoUrl} food={data.food} />
         </div>

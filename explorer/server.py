@@ -16,11 +16,12 @@ import threading
 from functools import lru_cache
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
+from .chat import Chat
 from .engine import DATASET, DEFAULT_MODEL, MODELS, Engine
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -32,6 +33,7 @@ ATLAS_TILE, ATLAS_COLUMNS = 96, 18
 DAY = "public, max-age=86400"
 
 engine = Engine()
+chat = Chat(engine)
 app = FastAPI(title="Taiwanese Street Food Explorer")
 
 
@@ -75,7 +77,7 @@ def space() -> dict:
 @lru_cache(maxsize=1)
 def atlas() -> bytes:
     """Every recipe photo cut to a 96-px square, in the order of space.json's recipes, 18 to a row: one image for
-    the 3-D view instead of 303. Made from the photos when the server starts, so it is never stored or committed."""
+    the 3-D view instead of 335. Made from the photos when the server starts, so it is never stored or committed."""
     recipes = read_json(DATASET / "processed/space.json")["recipes"]
     rows = -(-len(recipes) // ATLAS_COLUMNS)
     sheet = Image.new("RGB", (ATLAS_COLUMNS * ATLAS_TILE, rows * ATLAS_TILE), (128, 128, 128))
@@ -161,6 +163,28 @@ class Fridge(BaseModel):
 @app.post("/api/fridge")
 def fridge(body: Fridge) -> dict:
     return engine.fridge(body.ingredients)
+
+
+class ChatTurn(BaseModel):
+    role: str
+    text: str
+
+
+class ChatMessage(BaseModel):
+    message: str
+    history: list[ChatTurn] = []
+    dish: str | None = None    # the dish page being read, if any
+    recipe: str | None = None
+    lang: str = "zh"
+
+
+@app.post("/api/chat")
+def chat_reply(body: ChatMessage) -> StreamingResponse:
+    """The chat box: server-sent events (see chat.py). Needs ANTHROPIC_API_KEY or an `ant auth login` profile."""
+    if not body.message.strip():
+        raise HTTPException(400, "empty message")
+    events = chat.stream(body.message, [turn.model_dump() for turn in body.history], body.dish, body.recipe, body.lang)
+    return StreamingResponse(events, media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
 @lru_cache(maxsize=1024)

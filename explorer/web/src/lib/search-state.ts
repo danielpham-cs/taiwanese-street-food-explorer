@@ -1,5 +1,5 @@
 // A search lives in the URL, so it can be shared, reloaded, and walked back with the browser's Back button.
-//   /search?q=蚵仔&time=30&people=2&no=豬肉,香菜&off=group:chicken&img=ab12cd&like=ytower-B02-0168&others=1&all=1&model=clip
+//   /search?q=蚵仔&time=30&people=2&diet=vegan&nopungent=1&no=豬肉,香菜&off=group:chicken&img=ab12cd&like=ytower-B02-0168&others=1&all=1&model=clip
 
 export type Filters = {
   time?: number // ready within, minutes
@@ -8,6 +8,8 @@ export type Filters = {
   seafood?: boolean
   no?: string[] // ingredients to leave out
   has?: string[] // ingredients it must have
+  diet?: 'vegetarian' | 'vegan'
+  noPungent?: boolean // 五辛素: no onion, garlic, scallion, chives, shallots
 }
 
 export type SearchState = {
@@ -38,6 +40,9 @@ export function fromParams(params: URLSearchParams): SearchState {
   if (people) filters.people = people
   if (kcal) filters.kcal = kcal
   if (params.get('seafood') === '1') filters.seafood = true
+  const diet = params.get('diet')
+  if (diet === 'vegetarian' || diet === 'vegan') filters.diet = diet
+  if (params.get('nopungent') === '1') filters.noPungent = true
   const no = list(params.get('no'))
   const has = list(params.get('has'))
   if (no?.length) filters.no = no
@@ -67,6 +72,8 @@ export function toParams(state: SearchState): URLSearchParams {
   if (f.people) params.set('people', String(f.people))
   if (f.kcal) params.set('kcal', String(f.kcal))
   if (f.seafood) params.set('seafood', '1')
+  if (f.diet) params.set('diet', f.diet)
+  if (f.noPungent) params.set('nopungent', '1')
   if (f.no?.length) params.set('no', f.no.join(','))
   if (f.has?.length) params.set('has', f.has.join(','))
   if (state.off.length) params.set('off', state.off.join(','))

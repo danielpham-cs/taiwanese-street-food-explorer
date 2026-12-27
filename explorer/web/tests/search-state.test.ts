@@ -9,7 +9,7 @@ describe('search state in the URL', () => {
       like: 'ytower-B02-0168',
       others: true,
       all: true,
-      filters: { time: 30, people: 2, kcal: 450, seafood: true, no: ['豬肉', '香菜'], has: ['蝦'] },
+      filters: { time: 30, people: 2, kcal: 450, seafood: true, no: ['豬肉', '香菜'], has: ['蝦'], diet: 'vegan', noPungent: true },
       off: ['group:chicken', 'max_minutes'],
     }
     expect(fromParams(toParams(state))).toEqual(state)

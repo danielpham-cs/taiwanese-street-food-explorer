@@ -1,10 +1,13 @@
 // What the recipe needs, with amounts, grouped into the food itself, seasonings and liquids, and tools. While
 // cooking, a tap crosses a line off (lib/ticks.ts); on paper every line prints with an empty box to tick by hand.
-import { Check } from 'lucide-react'
+// The shopping list is the food and seasonings as text, to share or paste into a notes app.
+import { Check, ShoppingBasket } from 'lucide-react'
+import { useState } from 'react'
 import type { Ingredient, Recipe } from '../api'
 import { useT } from '../i18n'
 import { amount } from '../lib/amount'
 import { cn } from '../lib/cn'
+import { share } from './DishActions'
 
 /** The round box of a line or a step that can be ticked; a tick shows on screen only. */
 export function TickBox({ on }: { on: boolean }) {
@@ -25,9 +28,18 @@ type Line = { line: Ingredient; i: number }
 
 export function Ingredients({ recipe, done, onToggle }: { recipe: Recipe; done: ReadonlySet<number>; onToggle: (i: number) => void }) {
   const { t, lang } = useT()
+  const [copied, setCopied] = useState(false)
   // a line keeps its place in recipe.ingredients, which is what a tick remembers
   const lines: Line[] = recipe.ingredients.map((line, i) => ({ line, i }))
   const of = (...roles: Ingredient['role'][]) => lines.filter(({ line }) => roles.includes(line.role))
+  const shoppingList = () => {
+    const title = t.dish.shoppingTitle(lang === 'en' ? recipe.dish_en : recipe.dish_zh, recipe.title)
+    const items = of('main', 'coating', 'seasoning')
+      .map(({ line }) => line)
+      .filter((line, i, all) => all.findIndex((other) => other.name === line.name) === i)
+      .map((line) => `☐ ${lang === 'en' ? line.en : line.label}  ${amount(line, lang).text}`.trimEnd())
+    return [title, ...items].join('\n')
+  }
   const groups: [string, Line[]][] = [
     [t.dish.main, of('main', 'coating')],
     [t.dish.seasoning, of('seasoning', 'liquid')],
@@ -37,10 +49,26 @@ export function Ingredients({ recipe, done, onToggle }: { recipe: Recipe; done: 
     <section aria-labelledby="ingredients-title" className="rounded-card bg-card p-6 elev-card md:p-8 print:p-0">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="ingredients-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.ingredients}</h2>
-        <p className="text-right text-[15px] text-ink-2">
-          {done.size > 0 && <span className="font-semibold text-ink print:hidden">{t.dish.ready(done.size, lines.length)} · </span>}
-          {recipe.servings && t.dish.people(recipe.servings)}
-        </p>
+        <div className="flex items-baseline gap-3">
+          <p className="text-right text-[15px] text-ink-2">
+            {done.size > 0 && <span className="font-semibold text-ink print:hidden">{t.dish.ready(done.size, lines.length)} · </span>}
+            {recipe.servings && t.dish.people(recipe.servings)}
+          </p>
+          <button
+            type="button"
+            onClick={async () => {
+              const text = shoppingList()
+              if (await share(text.split('\n')[0], text)) {
+                setCopied(true)
+                setTimeout(() => setCopied(false), 2000)
+              }
+            }}
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 self-center rounded-full bg-fill px-3.5 text-[13px] font-semibold transition hover:bg-fill-2 print:hidden"
+          >
+            {copied ? <Check size={15} className="text-accent" /> : <ShoppingBasket size={15} />}
+            {copied ? t.dish.shoppingCopied : t.dish.shopping}
+          </button>
+        </div>
       </div>
       {groups.filter(([, items]) => items.length).map(([title, items]) => (
         <div key={title} className="mt-6">

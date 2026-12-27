@@ -1,6 +1,6 @@
 {
-  "about": "Recipe ingredient name (after preprocessing) → the TFDA food it is counted as, by TFDA name. A list is [TFDA name, factor]: the factor scales the grams (a dough is about 62% flour; cooked sticky rice about 45% of its weight raw rice). 0 means no energy worth counting (water, ice, tools, bones). Names that match a TFDA food or alias exactly need no entry unless that match is wrong. Used by scripts/nutrition.py.",
-  "zero": ["丁香", "水", "冰塊", "碎冰", "雞骨", "蒸籠", "小碟子", "粽葉", "粽繩", "綿繩", "棉繩", "竹籤", "紗布袋", "茶包袋", "鍋", "石灰", "明礬", "燒明礬", "小蘇打", "小蘇打粉", "食用鹼", "阿摩尼亞", "鹽滷", "紅色食用色素", "膠凍粉", "滷包", "五香滷味包", "八角", "桂皮", "當歸", "黃耆", "北耆", "麥門冬", "熟地", "桂枝", "伏苓", "甘草", "川芎", "香茅", "大茴香", "陳皮粉"],
+  "about": "Recipe ingredient name (after preprocessing) → the TFDA food it is counted as, by TFDA name. A list is [TFDA name, factor]: the factor scales the grams (a dough is about 62% flour; cooked sticky rice about 45% of its weight raw rice). 0 means no energy worth counting (water, ice, tools, bones, and the herbs, dried fruit and peel a drink is steeped in and strained from: 仙草乾, 山楂, 洛神花, 烏梅…). Names that match a TFDA food or alias exactly need no entry unless that match is wrong. Used by scripts/nutrition.py.",
+  "zero": ["丁香", "水", "冰塊", "碎冰", "雞骨", "蒸籠", "小碟子", "粽葉", "粽繩", "綿繩", "棉繩", "竹籤", "紗布袋", "茶包袋", "鍋", "石灰", "明礬", "燒明礬", "小蘇打", "小蘇打粉", "食用鹼", "阿摩尼亞", "鹽滷", "紅色食用色素", "膠凍粉", "滷包", "五香滷味包", "八角", "桂皮", "當歸", "黃耆", "北耆", "麥門冬", "熟地", "桂枝", "伏苓", "甘草", "川芎", "香茅", "大茴香", "陳皮粉", "仙草乾", "仙草茶包", "山楂", "洛神花", "甜陳皮", "甜菊", "甜菊梅", "話梅", "紅酸梅", "烏梅", "鹹檸檬干", "乾荷葉", "淡竹葉", "冬瓜皮", "氣泡式礦泉水"],
   "map": {
     "高湯": "豬骨湯平均值", "熱高湯": "豬骨湯平均值", "市售高湯": "豬骨湯平均值", "擔仔麵湯頭": "豬骨湯平均值",
     "清燉牛肉湯": "豬骨湯平均值", "藥膳牛肉湯": "豬骨湯平均值", "蕃茄牛肉湯": "豬骨湯平均值", "麻辣牛肉湯": "豬骨湯平均值",
@@ -49,6 +49,7 @@
     "米酒": "陳年紹興酒", "紹興酒": "陳年紹興酒", "豆腐乳": "麻油辣腐乳", "鮮美露": "醬油", "醬油露": "醬油",
     "白醬油": "淡色醬油", "番茄醬": "蕃茄醬", "海山醬": "甜辣醬", "泰式酸辣醬": "甜辣醬", "紅糟": "紅麴醬", "紅麴": "紅麴醬",
     "雞粉": "高湯塊(排骨)", "醋": "米醋", "美乃滋": "沙拉醬", "千島醬": "千島沙拉醬", "白芝麻": "白芝麻(熟)",
-    "腰果": "原味腰果", "奶粉": "全脂奶粉", "三花奶水": "淡煉乳", "奶茶專用基底紅茶": "紅茶茶湯", "紅茶": "紅茶茶湯"
+    "腰果": "原味腰果", "奶粉": "全脂奶粉", "三花奶水": "淡煉乳", "奶茶專用基底紅茶": "紅茶茶湯", "紅茶": "紅茶茶湯",
+    "木瓜": "木瓜平均值", "檸檬汁": "檸檬汁平均值", "脫脂鮮奶": "脫脂強化鮮乳(鈣強化)", "粗海鹽": "岩鹽", "桂花醬": "果糖"
   }
 }
