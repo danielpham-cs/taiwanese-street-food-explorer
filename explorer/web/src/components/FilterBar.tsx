@@ -1,7 +1,7 @@
 // Conditions, in one row of pills. What the system read from the sentence shows up here as pills too, so there
 // is one idea to learn: a pill is a condition, × removes it.
 import * as Popover from '@radix-ui/react-popover'
-import { Check, ChevronDown, Fish, Leaf, Plus, RotateCcw, X } from 'lucide-react'
+import { Check, ChevronDown, Fish, Leaf, Plus, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import type { Chip } from '../api'
 import { useT } from '../i18n'
@@ -16,11 +16,13 @@ const chipFor: Partial<Record<keyof Filters, Chip['type']>> = {
 
 const pillBase = 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full pl-3.5 text-[13px] font-semibold transition'
 
-function Pill({ kind, children, onRemove, removeLabel }: {
+function Pill({ kind, children, onRemove, removeLabel, byClaude }: {
   kind: 'filter' | 'boost' | 'off'
   children: ReactNode
   onRemove: () => void
   removeLabel: string
+  /** the words saying so, when Claude read this from the sentence */
+  byClaude?: string
 }) {
   return (
     <span
@@ -33,6 +35,12 @@ function Pill({ kind, children, onRemove, removeLabel }: {
       )}
     >
       {kind === 'boost' && <Check size={14} strokeWidth={2.8} className="text-accent" aria-hidden="true" />}
+      {byClaude && (
+        <span title={byClaude} className="inline-flex">
+          <Sparkles size={13} aria-hidden="true" />
+          <span className="sr-only">{byClaude}</span>
+        </span>
+      )}
       {children}
       <button
         type="button"
@@ -157,6 +165,7 @@ export function FilterBar({ state, chips, onChange }: { state: SearchState; chip
         kind={off.has(chip.key) ? 'off' : chip.kind}
         onRemove={() => toggleChip(chip.key)}
         removeLabel={off.has(chip.key) ? t.filters.restore : t.filters.remove}
+        byClaude={chip.type === 'exclude' && chip.by === 'claude' ? t.filters.byClaude : undefined}
       >
         {chipLabel(chip, words)}
       </Pill>,

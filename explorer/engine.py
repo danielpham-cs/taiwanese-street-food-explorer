@@ -258,6 +258,7 @@ class Parsed:
     diet: str | None = None                                  # "vegan" or "vegetarian"
     no_pungent: bool | None = None                           # 五辛素: no onion, garlic, scallion, chives, shallots
     tastes: list[str] = field(default_factory=list)        # taste and texture tags to boost
+    by_claude: list[str] = field(default_factory=list)     # excluded words Claude read and the rules had missed
 
     def chips(self, name=lambda zh: {"zh": zh, "en": zh}) -> list[dict]:
         """Language-neutral: the page writes the label. `name` gives an ingredient's Chinese and English names."""
@@ -267,7 +268,8 @@ class Parsed:
         for key in ("max_minutes", "people", "max_kcal", "min_protein", "seafood", "category", "diet", "no_pungent"):
             if getattr(self, key):
                 out.append({"key": key, "kind": "filter", "type": key, "value": getattr(self, key)})
-        out += [{"key": f"exclude:{w}", "kind": "filter", "type": "exclude", "value": w} for w in self.exclude]
+        out += [{"key": f"exclude:{w}", "kind": "filter", "type": "exclude", "value": w,
+                 **({"by": "claude"} if w in self.by_claude else {})} for w in self.exclude]
         return out
 
 
@@ -505,6 +507,9 @@ class Engine:
         self.typical = {dish: members[int(np.argmax(photos[members] @ prompt[dish]))]
                         for dish, members in self.dish_members.items()}
 
+        self.reader = None  # understand.Reader, set by the server: Claude reads the refusals the rules miss
+        self._known_food = re.compile(rf"(?:{self.foods})", re.I)
+
         self._models: dict = {}
         self._open_set: dict = {}
         self._lock = threading.Lock()
@@ -519,7 +524,14 @@ class Engine:
         return {"zh": zh, "en": self.en_of.get(zh) or zh}
 
     def parse(self, text: str) -> Parsed:
-        return parse_query(text, self.ingredient_names, self.foods)
+        parsed = parse_query(text, self.ingredient_names, self.foods)
+        # a word of refusal the rules left in the text for CLIP: ask Claude what is left out (understand.py)
+        if self.reader and self.reader.needed(text, parsed.clip_text, parsed.exclude, self._known_food) and (found := self.reader.rewrite(text, self._known_food)):
+            again = parse_query(found[0], self.ingredient_names, self.foods)
+            if set(found[1]) <= set(again.exclude):
+                again.by_claude = [word for word in again.exclude if word not in parsed.exclude]
+                return again
+        return parsed
 
     def about_collection(self, parsed: Parsed) -> bool:
         """The query names one of the collection's categories, or is part of a dish's name ("茶", "tea", "麵")."""

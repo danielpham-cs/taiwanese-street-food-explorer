@@ -61,7 +61,8 @@ export type Chip =
   | { key: string; kind: 'filter'; type: 'max_minutes' | 'people' | 'max_kcal' | 'min_protein'; value: number }
   | { key: string; kind: 'filter'; type: 'seafood'; value: boolean }
   | { key: string; kind: 'filter'; type: 'category'; value: string }
-  | { key: string; kind: 'filter'; type: 'exclude'; value: string }
+  /** by: 'claude' when Claude read the refusal and the rules had missed it (explorer/understand.py) */
+  | { key: string; kind: 'filter'; type: 'exclude'; value: string; by?: 'claude' }
   | { key: string; kind: 'filter'; type: 'diet'; value: 'vegan' | 'vegetarian' }
   | { key: string; kind: 'filter'; type: 'no_pungent'; value: boolean }
 

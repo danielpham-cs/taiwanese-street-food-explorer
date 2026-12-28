@@ -18,11 +18,13 @@ from functools import lru_cache
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
 from .chat import Chat
 from .engine import DATASET, DEFAULT_MODEL, MODELS, Engine
+from .understand import Reader
 
 HERE = pathlib.Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -33,6 +35,7 @@ ATLAS_TILE, ATLAS_COLUMNS = 96, 18
 DAY = "public, max-age=86400"
 
 engine = Engine()
+engine.reader = Reader()  # Claude reads the refusals the rules miss (understand.py); without credentials, the rules alone
 chat = Chat(engine)
 app = FastAPI(title="Taiwanese Street Food Explorer")
 
@@ -139,7 +142,9 @@ async def search(
     if photo_of and photo_of not in engine.index:
         raise HTTPException(404, f"no recipe {photo_of}")
     try:
-        return engine.search(
+        # in a thread: reading a sentence may wait about a second for Claude
+        return await run_in_threadpool(
+            engine.search,
             text=text, image=data, photo_of=photo_of or None, model=model,
             text_weight=min(max(text_weight, 0.0), 1.0), text_photo_share=min(max(text_photo_share, 0.0), 1.0),
             filters=json.loads(filters or "{}"), ignore=json.loads(ignore or "[]"),
