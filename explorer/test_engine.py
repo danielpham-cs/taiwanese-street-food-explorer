@@ -7,7 +7,7 @@ import json
 import re
 import unittest
 
-from .engine import PLAUSIBLE, TASTE_WORDS, Engine
+from .engine import PLAUSIBLE, PUNGENT, TASTE_WORDS, Engine
 
 engine = Engine()
 
@@ -126,7 +126,7 @@ class LeavingIngredientsOut(unittest.TestCase):
         for words, trace in {
             ("豬肉", "豬", "pork"): r"豬|排骨|五花|腸|臘|培根|(?<!素)火腿|貢丸|(?<!素)肉燥|肉鬆|肉羹|(?<!牛)里肌|大骨",
             ("牛肉", "牛", "beef"): r"牛(?!奶|頭|角)",
-            ("雞肉", "雞", "chicken"): r"雞(?!蛋)",
+            ("雞肉", "雞", "chicken"): r"(?<!素豆)雞(?!蛋|醬)",  # 素豆雞 is soy; 泰式甜雞醬 a chili sauce
             ("蛋", "eggs"): r"蛋|美乃滋",
             ("花生", "peanut", "peanuts"): r"花生",
             ("香菜", "cilantro", "coriander"): r"香菜",
@@ -217,6 +217,48 @@ class Drinks(unittest.TestCase):
         self.assertTrue({"winter-melon-tea", "papaya-milk", "sour-plum-drink", "grass-jelly-tea", "mung-bean-soup", "red-bean-soup"} <= drinks)
 
 
+class WinterTonics(unittest.TestCase):
+    TONICS = {"ginger-duck", "mutton-hot-pot", "sesame-oil-chicken", "rice-wine-chicken", "herbal-pork-ribs"}
+
+    def test_the_five_dishes_and_their_recipes(self):
+        tonic = {recipe["dish"] for recipe in engine.recipes if recipe["dish_category"] == "tonic"}
+        self.assertEqual(tonic, self.TONICS)
+        self.assertEqual(sum(recipe["dish_category"] == "tonic" for recipe in engine.recipes), 36)
+
+    def test_chicken_in_a_query_is_still_any_chicken(self):
+        # a 麻油雞 recipe lists plain 雞肉; it is 雞肉塊 in the data, so 雞肉 in a sentence stays the chicken group
+        self.assertEqual(read("有雞肉的料理"), {"groups": ["chicken"]})
+        self.assertNotIn("雞肉", {i["name"] for recipe in engine.recipes for i in recipe["ingredients"]})
+
+    def test_rice_wine_is_not_in_a_serving_as_sold(self):
+        for dish in self.TONICS:
+            with self.subTest(dish):
+                self.assertFalse(any("wine" in item["name"].lower() for item in engine.dish_nutrition[dish]["items"]))
+
+
+class NightMarket(unittest.TestCase):
+    """Batch 2: eleven night-market dishes and desserts."""
+    DISHES = {"pepper-bun", "xiao-long-bao", "sweet-potato-balls", "pig-blood-cake", "salty-chicken", "lu-wei", "you-fan",
+              "mi-tai-mu", "taro-balls", "aiyu-jelly", "hot-grass-jelly"}
+
+    def test_the_dishes_and_their_recipes(self):
+        for dish in self.DISHES:
+            with self.subTest(dish):
+                self.assertGreaterEqual(len(engine.dish_members[dish]), 3)
+                self.assertGreater(engine.dish_nutrition[dish]["serving"]["kcal"], 0)
+
+    def test_a_dish_found_by_its_name(self):
+        for dish in self.DISHES:
+            zh = engine.recipes[engine.dish_members[dish][0]]["dish_zh"]
+            with self.subTest(zh):
+                self.assertEqual(engine.search(text=zh, group_by_dish=True)["results"][0]["dish"], dish)
+
+    def test_vegetarian_or_not(self):
+        diets = {engine.recipes[i]["title"]: engine.meta[i]["diet"] for d in self.DISHES for i in engine.dish_members[d]}
+        self.assertIsNone(diets["豬血糕"])  # pig blood
+        self.assertIsNotNone(diets["素食滷味"])  # mock meat, written with 素
+
+
 class Taste(unittest.TestCase):
     def test_taste_words_and_the_things_that_only_look_like_them(self):
         for text, tastes in {"酥脆的炸物": ["crispy"], "酸酸甜甜的": ["sweet", "sour"], "冰涼消暑的甜湯": ["sweet", "cold"],
@@ -237,11 +279,33 @@ class Taste(unittest.TestCase):
 
 class Vegetarian(unittest.TestCase):
     def test_reading_it_from_a_sentence(self):
-        for text, (diet, no_pungent) in {"素食的早餐": ("vegetarian", None), "全素的甜點": ("vegan", None), "五辛素": ("vegetarian", True),
-                                         "我吃素，不吃五辛": ("vegetarian", True), "vegan drink": ("vegan", None), "素肉燥飯": (None, None)}.items():
+        for text, diet in {"素食的早餐": "vegetarian", "全素的甜點": "vegan", "蛋奶素": "vegetarian", "奶蛋素": "vegetarian",
+                           "蛋素的早餐": "egg", "奶素的點心": "dairy", "五辛素": "pungent", "五辛素的麵": "pungent",
+                           "我吃素，不吃五辛": "vegetarian", "vegan drink": "vegan", "vegetarian breakfast": "vegetarian",
+                           "lacto-ovo vegetarian": "vegetarian", "ovo-vegetarian": "egg", "lacto vegetarian": "dairy",
+                           "素肉燥飯": None}.items():
             with self.subTest(text):
-                parsed = engine.parse(text)
-                self.assertEqual((parsed.diet, parsed.no_pungent), (diet, no_pungent))
+                self.assertEqual(engine.parse(text).diet, diet)
+
+    def test_the_labels_of_the_ministry(self):
+        # only 五辛素 has 五辛; 蛋素 has eggs and no dairy, 奶素 the other way round, 全素 neither
+        for i, meta in enumerate(engine.meta):
+            if meta["diet"] and meta["diet"] != "pungent":
+                with self.subTest(engine.recipes[i]["title"]):
+                    self.assertFalse(meta["pungent"])
+                    self.assertEqual((meta["eggs"], meta["dairy"]), {"vegan": (False, False), "egg": (True, False),
+                                                                     "dairy": (False, True), "vegetarian": (True, True)}[meta["diet"]])
+        self.assertTrue(PUNGENT.search("蕎頭") and not PUNGENT.search("蕎麥麵"))
+
+    def test_what_a_bought_ingredient_may_hide(self):
+        def of(title):
+            return [m for i, m in enumerate(engine.meta) if engine.recipes[i]["title"] == title]
+        self.assertTrue(all(m["diet"] == "pungent" for m in of("薄燒餅")))  # 青醬 has garlic
+        self.assertEqual([m["diet"] for m in of("蔥蛋餅")], ["pungent"])  # the scallion is in the bought 攤餅
+        self.assertEqual([m["diet"] for m in of("小珍珠奶茶")], ["vegan"])  # 奶茶專用基底紅茶 is tea
+        self.assertTrue(any(c["why"] == "creamer" for m in of("珍珠奶茶") for c in m["caution"]))
+        self.assertTrue(any(c["why"] == "alcohol" for m in of("滷蛋") for c in m["caution"]))
+        self.assertFalse([m for m in engine.meta if m["caution"] and not m["diet"]])  # only for meatless recipes
 
     def test_a_vegetarian_recipe_has_no_meat_or_fish(self):
         for i, recipe in enumerate(engine.recipes):
@@ -252,9 +316,13 @@ class Vegetarian(unittest.TestCase):
         self.assertTrue(dumplings and engine.meta[dumplings[0]]["diet"] is None)  # bought dumplings have meat
 
     def test_the_filter(self):
-        for i in range(len(engine.recipes)):
-            ok, _ = engine.passes(i, {"diet": "vegan", "no_pungent": True}, [], [])
-            self.assertEqual(ok, engine.meta[i]["diet"] == "vegan" and not engine.meta[i]["pungent"])
+        # each takes its own label and the stricter ones
+        takes = {"vegan": {"vegan"}, "egg": {"vegan", "egg"}, "dairy": {"vegan", "dairy"},
+                 "vegetarian": {"vegan", "egg", "dairy", "vegetarian"}, "pungent": {"vegan", "egg", "dairy", "vegetarian", "pungent"}}
+        for diet, labels in takes.items():
+            for i in range(len(engine.recipes)):
+                ok, _ = engine.passes(i, {"diet": diet}, [], [])
+                self.assertEqual(ok, engine.meta[i]["diet"] in labels, (diet, engine.recipes[i]["title"]))
 
 
 class Chatting(unittest.TestCase):

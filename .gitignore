@@ -13,3 +13,10 @@ dataset/processed/images/
 
 .DS_Store
 *.log
+
+# Accounts and food diaries (explorer/diary.py)
+explorer/var/
+
+# The Claude API key (explorer/server.py reads it); explorer/.env.example is the template
+.env
+*.tsbuildinfo

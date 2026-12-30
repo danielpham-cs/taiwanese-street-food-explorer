@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import type { Nutrients, Recipe } from '../api'
 import { useT } from '../i18n'
+import { Star } from './Ornament'
 import { Segmented } from './Segmented'
 
 const ENERGY = { protein: 4, fat: 9, carbs: 4 }
@@ -66,7 +67,7 @@ export function NutritionCard({ recipe }: { recipe: Recipe }) {
   return (
     <section id="nutrition" aria-labelledby="nutrition-title" className="scroll-mt-24 rounded-card bg-card p-6 elev-card">
       <div className="flex min-h-9 items-center justify-between gap-3">
-        <h2 id="nutrition-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.nutrition}</h2>
+        <h2 id="nutrition-title" className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight"><Star />{t.dish.nutrition}</h2>
         {own && (
           <Segmented value={view} onChange={setView} options={[['serving', t.dish.ofServing], ['all', t.dish.ofAll]]} />
         )}

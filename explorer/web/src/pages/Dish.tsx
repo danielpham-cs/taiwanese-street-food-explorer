@@ -12,6 +12,8 @@ import { NutritionCard } from '../components/NutritionCard'
 import { CookMode, useCook } from '../components/CookMode'
 import { DishActions } from '../components/DishActions'
 import { DishMap } from '../components/DishMap'
+import { Ornament, Star } from '../components/Ornament'
+import { Pairing } from '../components/Pairing'
 import { Photo } from '../components/Photo'
 import { TasteTags } from '../components/TasteTags'
 import { useT } from '../i18n'
@@ -53,7 +55,7 @@ function RecipePicker({ dish, chosen }: { dish: Dish; chosen: Card }) {
                 aria-current={on ? 'true' : undefined}
                 className={cn('w-[104px] shrink-0 rounded-[18px] p-1 transition md:w-auto', on ? 'bg-card outline-2 outline-ink' : 'hover:bg-card')}
               >
-                <span className="block aspect-[4/3] overflow-hidden rounded-[14px] bg-fill">
+                <span className="framed block aspect-[4/3] overflow-hidden rounded-[14px] bg-fill">
                   <Photo src={recipe.photo} sizes="120px" />
                 </span>
                 <span className={cn('block truncate px-1.5 pt-1.5 text-[12px]', on ? 'font-bold' : 'font-medium')} title={recipe.title}>
@@ -85,7 +87,7 @@ function Method({ recipe, done, onToggle, onCook }: {
   return (
     <section aria-labelledby="steps-title" className="rounded-card bg-card p-6 elev-card md:p-8 print:mt-4 print:p-0">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="steps-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.steps}</h2>
+        <h2 id="steps-title" className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight"><Star />{t.dish.steps}</h2>
         <div className="flex flex-wrap items-center gap-2 print:hidden">
           {done.size > 0 && <p className="mr-1 text-[15px] font-semibold">{t.dish.stepsDone(done.size, steps.length)}</p>}
           {running.length > 0 && (
@@ -155,7 +157,8 @@ function LooksAlike({ recipe }: { recipe: Recipe }) {
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           <h2 className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[28px]">{t.dish.similar}</h2>
-          <p className="mt-1 text-[14px] text-ink-2">{t.dish.similarSub}</p>
+          <Ornament className="mt-2" />
+          <p className="mt-1.5 text-[14px] text-ink-2">{t.dish.similarSub}</p>
         </div>
         <Link
           to={searchHref({ like: recipe.id, others: true })}
@@ -169,8 +172,10 @@ function LooksAlike({ recipe }: { recipe: Recipe }) {
       <div className="no-scrollbar -mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
         {recipe.similar.map((other) => (
           <Link key={other.id} to={`/dish/${other.dish}?r=${other.id}`} className="group w-[44vw] max-w-[200px] shrink-0 snap-start md:w-auto md:max-w-none">
-            <span className="block aspect-square overflow-hidden rounded-tile bg-fill md:aspect-[4/3]">
-              <Photo src={other.photo} alt="" sizes="(min-width: 768px) 280px, 44vw" className="transition-transform duration-700 group-hover:scale-[1.04]" />
+            <span className="block rounded-[calc(var(--radius-tile)+5px)] photo-card transition-shadow group-hover:elev-lift">
+              <span className="framed block aspect-square overflow-hidden rounded-tile bg-fill md:aspect-[4/3]">
+                <Photo src={other.photo} alt="" sizes="(min-width: 768px) 280px, 44vw" className="transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
             </span>
             <span className="mt-2.5 block truncate text-[16px] font-bold">{lang === 'en' ? other.dish_en : other.dish_zh}</span>
             <span className="block truncate text-[13px] text-ink-2 tabular">
@@ -247,10 +252,13 @@ export function DishPage() {
       {data && chosen && (
         <>
           <div className="mt-3 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10 print:mt-0 print:block">
-            <div className="aspect-[4/3] overflow-hidden rounded-card bg-fill elev-card md:aspect-[16/9] lg:aspect-auto lg:min-h-[440px] print:hidden">
-              <Photo key={chosen.id} src={chosen.photo} alt={`${name(data)} ${chosen.title}`} sizes="(min-width: 1024px) 620px, 100vw" eager />
+            <div className="flex rounded-card photo-card p-1.5 md:p-2 print:hidden">
+              <div className="framed aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-fill md:aspect-[16/9] lg:aspect-auto lg:min-h-[428px]">
+                <Photo key={chosen.id} src={chosen.photo} alt={`${name(data)} ${chosen.title}`} sizes="(min-width: 1024px) 620px, 100vw" eager />
+              </div>
             </div>
             <div className="flex min-w-0 flex-col">
+              <p className="mb-3 print:hidden"><span className="stamp text-[15px]">{t.categories[data.category] ?? data.category}</span></p>
               <h1 className="text-balance text-[42px] font-extrabold leading-[1.05] tracking-tight md:text-[56px] print:text-[32px]">{name(data)}</h1>
               <p className="mt-2 text-[18px] text-ink-2">
                 {other(data)}
@@ -276,7 +284,16 @@ export function DishPage() {
               {chosen.diet && (
                 <p className="-mt-3 mb-5 flex items-start gap-1.5 text-[13px] leading-snug text-ink-2">
                   <Leaf size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
-                  {t.dish.dietNote(t.diets[chosen.diet])}
+                  <span>
+                    {t.dish.dietNote(t.diets[chosen.diet])}
+                    {chosen.caution.length > 0 && (
+                      <>
+                        {' '}
+                        {t.dish.dietCheck}
+                        {chosen.caution.map((c) => t.cautionName(name(c.name), t.cautions[c.why])).join(t.cautionSep)}
+                      </>
+                    )}
+                  </span>
                 </p>
               )}
               <div className="mt-auto print:hidden">
@@ -319,6 +336,7 @@ export function DishPage() {
                 </div>
               </div>
               <div className="print:hidden">
+                {data.pairing && <Pairing pairing={data.pairing} />}
                 <DishMap zh={data.zh} />
                 <LooksAlike recipe={recipe} />
               </div>

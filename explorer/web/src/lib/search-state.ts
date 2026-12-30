@@ -1,5 +1,6 @@
 // A search lives in the URL, so it can be shared, reloaded, and walked back with the browser's Back button.
 //   /search?q=蚵仔&time=30&people=2&diet=vegan&nopungent=1&no=豬肉,香菜&off=group:chicken&img=ab12cd&like=ytower-B02-0168&others=1&all=1&model=clip
+import { DIETS, type Diet } from '../api'
 
 export type Filters = {
   time?: number // ready within, minutes
@@ -8,8 +9,8 @@ export type Filters = {
   seafood?: boolean
   no?: string[] // ingredients to leave out
   has?: string[] // ingredients it must have
-  diet?: 'vegetarian' | 'vegan'
-  noPungent?: boolean // 五辛素: no onion, garlic, scallion, chives, shallots
+  diet?: Diet // each takes its own label and the stricter ones
+  noPungent?: boolean // no onion, garlic, scallion, chives, shallots (old links)
 }
 
 export type SearchState = {
@@ -41,7 +42,7 @@ export function fromParams(params: URLSearchParams): SearchState {
   if (kcal) filters.kcal = kcal
   if (params.get('seafood') === '1') filters.seafood = true
   const diet = params.get('diet')
-  if (diet === 'vegetarian' || diet === 'vegan') filters.diet = diet
+  if (DIETS.includes(diet as Diet)) filters.diet = diet as Diet
   if (params.get('nopungent') === '1') filters.noPungent = true
   const no = list(params.get('no'))
   const has = list(params.get('has'))

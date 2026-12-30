@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { api, type Evaluation, type Metrics } from '../api'
+import { Ornament } from '../components/Ornament'
 import { Segmented } from '../components/Segmented'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
@@ -118,7 +119,7 @@ function BarChart({ id, rows, data, metric }: { id: SectionId; rows: Row[]; data
               <span className={cn('flex min-w-0 items-center gap-2 text-[13px] leading-snug', row.site ? 'font-bold text-ink' : 'text-ink-2')}>
                 <span className="min-w-0">{t.evaluation.rows[row.key]}</span>
                 {row.site && (
-                  <span className="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-ink">{t.evaluation.site}</span>
+                  <span className="stamp shrink-0 text-[11px]">{t.evaluation.site}</span>
                 )}
               </span>
               <span className="relative mt-1.5 mr-12 block h-4 md:mt-0">
@@ -186,7 +187,8 @@ export function EvalPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 md:px-8">
       <h1 className="mt-6 text-[34px] font-extrabold leading-tight tracking-tight md:text-[44px]">{t.evaluation.title}</h1>
-      <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-2">{t.evaluation.sub}</p>
+      <Ornament className="mt-3" />
+      <p className="mt-2.5 max-w-3xl text-[15px] leading-relaxed text-ink-2">{t.evaluation.sub}</p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <span className="text-[13px] font-semibold text-ink-2">{t.evaluation.metric}</span>

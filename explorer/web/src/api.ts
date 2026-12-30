@@ -22,8 +22,17 @@ export type Card = {
   serving: Serving
   main_ingredients: Name[]
   dish_recipes: number
-  diet: 'vegan' | 'vegetarian' | null // from the recipe's ingredient list
+  diet: Diet | null // from the recipe's ingredient list
   pungent: boolean // has onion, garlic, scallion, chives or shallots (五辛)
+  caution: Caution[] // for a meatless recipe: what a bought ingredient may hide
+}
+
+/** 全素, 蛋素, 奶素, 奶蛋素, 五辛素: the labels of Taiwan's rules for food sold as vegetarian, strictest first */
+export const DIETS = ['vegan', 'egg', 'dairy', 'vegetarian', 'pungent'] as const
+export type Diet = (typeof DIETS)[number]
+export type Caution = {
+  why: 'creamer' | 'turnip_cake' | 'lard' | 'gelatin' | 'garlic_sauce' | 'rennet' | 'brine' | 'alcohol'
+  name: Name
 }
 
 export type SignalName = 'text→photo' | 'text→recipe' | 'photo→photo' | 'photo→recipe'
@@ -34,7 +43,7 @@ export type Condition =
   | { type: 'seafood'; value: boolean; actual: Name[] }
   | { type: 'category'; value: string }
   | { type: 'exclude' | 'include'; value: string[] }
-  | { type: 'diet'; value: 'vegan' | 'vegetarian'; actual: string }
+  | { type: 'diet'; value: Diet; actual: string }
   | { type: 'no_pungent'; value: boolean }
 
 /** A taste or texture of a dish, with the sentence that says so and where it is from (dataset/taste.json). */
@@ -62,7 +71,7 @@ export type Chip =
   | { key: string; kind: 'filter'; type: 'seafood'; value: boolean }
   | { key: string; kind: 'filter'; type: 'category'; value: string }
   | { key: string; kind: 'filter'; type: 'exclude'; value: string }
-  | { key: string; kind: 'filter'; type: 'diet'; value: 'vegan' | 'vegetarian' }
+  | { key: string; kind: 'filter'; type: 'diet'; value: Diet }
   | { key: string; kind: 'filter'; type: 'no_pungent'; value: boolean }
 
 export type ChatTurn = { role: 'user' | 'assistant'; text: string }
@@ -105,6 +114,8 @@ export type DishCard = {
   minutes: number
   photo: string
   recipe: string
+  /** the serving as sold (TFDA), which the food diary logs: only in /api/meta's list */
+  sold?: { kcal: number; protein: number; fat: number; carbs: number }
 }
 
 export type Meta = { recipes: number; dishes: DishCard[]; ingredients: Name[] }
@@ -117,7 +128,11 @@ export type DishServing = {
   items: SoldItem[]
 }
 
-export type Dish = DishCard & { serving: DishServing; taste: Taste[]; recipe_list: Card[] }
+export type PairedDrink = { dish: string; zh: string; en: string; photo: string; serving: Pick<Nutrients, 'kcal' | 'protein' | 'fat' | 'carbs'>; total_kcal: number }
+/** two of the site's drinks for a dish, and why (engine.pairing); null for a drink */
+export type Pairing = { reason: 'spicy' | 'greasy' | 'breakfast' | 'protein' | 'light'; drinks: PairedDrink[] } | null
+
+export type Dish = DishCard & { serving: DishServing; taste: Taste[]; recipe_list: Card[]; pairing: Pairing }
 
 export type CountNote = { kind: 'no_amount' | 'factor' | 'frying_oil' | string; share?: number }
 export type CountedItem = { name: string; raw: string; grams: number | null; tfda: string | null; kcal?: number; note?: CountNote }
@@ -232,4 +247,9 @@ export const api = {
 
 /** A recipe photo URL at a card-friendly width; the full photo is 512 px on its longest side. */
 export const photoAt = (url: string, width: 160 | 320) => `${url}?w=${width}`
-export const photoSrcSet = (url: string) => `${url}?w=320 320w, ${url} 512w`
+/** The query that asks for the sketch (版畫模式) instead of the photo; v follows explorer/ink.py's VERSION, so a
+ *  browser that cached an older drawing asks again. */
+export const INK_QUERY = 'style=ink&v=4'
+/** `ink`: the sketch of each size instead of the photo */
+export const photoSrcSet = (url: string, ink = false) =>
+  ink ? `${url}?w=320&${INK_QUERY} 320w, ${url}?${INK_QUERY} 512w` : `${url}?w=320 320w, ${url} 512w`

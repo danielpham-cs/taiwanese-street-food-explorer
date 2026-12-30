@@ -178,7 +178,7 @@ export function ChatBox() {
                       <Link
                         key={link.recipe}
                         to={`/dish/${link.dish}?r=${link.recipe}`}
-                        className="inline-flex h-9 items-center gap-2 rounded-full bg-card pl-1 pr-3 text-[13px] font-semibold ring-1 ring-line transition hover:ring-ink-3"
+                        className="inline-flex h-9 items-center gap-2 rounded-full bg-card pl-1 pr-3 text-[13px] font-semibold ring-1 ring-ink/45 transition hover:ring-ink-3"
                       >
                         <img src={photoAt(link.photo, 160)} alt="" className="size-7 rounded-full object-cover" />
                         {lang === 'en' ? link.en : link.zh}

@@ -12,10 +12,10 @@
 3. Hybrid search: each Chinese description with each photo of a dish it describes, the photo's own recipe left out.
    Text only, photo only, and both with more or less weight on the text. Averaged per description first, so a
    dish with many photos doesn't count more.
-4. "What dish is this photo": top-1 accuracy of zero-shot classification over the 58 dish names, the vote of the
+4. "What dish is this photo": top-1 accuracy of zero-shot classification over the 74 dish names, the vote of the
    10 nearest photos, and their average (what the page shows).
 
-Metrics, over the full ranking of 335 recipes: Hit@1 (the first result is relevant), P@5 (share of the top 5
+Metrics, over the full ranking of 447 recipes: Hit@1 (the first result is relevant), P@5 (share of the top 5
 that is relevant), MRR (1 / rank of the first relevant result) and nDCG@10 (binary gains).
 
 Run from the repository root: dataset/.venv/bin/python -m explorer.evaluate
@@ -199,7 +199,7 @@ def main() -> None:
     report.append(table(f"Hybrid search, {len(pairs)} Chinese descriptions, each with the photos of its dish", rows))
 
     # ------------------------------------------------------------------ 4. what dish is this photo
-    report += ["### Photo → dish name (top-1 accuracy over 58 dishes, leave-one-out)", "",
+    report += ["### Photo → dish name (top-1 accuracy over 74 dishes, leave-one-out)", "",
                "| Model | Zero-shot (dish names) | 10 nearest photos | Average (site) |", "| --- | --- | --- | --- |"]
     for model in MODELS:
         vec = engine.vectors[model]

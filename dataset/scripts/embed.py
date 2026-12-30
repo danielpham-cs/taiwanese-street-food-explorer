@@ -6,7 +6,7 @@
 
 Both have the same image encoder size (ViT-B/16, 512-d), so the comparison is about the training data and
 language. Vectors are L2-normalised, so a dot product is the cosine similarity. Writes
-dataset/embeddings/<model>.npz with: ids, image (335×512), text (335×512), dish_ids and dish_text (one vector per
+dataset/embeddings/<model>.npz with: ids, image (447×512), text (447×512), dish_ids and dish_text (one vector per
 dish from its name, for classifying photos).
 
 Also prints a first comparison: for each photo, is its own recipe text the closest (image→text Recall@k), and

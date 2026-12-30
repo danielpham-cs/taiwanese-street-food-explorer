@@ -9,10 +9,10 @@ export function LogoMark({ size = 40 }: { size?: number }) {
 export function Logo() {
   const { t } = useT()
   return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark />
+    <span className="flex items-center gap-2 sm:gap-2.5">
+      <LogoMark size={36} />
       <span className="flex flex-col leading-none">
-        <span className="text-[17px] font-extrabold tracking-tight">{t.brand}</span>
+        <span className="whitespace-nowrap font-display text-[16px] sm:text-[18px]">{t.brand}</span>
         <span className="mt-1 hidden text-[11px] font-medium text-ink-3 sm:block">{t.brandSub}</span>
       </span>
     </span>

@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router'
 import type { DishCard } from '../api'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
+import { Ornament } from './Ornament'
 import { Photo } from './Photo'
 
 export function DishBrowser({ dishes }: { dishes: DishCard[] }) {
@@ -34,7 +35,7 @@ export function DishBrowser({ dishes }: { dishes: DishCard[] }) {
       aria-pressed={category === key}
       className={cn(
         'h-10 shrink-0 rounded-full px-4 text-[14px] font-semibold transition',
-        category === key ? 'bg-ink text-on-ink' : 'bg-card text-ink elev-card hover:bg-fill',
+        category === key ? 'seal' : 'bg-card text-ink elev-card hover:bg-fill',
       )}
     >
       {label}
@@ -47,7 +48,8 @@ export function DishBrowser({ dishes }: { dishes: DishCard[] }) {
       <h2 id="browse-title" className="text-[26px] font-extrabold leading-tight tracking-tight md:text-[32px]">
         {t.home.browseTitle(dishes.length)}
       </h2>
-      <p className="mt-1.5 text-[15px] text-ink-2">{t.home.browseSub}</p>
+      <Ornament className="mt-2.5" />
+      <p className="mt-2 text-[15px] text-ink-2">{t.home.browseSub}</p>
       <div
         role="group"
         aria-label={t.home.browseLabel}
@@ -60,7 +62,8 @@ export function DishBrowser({ dishes }: { dishes: DishCard[] }) {
         {shown.map((dish, i) => (
           <li key={dish.id} className="rise min-w-0" style={{ '--i': Math.min(i, 12) } as CSSProperties}>
             <Link to={`/dish/${dish.id}`} className="group block rounded-tile">
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-tile bg-fill">
+              <span className="block rounded-[calc(var(--radius-tile)+5px)] photo-card transition-shadow duration-300 group-hover:elev-lift">
+              <span className="framed relative block aspect-[4/3] overflow-hidden rounded-tile bg-fill">
                 <Photo
                   src={dish.photo}
                   alt=""
@@ -71,8 +74,9 @@ export function DishBrowser({ dishes }: { dishes: DishCard[] }) {
                   {t.results.recipesN(dish.recipes)}
                 </span>
               </span>
-              <span className="mt-2 line-clamp-2 text-[16px] font-bold leading-tight">{name(dish)}</span>
-              <span className="mt-0.5 block truncate text-[13px] text-ink-2">{other(dish)}</span>
+              </span>
+              <span className="mt-2.5 line-clamp-2 px-0.5 text-[16px] font-bold leading-tight">{name(dish)}</span>
+              <span className="mt-0.5 block truncate px-0.5 text-[13px] text-ink-2">{other(dish)}</span>
             </Link>
           </li>
         ))}

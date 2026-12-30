@@ -213,6 +213,57 @@ ENGLISH.update({
     "桂花醬": "osmanthus jam", "市售酸梅湯": "sour plum drink mix",
 })
 
+# The winter tonic dishes (薑母鴨, 羊肉爐, 麻油雞, 燒酒雞, 藥燉排骨). A bought pack of herbs is a seasoning, like 滷包;
+# the herbs themselves stay main ingredients, as they already were in the other recipes. A recipe's plain 雞肉 is
+# 雞肉塊, so that 雞肉 in a query still means any chicken (the group), not this one ingredient.
+SYNONYMS.update({
+    "雞肉": "雞肉塊",
+    "生鴨肉": "鴨肉", "老薑片": "老薑", "老薑切片": "老薑", "薑母": "老薑", "仿土雞": "土雞", "排骨尾骨肉": "排骨",
+    "去骨羊腩": "羊肉", "帶皮羊肉": "羊肉", "藥包": "中藥材包", "中藥材": "中藥材包", "羊肉爐滷包": "中藥材包",
+    "羊肉爐中藥包": "中藥材包", "藥燉排骨藥包": "中藥材包", "燒酒雞藥材包": "中藥材包", "十全大補藥材": "中藥材包",
+})
+TOOLS.add("膳魔師燜燒鍋")
+SEASONINGS.add("中藥材包")
+ENGLISH.update({
+    "鴨肉": "duck", "黑麻油": "black sesame oil", "老薑": "mature ginger", "鴻禧菇": "brown beech mushrooms",
+    "美白菇": "white beech mushrooms", "蔘鬚": "ginseng rootlets", "中藥材包": "herbal pack", "羊骨高湯": "mutton bone broth",
+    "油豆腐": "fried tofu", "蒜苗": "garlic shoots", "蔬果高湯": "vegetable broth", "香葉": "bay leaves", "草果": "black cardamom",
+    "沙薑": "sand ginger", "甘蔗": "sugarcane", "紅白蘿蔔": "carrot and daikon", "孜然": "cumin", "羅漢果": "monk fruit",
+    "綜合火鍋料": "hot pot balls", "山芹菜": "wild celery", "雞肉塊": "chicken pieces", "土雞": "free-range chicken", "烏骨雞": "silkie chicken",
+    "廣皮": "dried tangerine peel", "黨蔘": "codonopsis root", "膳魔師燜燒鍋": "thermal cooker", "藥膳滷汁": "herbal braising liquid",
+    "黑棗": "black dates",
+})
+
+# Batch 2: eleven night-market dishes (胡椒餅, 小籠包, 地瓜球, 豬血糕, 鹹水雞, 滷味, 油飯, 米苔目, 芋圓, 愛玉, 燒仙草).
+SYNONYMS.update({
+    "檸檸汁": "檸檬汁", "新鮮檸檬汁": "檸檬汁", "檸檸片": "檸檬片", "檸檬角": "檸檬片", "鹹水雞腿": "雞腿肉",
+    "鹽水雞腿": "雞腿肉", "土雞腿": "雞腿肉", "米血糕": "豬血糕", "生芋圓": "芋圓", "小芋圓": "芋圓", "小湯圓": "湯圓",
+    "黑糖糖漿": "黑糖漿", "乾蝦米": "蝦米", "金鉤蝦米": "蝦米", "油蔥": "油蔥酥", "肉臊": "肉燥", "雞肫": "雞胗",
+    "愛玉籽": "愛玉子", "愛玉凍": "愛玉", "米酒頭": "米酒", "粗瘦絞肉": "豬絞肉", "熟瘦肉": "豬肉", "梅花豬肉": "豬肉",
+    "胛心肉塊": "豬肉", "蛋清": "蛋白", "白煮蛋": "水煮蛋", "冷麵皮": "冷水麵皮", "抗凍冷水麵皮": "冷水麵皮",
+    "抗凍麵皮": "冷水麵皮", "冬瓜塊": "冬瓜",
+})
+TOOLS.update({"紗網袋", "鋁箔紙", "剉冰", "小冰塊"})
+SEASONINGS.update({"濃縮滷漿", "素蠔油", "雞湯塊", "高梁酒"})
+ENGLISH.update({
+    "檸檬片": "lemon slices", "雞胗": "chicken gizzards", "湯圓": "glutinous rice balls", "芋圓": "taro balls",
+    "地瓜圓": "sweet potato balls", "黑糖漿": "brown sugar syrup", "地瓜": "sweet potato", "南瓜": "pumpkin",
+    "雞翅": "chicken wings", "海帶": "kelp", "黑木耳": "wood ear mushrooms", "洋菇": "button mushrooms", "牛腱": "beef shank",
+    "豬里肌肉": "pork loin", "母雞": "hen", "放山母雞": "free-range hen", "小番茄": "cherry tomatoes", "豌豆仁": "green peas",
+    "茭白筍": "water bamboo", "韭菜花": "garlic chive flowers", "花豆": "runner beans", "蜜花豆": "candied runner beans",
+    "紫山藥": "purple yam", "冬瓜": "winter melon", "冬瓜茶": "winter melon tea", "仙草茶": "grass jelly tea",
+    "燒仙草液": "grass jelly base", "八寶材料": "eight-treasure toppings", "巧克力米": "chocolate sprinkles",
+    "五香豆干": "five-spice dried tofu", "百頁豆腐": "bai ye tofu", "烤麩": "wheat gluten", "素肉": "mock meat",
+    "素豆雞": "soy chicken", "素鴨": "mock duck", "蔬菜素凍": "vegetable aspic", "皮凍": "pork skin aspic",
+    "蟹黃餡": "crab roe filling", "調味肉餡": "seasoned pork filling", "蛤士蟆": "hasma", "薺菜": "shepherd's purse",
+    "新鮮蘆薈": "aloe vera", "蟹肉棒": "crab sticks", "小草蝦仁": "small shrimp", "乾魷魚": "dried squid",
+    "鹹花生": "salted peanuts", "脆花生": "crunchy peanuts", "花生仁": "shelled peanuts", "豬血糕": "pig blood cake",
+    "豬血": "pig blood", "愛玉": "aiyu jelly", "愛玉子": "aiyu seeds", "發酵麵糰": "leavened dough",
+    "胡椒餅麵糰": "pepper bun dough", "冷水麵皮": "dumpling wrappers", "米苔目": "mi tai mu rice noodles",
+    "白花椰菜": "cauliflower", "綠花椰菜": "broccoli", "鹹水雞": "salty chicken", "濃縮滷漿": "braising concentrate",
+    "素蠔油": "vegetarian oyster sauce", "雞湯塊": "chicken stock cube", "高梁酒": "sorghum liquor",
+})
+
 # Grams of one piece, by the ingredient's name (or a word in it), for 顆, 個, 支…
 PIECE = {
     "雞蛋": 55, "鹹蛋黃": 15, "皮蛋": 60, "滷蛋": 60, "水煮蛋": 55, "鹹蛋": 65, "蛋白": 33,
@@ -220,7 +271,7 @@ PIECE = {
     "小黃瓜": 100, "紅蘿蔔": 150, "白蘿蔔": 600, "高麗菜": 1000, "檸檬": 60, "八角": 1, "紅棗": 4, "栗子": 10,
     "雞腿肉": 200, "雞胸肉": 250, "排骨": 150, "虱目魚肚": 150, "油條": 50, "吐司": 40, "刈包": 50, "香腸": 50,
     "貢丸": 20, "餛飩皮": 6, "水餃皮": 8, "潤餅皮": 15, "春捲皮": 15, "蛋餅皮": 50, "粽葉": 0, "紅茶包": 2,
-    "豆腐": 300, "豆干": 35, "臭豆腐": 60, "竹筍": 300, "鱔魚": 60, "蝦": 20, "中卷": 150, "土魠魚": 150, "芹菜": 40,
+    "豆腐": 300, "豆干": 35, "臭豆腐": 60, "豬血糕": 80, "竹筍": 300, "鱔魚": 60, "蝦": 20, "中卷": 150, "土魠魚": 150, "芹菜": 40,
 }
 WEIGHT = {"公克": 1, "克": 1, "g": 1, "公斤": 1000, "kg": 1, "斤": 600, "兩": 37.5, "錢": 3.75}
 VOLUME = {"cc": 1, "c.c.": 1, "c.c": 1, "ml": 1, "毫升": 1, "大匙": 15, "小匙": 5, "茶匙": 5, "匙": 15, "杯": 240, "碗": 250}
