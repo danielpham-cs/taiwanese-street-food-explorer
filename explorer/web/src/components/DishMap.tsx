@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
+import { Ornament } from './Ornament'
 
 const CITIES = ['tainan', 'taipei', 'taichung', 'kaohsiung'] as const
 type City = (typeof CITIES)[number]
@@ -28,7 +29,8 @@ export function DishMap({ zh }: { zh: string }) {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="map-title" className="text-[24px] font-extrabold leading-tight tracking-tight md:text-[28px]">{t.map.title}</h2>
-          <p className="mt-1 text-[14px] text-ink-2">{t.map.sub}</p>
+          <Ornament className="mt-2" />
+          <p className="mt-1.5 text-[14px] text-ink-2">{t.map.sub}</p>
         </div>
         <a
           href={open(zh)}
@@ -50,7 +52,7 @@ export function DishMap({ zh }: { zh: string }) {
             aria-pressed={city === value}
             className={cn(
               'h-9 rounded-full px-4 text-[13px] font-semibold transition',
-              city === value ? 'bg-ink text-on-ink' : 'bg-card text-ink-2 ring-1 ring-line hover:text-ink',
+              city === value ? 'seal' : 'bg-card text-ink-2 ring-1 ring-ink/45 hover:text-ink',
             )}
           >
             {t.map.cities[value]}

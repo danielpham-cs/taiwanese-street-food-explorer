@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter'
+import '@fontsource/noto-serif-tc/700.css'
 import './styles.css'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -12,6 +13,8 @@ import { DishPage } from './pages/Dish'
 import { EvalPage } from './pages/Eval'
 import { FridgePage } from './pages/Fridge'
 import { HomePage } from './pages/Home'
+import { MePage } from './pages/Me'
+import { PassportPage } from './pages/Passport'
 import { SearchPage } from './pages/Search'
 import { SpacePage } from './pages/Space'
 import { NotFoundPage } from './pages/NotFound'
@@ -32,6 +35,8 @@ const router = createBrowserRouter([
       { path: 'search', element: <SearchPage /> },
       { path: 'dish/:id', element: <DishPage /> },
       { path: 'fridge', element: <FridgePage /> },
+      { path: 'me', element: <MePage /> },
+      { path: 'passport', element: <PassportPage /> },
       { path: 'eval', element: <EvalPage /> },
       { path: 'space', element: <SpacePage /> },
       // dev only: a page that throws, to check the error page

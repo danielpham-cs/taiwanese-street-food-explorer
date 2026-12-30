@@ -2,7 +2,7 @@
 
 Every message is first run through the site's search (engine.search, the same as the search page). The dishes it
 finds, with their numbers and why they were found, go to Claude with the question, and Claude answers from them. A
-catalog of the 58 dishes is the system prompt, cached. Claude gets no tools: the site decides what to look up, so
+catalog of the 74 dishes is the system prompt, cached. Claude gets no tools: the site decides what to look up, so
 an answer is one request and stays inside the collection. On a dish page the page also sends the dish and recipe
 being read, so "這道要怎麼做？" can be answered.
 
@@ -25,7 +25,7 @@ MAX_TURN = 2000          # characters kept of each earlier message
 RESULTS = 6              # dishes from the search given to Claude
 
 INSTRUCTIONS = """You are the chat helper on 台灣小吃探索 (Taiwanese Street Food Explorer), a university course project: \
-335 home recipes for 58 Taiwanese street foods and drinks, taken from the recipe site 楊桃美食網 (YTower), with \
+447 home recipes for 74 Taiwanese street foods, desserts, drinks and winter tonic dishes, taken from the recipe site 楊桃美食網 (YTower), with \
 nutrition estimated from Taiwan's TFDA food composition database and taste notes quoted from Taiwan's Tourism \
 Administration and Chinese Wikipedia.
 
@@ -46,6 +46,15 @@ Catalog: one line per dish. id | Chinese | English | category | kcal per serving
 vegetarian recipes (of all)"""
 
 
+# 衛福部's labels for food sold as vegetarian (see DIETS in engine.py)
+DIET_LABEL = {"vegan": "全素 (vegan, no 五辛)", "egg": "蛋素 (eggs, no 五辛)", "dairy": "奶素 (dairy, no 五辛)",
+              "vegetarian": "奶蛋素 (eggs and dairy, no 五辛)", "pungent": "五辛素 (meatless, with 五辛)"}
+CAUTION = {"creamer": "creamer often has casein, from milk", "turnip_cake": "bought turnip cake often has dried shrimp or pork",
+           "lard": "often made with lard", "gelatin": "may be gelatin", "garlic_sauce": "often has garlic",
+           "rennet": "may be made with animal rennet", "brine": "the brine may have shrimp or meat",
+           "alcohol": "alcohol, which strict Buddhist vegetarians leave out"}
+
+
 def sse(event: dict) -> str:
     return f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 
@@ -62,7 +71,7 @@ class Chat:
         return self._client
 
     def catalog(self) -> str:
-        """The 58 dishes, the same every time (so the system prompt caches)."""
+        """The 74 dishes, the same every time (so the system prompt caches)."""
         engine, lines = self.engine, []
         for dish_id, members in engine.dish_members.items():
             dish = engine.dishes[dish_id]
@@ -97,7 +106,8 @@ class Chat:
                 "dish": result["dish"], "zh": result["dish_zh"], "en": result["dish_en"], "best recipe": result["title"],
                 "minutes": result["minutes"], "servings": result["servings"],
                 "per serving": {k: serving[k] for k in ("kcal", "protein", "fat", "carbs") if k in serving},
-                "vegetarian": result["diet"] or "no", "has 五辛": result["pungent"],
+                "vegetarian": DIET_LABEL.get(result["diet"], "no"), "has 五辛": result["pungent"],
+                "check": [f'{c["name"]["zh"]}: {CAUTION[c["why"]]}' for c in result["caution"]],
                 "main ingredients": [name["zh"] for name in result["main_ingredients"]], "why found": why,
             })
             links.append({"dish": result["dish"], "recipe": result["id"], "zh": result["dish_zh"], "en": result["dish_en"],

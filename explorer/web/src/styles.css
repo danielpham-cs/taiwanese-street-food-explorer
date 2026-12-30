@@ -2,25 +2,27 @@
 
 /* Design tokens. Light by default; dark when <html data-theme="dark">, which index.html sets from the
    visitor's choice, or from the system setting until they choose. Paper is always light (see @media print).
-   Clean and photo-led: grey canvas, white cards with large radii, near-black ink, one warm accent. */
+   After the logo, an engraving on old paper: a paper-coloured canvas with a faint grain, cream cards, sepia ink,
+   headings in a Ming (serif) face, and one seal-red accent. Night mode is a night market: warm dark browns. */
 @theme {
   --font-sans: "Inter Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", system-ui, sans-serif;
+  --font-display: "Noto Serif TC", "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif;
 
-  --color-canvas: #f4f4f5;
-  --color-card: #ffffff;
-  --color-ink: #111113;
-  --color-ink-2: #6b6b70;
-  --color-ink-3: #a1a1a6;
-  --color-line: #e6e6e9;
-  --color-fill: #ededef;
-  --color-fill-2: #e2e2e5;
-  --color-on-ink: #ffffff;
-  --color-accent: #f2552c; /* tomato: fills, icons, large bold text */
-  --color-accent-ink: #c2401c; /* tomato for small text on light surfaces (AA) */
-  --color-accent-soft: #fdebe4;
+  --color-canvas: #f5eedf;
+  --color-card: #fffaf1;
+  --color-ink: #3a2a20;
+  --color-ink-2: #6f5a49;
+  --color-ink-3: #a08b76;
+  --color-line: #dccbb0;
+  --color-fill: #efe5d2;
+  --color-fill-2: #e5d7bf;
+  --color-on-ink: #fbf5ea;
+  --color-accent: #c0462b; /* seal red: fills, icons, large bold text */
+  --color-accent-ink: #a13a22; /* seal red for small text on light surfaces (AA) */
+  --color-accent-soft: #f6e2d6;
 
   /* the three nutrients that give calories; checked for colour blindness in both modes */
-  --color-protein: #f2552c;
+  --color-protein: #c0462b;
   --color-fat: #2a78d6;
   --color-carbs: #eda100;
 
@@ -36,35 +38,47 @@
 }
 
 :root {
-  --elev-card: 0 1px 2px rgb(17 17 19 / 0.04), 0 6px 24px rgb(17 17 19 / 0.05);
-  --elev-lift: 0 2px 6px rgb(17 17 19 / 0.06), 0 18px 44px rgb(17 17 19 / 0.11);
-  --elev-bar: 0 1px 2px rgb(17 17 19 / 0.05), 0 12px 36px rgb(17 17 19 / 0.09);
+  /* Line art: a card is drawn, not lit. An ink line round it, and for depth a flat offset shadow, as a print
+     would have, instead of a soft blur. */
+  --line-ink: rgb(58 42 32 / 0.62);
+  --elev-card: 0 0 0 1px var(--line-ink), 3px 3px 0 0 rgb(58 42 32 / 0.13);
+  --elev-lift: 0 0 0 1.5px rgb(58 42 32 / 0.8), 5px 5px 0 0 rgb(58 42 32 / 0.16);
+  --elev-bar: 0 0 0 1px var(--line-ink), 3px 3px 0 0 rgb(58 42 32 / 0.15);
+  /* stippling on the paper: scattered ink dots, as in the logo's shading */
+  --stipple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%233a2a20'%3E%3Ccircle cx='45.3' cy='21.1' r='0.55' fill-opacity='0.11'/%3E%3Ccircle cx='75.0' cy='51.2' r='0.55' fill-opacity='0.21'/%3E%3Ccircle cx='30.1' cy='12.0' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='12.7' cy='59.4' r='0.55' fill-opacity='0.21'/%3E%3Ccircle cx='88.3' cy='81.6' r='0.55' fill-opacity='0.17'/%3E%3Ccircle cx='55.5' cy='136.7' r='0.55' fill-opacity='0.17'/%3E%3Ccircle cx='18.6' cy='58.7' r='0.55' fill-opacity='0.17'/%3E%3Ccircle cx='78.4' cy='95.5' r='0.55' fill-opacity='0.17'/%3E%3Ccircle cx='89.4' cy='52.1' r='0.55' fill-opacity='0.17'/%3E%3Ccircle cx='86.7' cy='69.5' r='1.0' fill-opacity='0.19'/%3E%3Ccircle cx='65.2' cy='129.3' r='0.85' fill-opacity='0.14'/%3E%3Ccircle cx='111.2' cy='97.9' r='0.7' fill-opacity='0.11'/%3E%3Ccircle cx='42.0' cy='69.3' r='0.85' fill-opacity='0.19'/%3E%3Ccircle cx='40.3' cy='137.2' r='0.55' fill-opacity='0.16'/%3E%3Ccircle cx='23.1' cy='47.9' r='1.0' fill-opacity='0.15'/%3E%3Ccircle cx='134.7' cy='10.9' r='0.85' fill-opacity='0.14'/%3E%3Ccircle cx='49.0' cy='69.5' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='13.1' cy='37.8' r='0.55' fill-opacity='0.11'/%3E%3Ccircle cx='98.2' cy='90.6' r='1.0' fill-opacity='0.13'/%3E%3Ccircle cx='54.0' cy='93.6' r='0.55' fill-opacity='0.21'/%3E%3Ccircle cx='49.8' cy='85.5' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='107.6' cy='18.1' r='0.7' fill-opacity='0.15'/%3E%3Ccircle cx='128.4' cy='69.5' r='0.7' fill-opacity='0.15'/%3E%3Ccircle cx='76.9' cy='123.7' r='1.0' fill-opacity='0.20'/%3E%3Ccircle cx='39.0' cy='58.1' r='0.85' fill-opacity='0.18'/%3E%3Ccircle cx='53.3' cy='32.3' r='0.55' fill-opacity='0.12'/%3E%3Ccircle cx='32.5' cy='32.7' r='1.0' fill-opacity='0.20'/%3E%3Ccircle cx='25.5' cy='39.5' r='0.7' fill-opacity='0.15'/%3E%3Ccircle cx='51.7' cy='79.3' r='0.7' fill-opacity='0.18'/%3E%3Ccircle cx='72.2' cy='86.5' r='0.55' fill-opacity='0.15'/%3E%3Ccircle cx='121.9' cy='133.3' r='1.0' fill-opacity='0.15'/%3E%3Ccircle cx='55.2' cy='67.4' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='9.4' cy='29.2' r='0.7' fill-opacity='0.11'/%3E%3Ccircle cx='84.1' cy='14.3' r='0.7' fill-opacity='0.16'/%3E%3Ccircle cx='132.9' cy='85.9' r='0.55' fill-opacity='0.20'/%3E%3Ccircle cx='86.0' cy='20.8' r='0.85' fill-opacity='0.21'/%3E%3Ccircle cx='84.3' cy='66.4' r='0.55' fill-opacity='0.20'/%3E%3Ccircle cx='139.0' cy='65.2' r='1.0' fill-opacity='0.14'/%3E%3Ccircle cx='20.2' cy='105.0' r='0.85' fill-opacity='0.16'/%3E%3Ccircle cx='96.9' cy='72.3' r='0.7' fill-opacity='0.21'/%3E%3Ccircle cx='74.0' cy='20.5' r='0.55' fill-opacity='0.19'/%3E%3Ccircle cx='41.7' cy='90.0' r='0.55' fill-opacity='0.18'/%3E%3Ccircle cx='36.6' cy='51.3' r='0.7' fill-opacity='0.14'/%3E%3Ccircle cx='31.2' cy='75.8' r='0.85' fill-opacity='0.18'/%3E%3Ccircle cx='85.9' cy='110.4' r='0.7' fill-opacity='0.20'/%3E%3Ccircle cx='114.6' cy='103.6' r='0.7' fill-opacity='0.12'/%3E%3Ccircle cx='69.0' cy='102.3' r='0.55' fill-opacity='0.19'/%3E%3Ccircle cx='66.1' cy='27.1' r='0.85' fill-opacity='0.15'/%3E%3Ccircle cx='131.2' cy='138.3' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='14.3' cy='65.8' r='0.85' fill-opacity='0.12'/%3E%3Ccircle cx='87.4' cy='126.0' r='0.55' fill-opacity='0.16'/%3E%3Ccircle cx='91.4' cy='112.0' r='0.55' fill-opacity='0.20'/%3E%3Ccircle cx='16.8' cy='54.4' r='0.7' fill-opacity='0.16'/%3E%3Ccircle cx='25.0' cy='110.5' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='132.5' cy='101.1' r='1.0' fill-opacity='0.15'/%3E%3Ccircle cx='132.6' cy='101.5' r='0.7' fill-opacity='0.22'/%3E%3Ccircle cx='3.9' cy='82.7' r='1.0' fill-opacity='0.20'/%3E%3Ccircle cx='20.5' cy='115.7' r='1.0' fill-opacity='0.18'/%3E%3Ccircle cx='49.1' cy='76.8' r='0.7' fill-opacity='0.10'/%3E%3Ccircle cx='111.9' cy='101.7' r='0.55' fill-opacity='0.16'/%3E%3Ccircle cx='130.7' cy='60.7' r='0.7' fill-opacity='0.20'/%3E%3Ccircle cx='29.5' cy='35.3' r='0.85' fill-opacity='0.16'/%3E%3Ccircle cx='106.9' cy='45.6' r='1.0' fill-opacity='0.20'/%3E%3Ccircle cx='8.5' cy='103.6' r='1.0' fill-opacity='0.18'/%3E%3Ccircle cx='114.1' cy='72.3' r='0.7' fill-opacity='0.16'/%3E%3Ccircle cx='73.3' cy='2.6' r='1.0' fill-opacity='0.19'/%3E%3Ccircle cx='85.2' cy='108.6' r='0.7' fill-opacity='0.12'/%3E%3Ccircle cx='66.3' cy='101.5' r='0.55' fill-opacity='0.14'/%3E%3Ccircle cx='72.6' cy='77.8' r='0.55' fill-opacity='0.21'/%3E%3Ccircle cx='8.0' cy='26.8' r='0.55' fill-opacity='0.19'/%3E%3C/g%3E%3C/svg%3E");
+  /* the paper's grain: sepia noise, a few per cent strong */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .12 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* worn ink for stamps: opaque, with a few faded specks */
+  --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 3.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --color-canvas: #0b0b0c;
-    --color-card: #19191b;
-    --color-ink: #f4f4f6;
-    --color-ink-2: #a1a1a7;
-    --color-ink-3: #6c6c72;
-    --color-line: #2a2a2d;
-    --color-fill: #26262a;
-    --color-fill-2: #313136;
-    --color-on-ink: #111113;
-    --color-accent: #ff6a3d;
-    --color-accent-ink: #ff8a63;
-    --color-accent-soft: #3a1e15;
-    --color-protein: #d43b28;
+    --color-canvas: #16110c;
+    --color-card: #221b15;
+    --color-ink: #f2e8d6;
+    --color-ink-2: #baa992;
+    --color-ink-3: #7e6e5c;
+    --color-line: #4a3c2f;
+    --color-fill: #2e251d;
+    --color-fill-2: #3b3026;
+    --color-on-ink: #1c150f;
+    --color-accent: #e2694a;
+    --color-accent-ink: #f08b6d;
+    --color-accent-soft: #3d2219;
+    --color-protein: #d4573a;
     --color-fat: #3987e5;
     --color-carbs: #c79500;
     --color-series-1: #338ced;
     --color-series-2: #e76624;
-    --elev-card: 0 0 0 1px rgb(255 255 255 / 0.04), 0 1px 2px rgb(0 0 0 / 0.5);
-    --elev-lift: 0 0 0 1px rgb(255 255 255 / 0.06), 0 18px 44px rgb(0 0 0 / 0.55);
-    --elev-bar: 0 0 0 1px rgb(255 255 255 / 0.06), 0 12px 36px rgb(0 0 0 / 0.5);
+    --line-ink: rgb(242 232 214 / 0.3);
+    --elev-card: 0 0 0 1px var(--line-ink), 3px 3px 0 0 rgb(0 0 0 / 0.45);
+    --elev-lift: 0 0 0 1.5px rgb(242 232 214 / 0.5), 5px 5px 0 0 rgb(0 0 0 / 0.5);
+    --elev-bar: 0 0 0 1px var(--line-ink), 3px 3px 0 0 rgb(0 0 0 / 0.5);
+    --stipple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%23f2e8d6'%3E%3Ccircle cx='71.1' cy='78.6' r='0.55' fill-opacity='0.08'/%3E%3Ccircle cx='85.8' cy='70.8' r='0.7' fill-opacity='0.10'/%3E%3Ccircle cx='63.3' cy='74.7' r='1.0' fill-opacity='0.09'/%3E%3Ccircle cx='34.7' cy='73.2' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='125.0' cy='28.4' r='1.0' fill-opacity='0.06'/%3E%3Ccircle cx='17.0' cy='61.9' r='0.55' fill-opacity='0.10'/%3E%3Ccircle cx='60.0' cy='29.8' r='0.85' fill-opacity='0.10'/%3E%3Ccircle cx='125.6' cy='21.6' r='0.85' fill-opacity='0.06'/%3E%3Ccircle cx='123.6' cy='135.5' r='0.7' fill-opacity='0.10'/%3E%3Ccircle cx='13.2' cy='123.9' r='0.7' fill-opacity='0.12'/%3E%3Ccircle cx='116.5' cy='22.6' r='1.0' fill-opacity='0.12'/%3E%3Ccircle cx='56.5' cy='59.0' r='0.85' fill-opacity='0.07'/%3E%3Ccircle cx='101.1' cy='2.7' r='1.0' fill-opacity='0.08'/%3E%3Ccircle cx='2.5' cy='46.4' r='0.85' fill-opacity='0.09'/%3E%3Ccircle cx='9.0' cy='137.9' r='0.7' fill-opacity='0.12'/%3E%3Ccircle cx='14.7' cy='37.2' r='0.55' fill-opacity='0.11'/%3E%3Ccircle cx='25.4' cy='105.8' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='94.6' cy='132.4' r='1.0' fill-opacity='0.06'/%3E%3Ccircle cx='128.7' cy='79.9' r='0.85' fill-opacity='0.06'/%3E%3Ccircle cx='8.1' cy='96.3' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='37.6' cy='2.4' r='0.55' fill-opacity='0.11'/%3E%3Ccircle cx='11.7' cy='119.9' r='0.55' fill-opacity='0.07'/%3E%3Ccircle cx='17.0' cy='1.6' r='1.0' fill-opacity='0.11'/%3E%3Ccircle cx='37.5' cy='18.1' r='0.7' fill-opacity='0.12'/%3E%3Ccircle cx='135.7' cy='36.7' r='0.7' fill-opacity='0.06'/%3E%3Ccircle cx='43.7' cy='42.7' r='0.7' fill-opacity='0.07'/%3E%3Ccircle cx='70.0' cy='24.9' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='139.2' cy='5.2' r='0.55' fill-opacity='0.10'/%3E%3Ccircle cx='77.1' cy='26.5' r='1.0' fill-opacity='0.07'/%3E%3Ccircle cx='62.6' cy='92.2' r='1.0' fill-opacity='0.10'/%3E%3Ccircle cx='76.4' cy='124.4' r='0.85' fill-opacity='0.10'/%3E%3Ccircle cx='137.5' cy='48.0' r='0.7' fill-opacity='0.08'/%3E%3Ccircle cx='48.7' cy='7.6' r='0.7' fill-opacity='0.05'/%3E%3Ccircle cx='87.6' cy='123.2' r='1.0' fill-opacity='0.06'/%3E%3Ccircle cx='11.8' cy='117.8' r='0.85' fill-opacity='0.09'/%3E%3Ccircle cx='97.0' cy='6.3' r='0.7' fill-opacity='0.06'/%3E%3Ccircle cx='62.4' cy='36.9' r='0.85' fill-opacity='0.12'/%3E%3Ccircle cx='76.6' cy='34.2' r='0.85' fill-opacity='0.07'/%3E%3Ccircle cx='25.6' cy='46.9' r='0.55' fill-opacity='0.08'/%3E%3Ccircle cx='70.4' cy='28.1' r='0.55' fill-opacity='0.06'/%3E%3Ccircle cx='114.4' cy='20.1' r='0.55' fill-opacity='0.08'/%3E%3Ccircle cx='42.0' cy='88.2' r='0.55' fill-opacity='0.09'/%3E%3Ccircle cx='74.1' cy='105.1' r='1.0' fill-opacity='0.10'/%3E%3Ccircle cx='100.9' cy='69.2' r='0.85' fill-opacity='0.10'/%3E%3Ccircle cx='90.1' cy='6.1' r='1.0' fill-opacity='0.10'/%3E%3Ccircle cx='113.7' cy='19.5' r='0.55' fill-opacity='0.11'/%3E%3Ccircle cx='81.8' cy='125.0' r='0.7' fill-opacity='0.06'/%3E%3Ccircle cx='5.9' cy='89.2' r='0.55' fill-opacity='0.08'/%3E%3Ccircle cx='63.2' cy='7.1' r='0.55' fill-opacity='0.09'/%3E%3Ccircle cx='95.3' cy='68.5' r='0.55' fill-opacity='0.08'/%3E%3Ccircle cx='9.8' cy='130.6' r='0.55' fill-opacity='0.10'/%3E%3Ccircle cx='9.2' cy='103.2' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='118.5' cy='32.9' r='0.7' fill-opacity='0.07'/%3E%3Ccircle cx='91.0' cy='64.4' r='1.0' fill-opacity='0.06'/%3E%3Ccircle cx='127.5' cy='40.2' r='0.55' fill-opacity='0.09'/%3E%3Ccircle cx='90.0' cy='10.8' r='0.7' fill-opacity='0.07'/%3E%3Ccircle cx='91.2' cy='97.0' r='0.7' fill-opacity='0.05'/%3E%3Ccircle cx='8.5' cy='37.6' r='0.55' fill-opacity='0.10'/%3E%3Ccircle cx='94.6' cy='40.7' r='0.85' fill-opacity='0.08'/%3E%3Ccircle cx='65.3' cy='16.6' r='0.7' fill-opacity='0.07'/%3E%3Ccircle cx='12.0' cy='66.2' r='0.85' fill-opacity='0.08'/%3E%3Ccircle cx='114.8' cy='135.5' r='1.0' fill-opacity='0.12'/%3E%3Ccircle cx='54.2' cy='128.3' r='0.7' fill-opacity='0.06'/%3E%3Ccircle cx='12.6' cy='104.6' r='0.85' fill-opacity='0.12'/%3E%3Ccircle cx='18.6' cy='114.8' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='98.5' cy='32.4' r='1.0' fill-opacity='0.08'/%3E%3Ccircle cx='22.3' cy='133.0' r='1.0' fill-opacity='0.08'/%3E%3Ccircle cx='101.8' cy='58.3' r='1.0' fill-opacity='0.07'/%3E%3Ccircle cx='117.6' cy='0.2' r='0.85' fill-opacity='0.11'/%3E%3Ccircle cx='16.8' cy='129.7' r='0.55' fill-opacity='0.11'/%3E%3C/g%3E%3C/svg%3E");
+    --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .91 0 0 0 0 .84 .05 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -80,6 +94,8 @@
     --elev-card: none;
     --elev-lift: none;
     --elev-bar: none;
+    --paper: none;
+    --stipple: none;
   }
 }
 
@@ -101,6 +117,72 @@
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
+/* a row of dots, like the ones round the logo's frame: between a card's heading and what it holds */
+@utility rule-dots {
+  height: 6px;
+  background: radial-gradient(circle, var(--color-ink-3) 1.1px, transparent 1.5px) 0 50% / 10px 6px repeat-x;
+  opacity: 0.7;
+  @media print {
+    display: none;
+  }
+}
+/* A photo printed on card: a cream border round it, like a print pasted in an album. The photo inside takes
+   a corner radius 5px smaller than the card's. */
+@utility photo-card {
+  background-color: var(--color-card);
+  padding: 5px;
+  box-shadow: var(--elev-card);
+}
+/* Hatching: fine diagonal ink lines, the engraver's shading, for drawn surfaces (empty states, art, a meter's
+   unfilled part). */
+@utility hatch {
+  background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-ink) 22%, transparent) 0 1px, transparent 1px 6px);
+}
+@utility hatch-accent {
+  background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-accent) 55%, transparent) 0 1.2px, transparent 1.2px 5px);
+}
+/* an outline drawn in ink, for buttons and chips that are not filled */
+@utility line-ink {
+  box-shadow: inset 0 0 0 1px var(--line-ink);
+}
+/* a hairline of ink just inside a photo's edge, drawn over the photo */
+@utility framed {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px var(--line-ink);
+  }
+}
+/* A seal-red stamp, pressed a little crooked, its ink worn in places (the --worn mask). */
+@utility stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.36em 0.65em 0.3em;
+  border: 1.5px solid currentColor;
+  border-radius: 5px;
+  color: var(--color-accent-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  rotate: -2.5deg;
+  -webkit-mask-image: var(--worn);
+  mask-image: var(--worn);
+  -webkit-mask-size: 90px 90px;
+  mask-size: 90px 90px;
+}
+/* an active filter or choice: seal red, as if stamped, without the tilt */
+@utility seal {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-accent) 75%, transparent);
+}
 
 @layer base {
   html {
@@ -109,6 +191,7 @@
   }
   body {
     @apply bg-canvas font-sans text-ink antialiased;
+    background-image: var(--stipple), var(--paper);
     text-rendering: optimizeLegibility;
   }
   :focus-visible {
@@ -121,6 +204,16 @@
   button {
     cursor: pointer;
   }
+}
+
+/* Headings are set in the Ming face, at the one weight that is loaded (main.tsx), whatever weight class they
+   carry; a heading that should stay in the sans face says font-sans. Outside the layers, so it wins over them. */
+h1:not(.font-sans),
+h2:not(.font-sans),
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 /* Popovers (Radix sets data-state) */
@@ -171,6 +264,52 @@ html.still *::after {
   background: linear-gradient(90deg, var(--color-fill) 0%, var(--color-fill-2) 50%, var(--color-fill) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
+}
+
+/* The fortune tube rocks while it is shaken; the stick that comes out slides up. */
+@keyframes shake {
+  0%, 100% { rotate: 0deg; }
+  15% { rotate: -9deg; translate: -3px 0; }
+  30% { rotate: 8deg; translate: 3px -2px; }
+  45% { rotate: -7deg; translate: -2px 0; }
+  60% { rotate: 6deg; translate: 2px -1px; }
+  75% { rotate: -4deg; }
+}
+.shake {
+  animation: shake 0.65s ease-in-out 2;
+  transform-origin: 50% 90%;
+}
+@keyframes stick-out {
+  from { translate: 0 40px; opacity: 0; }
+}
+.stick-out {
+  animation: stick-out 0.6s var(--ease-soft) both;
+}
+/* a passport seal: pressed crooked (--tilt, from the dish's name), the ink worn in places, and stamped in */
+@keyframes stamp-in {
+  from { scale: 1.6; opacity: 0; }
+}
+.seal-mark {
+  rotate: var(--tilt, -6deg);
+  -webkit-mask-image: var(--worn);
+  mask-image: var(--worn);
+  -webkit-mask-size: 90px 90px;
+  mask-size: 90px 90px;
+  animation: stamp-in 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes toast-in {
+  from { translate: 0 12px; opacity: 0; }
+}
+.toast {
+  animation: toast-in 0.3s var(--ease-soft);
+}
+/* the dialog (Sheet.tsx) and what is behind it */
+.sheet::backdrop {
+  background: rgb(28 21 15 / 0.45);
+  backdrop-filter: blur(2px);
+}
+.sheet[open] {
+  animation: rise 0.35s var(--ease-soft);
 }
 
 /* Phones: the floating buttons slide down out of the way while the page scrolls down, and come back when it

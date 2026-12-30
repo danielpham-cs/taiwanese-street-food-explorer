@@ -1,17 +1,17 @@
 {
-  "about": "Queries that ask for a taste or texture, for the taste tags (dataset/taste.json). The relevant dishes were written from common knowledge of the dishes, not from the tags, so they include dishes no source describes that way (蝦捲 and 蔥油餅 are crispy too): those show what the tags miss.",
+  "about": "Queries that ask for a taste or texture, for the taste tags (dataset/taste.json). The relevant dishes were written from common knowledge of the dishes, not from the tags, so they include dishes no source describes that way (蝦捲 and 蔥油餅 are crispy too): those show what the tags miss. The eleven night-market dishes added later were put in the same way, for every query, by what the dish is like (地瓜球 is fried and crisp, 檸檬愛玉 is sweet, sour and cold).",
   "queries": [
-    {"q": "酥脆的炸物", "dishes": ["popcorn-chicken", "fried-chicken-cutlet", "shrimp-rolls", "stinky-tofu"], "lang": "zh"},
+    {"q": "酥脆的炸物", "dishes": ["popcorn-chicken", "fried-chicken-cutlet", "shrimp-rolls", "stinky-tofu", "sweet-potato-balls"], "lang": "zh"},
     {"q": "酥脆的早餐", "dishes": ["shaobing-youtiao", "scallion-pancake"], "lang": "zh"},
-    {"q": "甜的飲料", "dishes": ["bubble-milk-tea", "winter-melon-tea", "papaya-milk", "sour-plum-drink", "grass-jelly-tea", "soy-milk"], "lang": "zh"},
-    {"q": "冰涼消暑的甜湯", "dishes": ["mung-bean-soup", "douhua"], "lang": "zh"},
-    {"q": "酸酸甜甜的", "dishes": ["sour-plum-drink", "eel-noodles"], "lang": "zh"},
-    {"q": "Q彈有嚼勁的", "dishes": ["bubble-milk-tea", "ba-wan-steamed", "ba-wan-fried"], "lang": "zh"},
+    {"q": "甜的飲料", "dishes": ["bubble-milk-tea", "winter-melon-tea", "papaya-milk", "sour-plum-drink", "grass-jelly-tea", "soy-milk", "aiyu-jelly"], "lang": "zh"},
+    {"q": "冰涼消暑的甜湯", "dishes": ["mung-bean-soup", "douhua", "aiyu-jelly", "taro-balls"], "lang": "zh"},
+    {"q": "酸酸甜甜的", "dishes": ["sour-plum-drink", "eel-noodles", "aiyu-jelly"], "lang": "zh"},
+    {"q": "Q彈有嚼勁的", "dishes": ["bubble-milk-tea", "ba-wan-steamed", "ba-wan-fried", "taro-balls", "pig-blood-cake", "sweet-potato-balls"], "lang": "zh"},
     {"q": "軟嫩的豆製品", "dishes": ["douhua", "century-egg-tofu"], "lang": "zh"},
     {"q": "辣的湯麵", "dishes": ["beef-noodle-soup"], "lang": "zh"},
     {"q": "鹹的粥", "dishes": ["savory-congee", "milkfish-belly-congee"], "lang": "zh"},
     {"q": "濃稠的羹湯", "dishes": ["mackerel-thick-soup", "pork-thick-soup", "oyster-vermicelli"], "lang": "zh"},
-    {"q": "something crispy", "dishes": ["popcorn-chicken", "fried-chicken-cutlet", "shrimp-rolls", "stinky-tofu", "scallion-pancake", "shaobing-youtiao", "potstickers"], "lang": "en"},
-    {"q": "a sweet cold drink", "dishes": ["winter-melon-tea", "bubble-milk-tea", "papaya-milk", "sour-plum-drink", "grass-jelly-tea"], "lang": "en"}
+    {"q": "something crispy", "dishes": ["popcorn-chicken", "fried-chicken-cutlet", "shrimp-rolls", "stinky-tofu", "scallion-pancake", "shaobing-youtiao", "potstickers", "sweet-potato-balls", "pepper-bun"], "lang": "en"},
+    {"q": "a sweet cold drink", "dishes": ["winter-melon-tea", "bubble-milk-tea", "papaya-milk", "sour-plum-drink", "grass-jelly-tea", "aiyu-jelly"], "lang": "en"}
   ]
 }

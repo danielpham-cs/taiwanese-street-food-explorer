@@ -29,11 +29,13 @@ export function PhotoAnswer({ guesses, photo, food }: { guesses: Guess[]; photo?
       className="rise flex items-center gap-4 rounded-card bg-card p-3 pr-4 elev-card md:gap-6 md:p-4 md:pr-6"
     >
       {photo && (
-        <img src={photo} alt="" className="size-24 shrink-0 rounded-tile object-cover md:size-32" />
+        <span className="framed size-24 shrink-0 overflow-hidden rounded-tile md:size-32">
+          <img src={photo} alt="" className="size-full object-cover" />
+        </span>
       )}
       <div className="min-w-0 flex-1">
-        <p className="text-[13px] font-semibold text-ink-2">{t.photo.looksLike}</p>
-        <h2 className="mt-0.5 truncate text-[26px] font-extrabold leading-tight tracking-tight md:text-[34px]">{name(top)}</h2>
+        <p><span className="stamp text-[13px]">{t.photo.looksLike}</span></p>
+        <h2 className="mt-2 truncate text-[26px] font-extrabold leading-tight tracking-tight md:text-[34px]">{name(top)}</h2>
         <p className="truncate text-[14px] text-ink-2">{other(top)}</p>
         <div className="mt-3 flex items-center gap-2.5">
           <span className="text-[12px] font-semibold text-ink-2">{t.photo.confidence}</span>

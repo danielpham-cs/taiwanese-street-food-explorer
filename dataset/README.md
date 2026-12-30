@@ -1,16 +1,16 @@
 # Taiwanese street food recipe dataset
 
-Part 1 of the final project (Recipe Dataset Construction): public recipes for 58 everyday Taiwanese dishes and
-drinks (Tainan's first), each with its photo, ingredients and steps, linked to the dish's TFDA nutrition, and what
+Part 1 of the final project (Recipe Dataset Construction): public recipes for 74 everyday Taiwanese dishes,
+desserts, drinks and winter tonic dishes (Tainan's first), each with its photo, ingredients and steps, linked to the dish's TFDA nutrition, and what
 published sources say about each dish's taste and texture.
 
 ## Numbers
 
 | | |
 | --- | --- |
-| Dishes | 58 (all covered), 8 of them drinks |
-| Recipes | 335, one photo each |
-| Recipes per dish | 1–8, median 6.5 |
+| Dishes | 74 (all covered), 8 of them drinks, 5 winter tonic dishes and 4 desserts |
+| Recipes | 447, one photo each |
+| Recipes per dish | 1–8, median 7.5 |
 | Ingredients per recipe | 1–25, median 9 |
 | Steps per recipe | 1–9, median 4 |
 
@@ -36,6 +36,22 @@ Run `python3 dataset/scripts/stats.py` for the current numbers.
   [Taipei Times, "Cool off with some summer drinks" (2001)](https://www.taipeitimes.com/News/feat/archives/2001/08/02/96817).
   Left out: 楊桃湯 (2 recipes), 甘蔗汁, 擂茶 and 苦茶 (no recipes), 青草茶, 杏仁茶 and 米漿 (no source calls them a
   drink), 愛玉 and 燒仙草 (觀光署 calls them desserts).
+- **Winter tonic dishes (冬令進補):** five dishes that a published source names as eaten in Taiwan in winter or as a
+  tonic, with enough YTower recipes: 薑母鴨 ("被當地民眾公認為嚴冬祛寒的食補料理優選", Chinese Wikipedia 薑母鴨), 羊肉爐
+  ("羊肉爐常見於冬令進補料理", Wikipedia; "溫補養身", 觀光署; "Mutton hot pots fortified with Chinese herbs, which are
+  especially popular in Taiwan on cold winter days", [Taipei Times, 2010-11-08](https://www.taipeitimes.com/News/taiwan/archives/2010/11/08/2003488015)),
+  麻油雞 ("屬於熱補的油品…為剛生產完的孕婦進補", 觀光署; "Tonic hot pot, such as chicken soups with sesame oil",
+  [Taipei Times, 2026-12-22](https://www.taipeitimes.com/News/taiwan/archives/2026/12/22/2003869905)), 燒酒雞
+  ("燒酒雞是台灣常見的冬令進補食品", Wikipedia) and 藥燉排骨 ("普及於台灣市集販售的冬天豬肉進補製品", Wikipedia;
+  觀光署 has a paragraph on it). Left out: 四神湯 (觀光署 names it only as what 刈包 stalls also sell; no source read
+  calls it winter food) and 當歸鴨 (no source).
+- **Night-market dishes and desserts:** eleven more that a published source names as a Taiwanese snack, with at
+  least 3 YTower recipes: 胡椒餅, 小籠包, 豬血糕, 鹹水雞 (鹽水雞), 滷味, 油飯, 芋圓, 愛玉 and 燒仙草 from
+  [交通部觀光署〈小吃飲品〉](https://www.taiwan.net.tw/m1.aspx?sNo=0000072), 地瓜球 from the list in Chinese Wikipedia's
+  台灣小吃 article, and 米苔目 ("在台灣地區…普遍食用的傳統米食", Chinese Wikipedia 米篩目). Five photos were left out
+  after looking at them (a 小籠包 photo of big 包子, black 小籠包, 地瓜球 rolled in seeds, plain 米苔目 noodles, grilled
+  芋圓 on skewers), and 羊肉麻油飯 is not 油飯. Left out: 大腸麵線, whose YTower recipes are all 大腸蚵仔麵線 (they
+  count as 蚵仔麵線, and Wikipedia treats it as a kind of 蚵仔麵線).
 - **Not used:** icook and Cookpad, whose robots.txt disallows AI crawlers.
 - **Polite crawling:** only paths robots.txt allows (`/recipe/`, `/img/`, sitemaps; never `/api/`), one request
   per second, every page cached so a rerun fetches nothing twice.
@@ -44,7 +60,7 @@ Run `python3 dataset/scripts/stats.py` for the current numbers.
 
 | File | |
 | --- | --- |
-| `dishes.json` | The 58 dishes: Chinese and English names, the names a recipe title may use, exclusions |
+| `dishes.json` | The 74 dishes: Chinese and English names, the names a recipe title may use, exclusions |
 | `recipes.json` | One record per recipe (below) |
 | `scripts/crawl_ytower.py` | Sitemaps → selection → pages → photos → `recipes.json` |
 | `scripts/stats.py` | The numbers above |
@@ -58,11 +74,20 @@ Run `python3 dataset/scripts/stats.py` for the current numbers.
 | `images/` | Recipe photos, `<recipe>.webp`, 800 px (not in git) |
 | `raw/` | Cached sitemaps and pages (not in git) |
 
-`source/` holds the inputs that are not crawled: the TFDA food composition database (`tfda-foods.json`), the 58
+`source/` holds the inputs that are not crawled: the TFDA food composition database (`tfda-foods.json`), the 74
 dishes with the TFDA foods in a serving as sold (`dishes-src.json`), and that serving's nutrition
 (`dish-nutrition.json`), all under the same dish ids. The drinks' servings: a 700 ml cup of TFDA's 冬瓜茶, 木瓜牛奶,
 烏梅汁 (for 酸梅湯) and 仙草蜜 (for 仙草茶); a 350 g bowl of 綠豆湯 or 紅豆湯 as 35–40 g dry beans, 25 g sugar and water
-(water has no TFDA food and counts as nothing). Nothing outside `dataset/` and `explorer/` is needed.
+(water has no TFDA food and counts as nothing).
+The winter tonic dishes: a bowl of 200 g duck (番鴨), goat meat with skin or chicken leg with bone, or 150 g pork
+ribs, with their black sesame oil (15 g), mature ginger, jujubes, goji, tofu or greens, and 300 g of broth counted as
+water; rice wine is not counted in a serving as sold (TFDA has no 米酒, and most of the alcohol cooks off).
+The night-market dishes: TFDA's own 小籠包 (10 pieces, 220 g), 豬血糕 (with peanut powder and soy paste), 米苔目 (a
+bowl with braised pork and sprouts), 芋圓 (with brown sugar syrup) and 檸檬愛玉凍 (a 700 ml cup); the rest from raw
+parts: 胡椒餅 as dough, pork mince, scallion and lard (one bun, 367 kcal), 地瓜球 as sweet potato, its starch, sugar and
+the oil it takes up (10 balls), 鹹水雞 as a drumstick with cauliflower and baby corn, 滷味 as dried tofu, kelp, blood
+cake, bai ye tofu, an egg and cabbage, 油飯 as 80 g raw glutinous rice with pork, shiitake, dried shrimp and sesame
+oil, and 燒仙草 as grass jelly with taro balls, peanuts and tapioca. Nothing outside `dataset/` and `explorer/` is needed.
 
 ### Recipe record
 
@@ -91,11 +116,11 @@ dishes with the TFDA foods in a serving as sold (`dishes-src.json`), and that se
 
 | | Before | After |
 | --- | --- | --- |
-| Ingredient lines | 3,161 free text | 3,161 parsed: name, quantity, unit, grams, role, English name |
-| Lines with grams | – | 2,557 (81%); 456 give no amount (少許, 適量), the rest mostly count pieces with no known weight |
-| Distinct ingredient names | 722 | 461 |
-| Servings | none | estimated for 277 of 335 recipes (median 3) |
-| Cooking time | none | estimated for all (median 31 min), waiting time apart |
+| Ingredient lines | 4,116 free text | 4,116 parsed: name, quantity, unit, grams, role, English name |
+| Lines with grams | – | 3,309 (80%); 565 give no amount (少許, 適量), the rest mostly count pieces with no known weight |
+| Distinct ingredient names | 894 | 577 |
+| Servings | none | estimated for 360 of 447 recipes (median 3) |
+| Cooking time | none | estimated for all (median 32 min), waiting time apart |
 | Photos | WebP, various sizes | RGB JPEG, longest side 512 px, perceptual hash (no photo used twice) |
 
 **Text**
@@ -121,7 +146,7 @@ dishes with the TFDA foods in a serving as sold (`dishes-src.json`), and that se
 **Images:** opened and checked, made RGB, longest side 512 px (CLIP crops 224 px itself), JPEG; an 8×8 average hash
 finds a photo used for two recipes (none here).
 
-Limits: the estimates are rough (gram weights of pieces and cups are typical values, not measured); 58 recipes
+Limits: the estimates are rough (gram weights of pieces and cups are typical values, not measured); 87 recipes
 have no servings estimate because too few of their main ingredients have amounts.
 
 ## Part 3: CLIP representation (`embeddings/`)
@@ -134,23 +159,25 @@ models of the same size (ViT-B/16, 512-d vectors, L2-normalised so a dot product
 | `clip` | OpenAI CLIP ViT-B/16 (`openai/clip-vit-base-patch16` @ 57c2164) | `clip_text_en` |
 | `cnclip` | Chinese-CLIP ViT-B/16 (`OFA-Sys/chinese-clip-vit-base-patch16` @ 36e679e) | `clip_text_zh` |
 
-`embeddings/<key>.npz` holds `ids`, `image` (335×512), `text` (335×512), `dish_ids` and `dish_text` (one vector
+`embeddings/<key>.npz` holds `ids`, `image` (447×512), `text` (447×512), `dish_ids` and `dish_text` (one vector
 per dish from a prompt: `a photo of Oyster omelette, a Taiwanese dish` / `一張蚵仔煎的照片，台灣小吃`).
 Runs on an M2 with the Apple GPU (MPS) in about a minute once the models (about 1.4 GB) are downloaded, and on a
 laptop CPU in a few minutes.
 The environment is `dataset/.venv` (torch, transformers, pillow, numpy; not in git).
 
-First comparison (335 photos):
+First comparison (447 photos):
 
 | | CLIP (English) | Chinese-CLIP |
 | --- | --- | --- |
-| Photo → its own recipe's text, R@1 | 0.161 | **0.284** |
-| R@5 | 0.534 | **0.740** |
-| R@10 | 0.728 | **0.860** |
-| Photo → dish name, zero-shot over 58 dishes, top-1 | 0.543 | **0.740** |
-| top-5 | 0.839 | **0.937** |
+| Photo → its own recipe's text, R@1 | 0.168 | **0.286** |
+| R@5 | 0.470 | **0.698** |
+| R@10 | 0.640 | **0.834** |
+| Photo → dish name, zero-shot over 74 dishes, top-1 | 0.447 | **0.680** |
+| top-5 | 0.783 | **0.915** |
 
-(With the first 52 dishes and 303 photos: 0.548 and 0.749 top-1. The vectors of those 303 did not change.)
+(With the first 52 dishes and 303 photos: 0.548 and 0.749 top-1; with 58 dishes and 335 photos: 0.543 and 0.740;
+with 63 dishes and 371 photos: 0.501 and 0.706.
+The vectors of the earlier recipes did not change.)
 
 "Own recipe" is strict: several recipes of the same dish look alike, so a photo matching another 蚵仔煎 recipe
 counts as a miss. Chinese-CLIP is better on every measure, as expected for local dishes named in Chinese; the full
@@ -159,8 +186,8 @@ evaluation per search mode comes in part 4.
 ## Part 5: nutrition per recipe (`processed/nutrition.json`)
 
 `python3 dataset/scripts/nutrition.py` counts every ingredient line with grams as a food in the TFDA food
-composition database (`source/tfda-foods.json`, 2,213 foods): by exact TFDA name or alias (132 of 461
-names), else through the hand-made table `ingredient_tfda.json` (189 names: 五花肉 → 豬帶皮腹脇肉, 糖 → 方糖,
+composition database (`source/tfda-foods.json`, 2,213 foods): by exact TFDA name or alias (171 of 577
+names), else through the hand-made table `ingredient_tfda.json` (224 names: 五花肉 → 豬帶皮腹脇肉, 糖 → 方糖,
 doughs as 62% flour, cooked sticky rice as 45% raw rice…; water, ice, bones and tools count as nothing, and so do
 the herbs, dried fruit and peel a drink is steeped in and strained from: 仙草乾, 山楂, 洛神花, 烏梅).
 Nutrients are the food's per-100 g values times the grams; the recipe total ÷ its estimated servings gives a
@@ -170,62 +197,67 @@ at 10%, roughly what the food absorbs.
 
 | | |
 | --- | --- |
-| Recipes with ≥ 80% of ingredient grams counted | 323 of 335 (median 100%) |
-| Recipes with a per-serving value | 277 (the ones with a servings estimate) |
-| kcal per serving, median | 388 |
+| Recipes with ≥ 80% of ingredient grams counted | 430 of 447 (median 100%) |
+| Recipes with a per-serving value | 360 (the ones with a servings estimate) |
+| kcal per serving, median | 427 |
 
 Each dish also has its serving as sold (TFDA per ingredient, `source/dishes-src.json`). The site
 shows the recipe's own serving when it has servings, ≥ 80% coverage and a value between half and twice the
 dish's serving as sold (outside that, the servings estimate is most likely wrong: 鹽酥雞 at 249 or 1,333 kcal),
 else the dish's serving. Limits: lines with no amount (少許, 適量) add nothing; brand sauces (牛頭牌燒烤醬)
-and a few others have no TFDA match; serving counts are estimates.
+and a few others have no TFDA match; serving counts are estimates. Rice wine counts as 紹興酒 in every recipe,
+which makes the winter tonic recipes (燒酒雞 uses up to 2,200 cc) come out at 816 to 2,242 kcal a serving; 24 of the
+27 with a servings estimate are then outside twice the serving as sold, and the site shows the dish's serving instead.
 
 ## Taste and texture (`taste.json`)
 
 The recipes say little about how a dish tastes (甜 is in 14 of 303 recipe texts, mostly as a step: 炸至酥脆), so
 `scripts/crawl_taste.py` reads what others wrote about each dish: the paragraph on it in
-[交通部觀光署〈小吃飲品〉](https://www.taiwan.net.tw/m1.aspx?sNo=0000072) (26 of the dishes) and its Chinese Wikipedia
-article in the Taiwan variant (54 dishes). Every sentence with one of the taste or texture words (甜, 鹹, 酸, 辣, 酥脆,
-Q彈, 軟嫩, 綿密, 冰涼, 熱食, 清爽, 濃郁 and their variants) is a candidate: 442 of them.
+[交通部觀光署〈小吃飲品〉](https://www.taiwan.net.tw/m1.aspx?sNo=0000072) (38 of the dishes) and its Chinese Wikipedia
+article in the Taiwan variant (69 dishes). Every sentence with one of the taste or texture words (甜, 鹹, 酸, 辣, 酥脆,
+Q彈, 軟嫩, 綿密, 冰涼, 熱食, 清爽, 濃郁 and their variants) is a candidate: 519 of them.
 
 Each candidate was then read by hand (`scripts/taste_reviewed.py` lists the ones kept). A sentence is kept only when
 it says the dish as eaten in Taiwan has that taste or texture. Most were dropped: Wikipedia's 粽 and 水餃 articles
 describe every region of China and beyond, 酸 is often 葡萄糖酸 or 硫酸鈣, and 甜 or 辣 often belongs to a sauce
 (淋上甜辣醬). Two that looked right were about something else (外皮酥脆、內裡鬆軟 is grilled stinky tofu; 通常為熱食 is
-Hong Kong's 紅豆沙). **48 tags for 26 dishes** are left, each with its sentence and source URL.
+Hong Kong's 紅豆沙). For the night-market dishes, 鮮甜 of meat is not sweet, the 小籠包 of 無錫 and 嵊州 are not
+Taiwan's, and 米苔目 has none: its sources describe a soup and a shaved ice, its recipes here are mostly fried.
+**65 tags for 33 dishes** are left, each with its sentence and source URL.
 
 The search boosts dishes with a tag the query names (`酥脆的炸物`, `a sweet cold drink`) and the page shows the
-sentence. The tags only add, never filter: 32 dishes have no tag at all and 蝦捲 and 蔥油餅 are crispy without any
+sentence. The tags only add, never filter: 41 dishes have no tag at all and 蝦捲 and 蔥油餅 are crispy without any
 source saying so here, so a missing tag says nothing. Wikipedia text is CC BY-SA 4.0; only single sentences are
 quoted, with their source.
 
 ## English cooking steps (`processed/steps_en.json`)
 
-The 1,358 steps of the 335 recipes, translated into English with Claude (an AI model) so the English page can
+The 1,807 steps of the 447 recipes, translated into English with Claude (an AI model) so the English page can
 show the method: one English step for each Chinese step, in the same order, with amounts, temperatures and
 times as written and the same English ingredient names as the page (油麵 → yellow noodles, 海山醬 → sweet red
 sauce). Where the source is broken it says so (step 2 of `ytower-A03-0989` is only `甲、` and reads
 "This step is missing from the original recipe"). A script checked that every recipe is there with the same
 number of steps as `processed/recipes.json` and that no Chinese is left; no person has read every translation.
 The 1,244 steps of the first 303 recipes were translated first; the 114 steps of the six drinks added later
-(冬瓜茶, 木瓜牛奶, 酸梅湯, 仙草茶, 綠豆湯, 紅豆湯) the same way, with the page's English ingredient names.
+(冬瓜茶, 木瓜牛奶, 酸梅湯, 仙草茶, 綠豆湯, 紅豆湯) the same way, with the page's English ingredient names, and so were
+the 133 steps of the five winter tonic dishes and the 316 steps of the eleven night-market dishes.
 The page falls back to the Chinese steps for any recipe whose counts don't match.
 
 ## Embedding map (`processed/space.json`)
 
-`dataset/.venv/bin/python dataset/scripts/space.py` puts the 670 vectors of each model (335 photos and 335
+`dataset/.venv/bin/python dataset/scripts/space.py` puts the 894 vectors of each model (447 photos and 447
 texts together) on one 2-D map with t-SNE, and once more in 3-D (exact t-SNE, written in numpy: perplexity 30,
 1,000 iterations, seed 0; under a minute for both models), for the page's 向量空間 / Embedding map. The 3-D
 layout is turned so its widest spread runs left to right with the photos on the left, the view the page opens
 on; turning changes no distance. Recipes of the same dish gather together, and photos and texts sit in two
 separate regions (the "modality gap"): on both maps the 10 nearest points of every point are all the same kind
 (photo or text), and about half are the same dish (2-D 0.48 Chinese-CLIP and 0.44 OpenAI CLIP, 3-D 0.49 and
-0.46). It also records the mean cosines:
+0.45). It also records the mean cosines:
 
 | | Photo · its own text | Photo · another recipe's text | Photo · another photo |
 | --- | --- | --- | --- |
-| Chinese-CLIP | 0.423 | 0.297 | 0.714 |
-| OpenAI CLIP | 0.319 | 0.235 | 0.734 |
+| Chinese-CLIP | 0.422 | 0.293 | 0.711 |
+| OpenAI CLIP | 0.317 | 0.237 | 0.731 |
 
 A photo is closer to any other photo than to its own recipe's text, which is why the search turns each list of
 cosines into z-scores before mixing photo and text similarities.
@@ -233,7 +265,7 @@ cosines into z-scores before mixing photo and text similarities.
 ## Known gaps
 
 - Servings and cooking time aren't in the source's data; part 2 estimates them.
-- Taste and texture are known for 26 of 58 dishes, from two sources.
+- Taste and texture are known for 33 of 74 dishes, from two sources.
 - One photo per recipe; six dishes have fewer than 3 recipes. More photos per dish (e.g. CC-licensed ones from
   Wikimedia Commons) would help image search.
 

@@ -8,6 +8,7 @@ import { useT } from '../i18n'
 import { amount } from '../lib/amount'
 import { cn } from '../lib/cn'
 import { share } from './DishActions'
+import { Star } from './Ornament'
 
 /** The round box of a line or a step that can be ticked; a tick shows on screen only. */
 export function TickBox({ on }: { on: boolean }) {
@@ -48,7 +49,7 @@ export function Ingredients({ recipe, done, onToggle }: { recipe: Recipe; done: 
   return (
     <section aria-labelledby="ingredients-title" className="rounded-card bg-card p-6 elev-card md:p-8 print:p-0">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="ingredients-title" className="text-[22px] font-extrabold tracking-tight">{t.dish.ingredients}</h2>
+        <h2 id="ingredients-title" className="flex items-center gap-2 text-[22px] font-extrabold tracking-tight"><Star />{t.dish.ingredients}</h2>
         <div className="flex items-baseline gap-3">
           <p className="text-right text-[15px] text-ink-2">
             {done.size > 0 && <span className="font-semibold text-ink print:hidden">{t.dish.ready(done.size, lines.length)} · </span>}

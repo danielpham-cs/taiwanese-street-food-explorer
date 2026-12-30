@@ -27,12 +27,12 @@ export function DishAnswer({ answer }: { answer: Answer }) {
       aria-labelledby="answer-title"
       className="rise grid grid-cols-[104px_minmax(0,1fr)] content-center gap-x-4 gap-y-3 rounded-card bg-card p-3 elev-card sm:grid-cols-[192px_minmax(0,1fr)] md:grid-cols-[192px_minmax(0,1fr)_auto] md:gap-x-6 md:p-4 md:pr-6"
     >
-      <Link to={href} tabIndex={-1} aria-hidden="true" className="block h-[104px] overflow-hidden rounded-tile bg-fill sm:row-span-2 sm:h-36">
+      <Link to={href} tabIndex={-1} aria-hidden="true" className="framed block h-[104px] overflow-hidden rounded-tile bg-fill sm:row-span-2 sm:h-36">
         <Photo src={dish.photo} sizes="(min-width: 640px) 192px, 104px" />
       </Link>
       <div className="min-w-0 self-center sm:self-end">
-        <p className="text-[13px] font-semibold text-ink-2">{why === 'named' ? t.answer.named : t.answer.lead}</p>
-        <h2 id="answer-title" className="mt-0.5 line-clamp-2 text-[22px] font-extrabold leading-tight tracking-tight sm:truncate sm:text-[26px] md:text-[34px]">
+        <p><span className="stamp text-[13px]">{why === 'named' ? t.answer.named : t.answer.lead}</span></p>
+        <h2 id="answer-title" className="mt-2 line-clamp-2 text-[22px] font-extrabold leading-tight tracking-tight sm:truncate sm:text-[26px] md:text-[34px]">
           <Link to={href} className="decoration-2 underline-offset-4 hover:underline">{name(dish)}</Link>
         </h2>
         <p className="truncate text-[14px] text-ink-2">

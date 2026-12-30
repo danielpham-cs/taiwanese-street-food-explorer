@@ -1,5 +1,5 @@
 {
- "about": "Which YTower recipe titles count as each dish: the title (without a trailing (n)) ends with one of `names`, with at most 4 characters before it, and contains none of `exclude` or of the foreign-style words. `drop` lists recipes left out after looking at them (the photo shows only the filling, not the dish).",
+ "about": "Which YTower recipe titles count as each dish: the title (without a trailing (n)) ends with one of `names`, with at most 4 characters before it, and contains none of `exclude` or of the foreign-style words. `drop` lists recipes left out after looking at them (the photo shows only the filling or the plain noodles, or another dish).",
  "foreign": [
   "義式",
   "匈牙利",
@@ -692,6 +692,160 @@
     "淮山",
     "抹茶"
    ]
+  },
+  {
+   "id": "ginger-duck",
+   "zh": "薑母鴨",
+   "en": "Ginger duck",
+   "names": [
+    "薑母鴨"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "mutton-hot-pot",
+   "zh": "羊肉爐",
+   "en": "Mutton hot pot",
+   "names": [
+    "羊肉爐"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "sesame-oil-chicken",
+   "zh": "麻油雞",
+   "en": "Sesame oil chicken",
+   "names": [
+    "麻油雞"
+   ],
+   "exclude": [
+    "素"
+   ]
+  },
+  {
+   "id": "rice-wine-chicken",
+   "zh": "燒酒雞",
+   "en": "Rice wine chicken",
+   "names": [
+    "燒酒雞"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "herbal-pork-ribs",
+   "zh": "藥燉排骨",
+   "en": "Herbal pork rib soup",
+   "names": [
+    "藥燉排骨"
+   ],
+   "exclude": [
+    "山藥"
+   ]
+  },
+  {
+   "id": "pepper-bun",
+   "zh": "胡椒餅",
+   "en": "Pepper bun",
+   "names": [
+    "胡椒餅"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "xiao-long-bao",
+   "zh": "小籠包",
+   "en": "Soup dumplings",
+   "names": [
+    "小籠包"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "sweet-potato-balls",
+   "zh": "地瓜球",
+   "en": "Sweet potato balls",
+   "names": [
+    "地瓜球"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "pig-blood-cake",
+   "zh": "豬血糕",
+   "en": "Pig blood cake",
+   "names": [
+    "豬血糕",
+    "米血糕",
+    "米血"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "salty-chicken",
+   "zh": "鹹水雞",
+   "en": "Salty chicken",
+   "names": [
+    "鹹水雞",
+    "鹽水雞"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "lu-wei",
+   "zh": "滷味",
+   "en": "Lu wei",
+   "names": [
+    "滷味"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "you-fan",
+   "zh": "油飯",
+   "en": "Taiwanese sticky rice",
+   "names": [
+    "油飯"
+   ],
+   "exclude": [
+    "羊肉"
+   ]
+  },
+  {
+   "id": "mi-tai-mu",
+   "zh": "米苔目",
+   "en": "Mi tai mu",
+   "names": [
+    "米苔目"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "taro-balls",
+   "zh": "芋圓",
+   "en": "Taro balls",
+   "names": [
+    "芋圓"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "aiyu-jelly",
+   "zh": "愛玉",
+   "en": "Aiyu jelly",
+   "names": [
+    "愛玉",
+    "愛玉凍"
+   ],
+   "exclude": []
+  },
+  {
+   "id": "hot-grass-jelly",
+   "zh": "燒仙草",
+   "en": "Hot grass jelly",
+   "names": [
+    "燒仙草"
+   ],
+   "exclude": []
   }
  ],
  "drop": [
@@ -700,6 +854,11 @@
   "A02-0927",
   "A02-0928",
   "A01-0438",
-  "A04-0080"
+  "A04-0080",
+  "A02-2069",
+  "B04-155",
+  "F01-1540",
+  "G01-0895",
+  "H01-545"
  ]
 }

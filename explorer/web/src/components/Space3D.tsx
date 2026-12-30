@@ -1,4 +1,4 @@
-// The embedding map in 3-D: the same 670 vectors as the flat map, laid out by t-SNE in three dimensions
+// The embedding map in 3-D: the same 894 vectors as the flat map, laid out by t-SNE in three dimensions
 // (dataset/scripts/space.py), each recipe photo drawn as the photo itself, cut from one image the server makes
 // (/api/space/atlas.jpg). A plain canvas, no 3-D library: the points are turned and put in perspective here, drawn
 // far to near, and the far ones fade. Drag to turn it; pinch, Ctrl + scroll, the keys or the buttons zoom.

@@ -16,7 +16,7 @@ export function TasteTags({ tastes }: { tastes: Taste[] }) {
               <Popover.Trigger asChild>
                 <button
                   type="button"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-card px-3.5 text-[14px] font-semibold text-ink ring-1 ring-line transition hover:ring-ink-3"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-card px-3.5 text-[14px] font-semibold text-ink ring-1 ring-ink/45 transition hover:ring-ink-3"
                 >
                   <Quote size={13} strokeWidth={2.6} className="text-accent" aria-hidden="true" />
                   {t.tastes[taste.tag] ?? taste.tag}

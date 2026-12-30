@@ -7,6 +7,7 @@ import { ArrowRight, RotateCcw } from 'lucide-react'
 import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api, type Space } from '../api'
+import { Ornament } from '../components/Ornament'
 import { PointTip } from '../components/PointTip'
 import { Segmented } from '../components/Segmented'
 import { Space3D, type Show } from '../components/Space3D'
@@ -161,7 +162,8 @@ export function SpacePage() {
   return (
     <div className="mx-auto max-w-6xl px-5 md:px-8">
       <h1 className="mt-6 text-[34px] font-extrabold leading-tight tracking-tight md:text-[44px]">{t.space.title}</h1>
-      <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ink-2">{t.space.sub}</p>
+      <Ornament className="mt-3" />
+      <p className="mt-2.5 max-w-3xl text-[15px] leading-relaxed text-ink-2">{t.space.sub}</p>
 
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         <div className="flex items-center gap-2">

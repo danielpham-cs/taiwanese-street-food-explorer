@@ -4,11 +4,14 @@
 import { BellRing, Check, ChevronLeft, ChevronRight, Pause, Play, Sun, Timer as TimerIcon, X } from 'lucide-react'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
+import { useQueryClient } from '@tanstack/react-query'
 import type { Recipe } from '../api'
 import { useT } from '../i18n'
 import { amount, tidy } from '../lib/amount'
 import { cn } from '../lib/cn'
 import { clock, durations, usedIn } from '../lib/cook'
+import { meApi, useMe } from '../lib/me'
+import { toast } from '../lib/toast'
 import { pauseTimer, removeTimer, resumeTimer, secondsLeft, startTimer, useNow, useTimers, type Timer } from '../lib/timers'
 
 /** The open step (from 0) or null, and the ways to open, move and close cook mode. */
@@ -129,7 +132,19 @@ export function CookMode({ recipe, dish, step, onStep, onClose }: {
   const english = lang === 'en' ? recipe.steps_en?.[step] : undefined
   const times = durations(text, lang)
   const uses = usedIn(text, recipe.ingredients)
-  const next = () => (last ? onClose() : onStep(step + 1))
+  const me = useMe()
+  const client = useQueryClient()
+  // the last step done: a 做過 stamp in the passport, for someone logged in
+  const finish = () => {
+    if (me.data?.user) {
+      meApi.stamp(recipe.dish, 'cooked').then((answer) => {
+        if (answer.new) toast(t.passport.cookedNew, dish)
+        client.invalidateQueries({ queryKey: ['passport'] })
+      }, () => {})
+    }
+    onClose()
+  }
+  const next = () => (last ? finish() : onStep(step + 1))
   const prev = () => step > 0 && onStep(step - 1)
 
   // the page underneath stays put, and focus comes back to where it was

@@ -54,7 +54,9 @@ TWNET_DISHES = {
     "肉羹": ["pork-thick-soup", "pork-thick-soup-noodles"], "蚵仔麵線": ["oyster-vermicelli"], "土魠魚羹": ["mackerel-thick-soup"],
     "擔仔麵": ["danzai-noodles"], "珍珠奶茶": ["bubble-milk-tea"], "綠豆湯/紅豆湯": ["mung-bean-soup", "red-bean-soup"],
     "肉圓": ["ba-wan-steamed", "ba-wan-fried"], "刈包（虎咬豬）": ["gua-bao"], "大腸包小腸": ["sausage-in-rice-sausage"],
-    "棺材板": ["coffin-bread"],
+    "棺材板": ["coffin-bread"], "羊肉爐": ["mutton-hot-pot"], "麻油雞": ["sesame-oil-chicken"], "藥燉排骨": ["herbal-pork-ribs"],
+    "胡椒餅": ["pepper-bun"], "小籠包": ["xiao-long-bao"], "豬血糕": ["pig-blood-cake"], "鹽水雞": ["salty-chicken"],
+    "滷味": ["lu-wei"], "油飯": ["you-fan"], "芋圓": ["taro-balls"], "愛玉": ["aiyu-jelly"], "燒仙草": ["hot-grass-jelly"],
 }
 
 # The Wikipedia articles for a dish, where its own name does not lead to one about it. None for 鹹粥, 蝦捲, 土魠魚羹

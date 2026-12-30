@@ -4,6 +4,7 @@ import { Check, Plus, Refrigerator, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { api, type FridgeResult, type Name } from '../api'
+import { Ornament, Star } from '../components/Ornament'
 import { Photo } from '../components/Photo'
 import { ResultSkeleton } from '../components/ResultCard'
 import { useT } from '../i18n'
@@ -83,7 +84,7 @@ function FridgeCard({ result }: { result: FridgeResult }) {
       to={`/dish/${result.dish}?r=${result.id}`}
       className="group flex gap-4 rounded-card bg-card p-2 elev-card transition-shadow duration-300 hover:elev-lift"
     >
-      <span className="block size-[112px] shrink-0 overflow-hidden rounded-tile bg-fill sm:size-[128px]">
+      <span className="framed block size-[112px] shrink-0 overflow-hidden rounded-tile bg-fill sm:size-[128px]">
         <Photo src={result.photo} sizes="128px" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col py-2 pr-3">
@@ -137,7 +138,8 @@ export function FridgePage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-8 md:px-8 md:pt-12">
       <h1 className="text-[36px] font-extrabold leading-tight tracking-tight md:text-[48px]">{t.fridge.title}</h1>
-      <p className="mt-1.5 max-w-[46em] text-[16px] leading-relaxed text-ink-2">{t.fridge.sub}</p>
+      <Ornament className="mt-3" />
+      <p className="mt-2.5 max-w-[46em] text-[16px] leading-relaxed text-ink-2">{t.fridge.sub}</p>
 
       <div className="mt-7 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-8">
         <section className="rounded-card bg-card p-5 elev-card lg:sticky lg:top-[88px]">
@@ -202,7 +204,7 @@ export function FridgePage() {
           )}
           {groups.filter(([, list]) => list.length).map(([title, list]) => (
             <section key={title} className="mb-9">
-              <h2 className="mb-3.5 text-[22px] font-extrabold tracking-tight">{title} <span className="font-semibold text-ink-3 tabular">{list.length}</span></h2>
+              <h2 className="mb-3.5 flex items-center gap-2 text-[22px] font-extrabold tracking-tight"><Star />{title} <span className="font-semibold text-ink-3 tabular">{list.length}</span></h2>
               <div className="grid grid-cols-1 gap-3.5 xl:grid-cols-2">
                 {list.map((result) => <FridgeCard key={result.id} result={result} />)}
               </div>

@@ -52,6 +52,19 @@ KEPT = [
     ("sour-plum-drink", "sour", "酸梅湯是中國傳統消暑飲品"), ("sour-plum-drink", "sweet", "酸梅湯是中國傳統消暑飲品"),
     ("sour-plum-drink", "cold", "酸梅湯是中國傳統消暑飲品"),
     ("grass-jelly-tea", "cold", "由於其神奇的消暑功效"),
+    ("herbal-pork-ribs", "tender", "以十幾種中藥材調配"), ("herbal-pork-ribs", "light", "以十幾種中藥材調配"),
+    # batch 2. Left out: 鮮甜 of meat (胡椒餅, 小籠包), the 小籠包 of 無錫 and 嵊州, the sauces on 豬血糕, 滷味's 趁熱 (said
+    # of it not being eaten hot), the taro of 大甲 and 甲仙 (not the 芋圓), and 米苔目, whose sources describe a soup and a
+    # shaved ice while its recipes here are mostly fried or in soup.
+    ("pepper-bun", "crispy", "手工包上飽滿肉餡"), ("pepper-bun", "hot", "手工包上飽滿肉餡"),
+    ("xiao-long-bao", "light", "傳統小籠包的餡料主要為豬腿肉"),
+    ("salty-chicken", "chewy", "將整隻全雞塗抹上調味料"), ("salty-chicken", "light", "將整隻全雞塗抹上調味料"),
+    ("salty-chicken", "crispy", "通常以雞齡較老的蛋雞"),
+    ("taro-balls", "sweet", "芋圓就是臺灣常見的小吃甜點"), ("taro-balls", "chewy", "軟Q彈牙，香氣四溢"),
+    ("aiyu-jelly", "sweet", "把凝固後的愛玉凍"), ("aiyu-jelly", "sour", "把凝固後的愛玉凍"), ("aiyu-jelly", "cold", "把凝固後的愛玉凍"),
+    ("aiyu-jelly", "light", "將愛玉凍加入碎冰跟檸檬汁"),
+    ("hot-grass-jelly", "sweet", "燒仙草是一道美味的甜點小吃"), ("hot-grass-jelly", "hot", "燒仙草適合熱熱的吃"),
+    ("hot-grass-jelly", "smooth", "市售的燒仙草遇冷後會凝結"),
 ]
 
 

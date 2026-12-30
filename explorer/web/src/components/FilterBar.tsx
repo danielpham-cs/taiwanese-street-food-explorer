@@ -3,7 +3,7 @@
 import * as Popover from '@radix-ui/react-popover'
 import { Check, ChevronDown, Fish, Leaf, Plus, RotateCcw, Sparkles, X } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import type { Chip } from '../api'
+import { DIETS, type Chip } from '../api'
 import { useT } from '../i18n'
 import { cn } from '../lib/cn'
 import { chipLabel } from '../lib/reasons'
@@ -29,8 +29,8 @@ function Pill({ kind, children, onRemove, removeLabel, byClaude }: {
       className={cn(
         pillBase,
         'pr-1',
-        kind === 'filter' && 'bg-ink text-on-ink',
-        kind === 'boost' && 'bg-card text-ink ring-1 ring-line',
+        kind === 'filter' && 'seal',
+        kind === 'boost' && 'bg-card text-ink ring-1 ring-ink/45',
         kind === 'off' && 'border border-dashed border-ink-3/50 text-ink-3 line-through decoration-ink-3/60',
       )}
     >
@@ -46,7 +46,7 @@ function Pill({ kind, children, onRemove, removeLabel, byClaude }: {
         type="button"
         onClick={onRemove}
         aria-label={removeLabel}
-        className={cn('grid size-7 place-items-center rounded-full transition', kind === 'filter' ? 'hover:bg-white/15' : 'hover:bg-fill')}
+        className={cn('grid size-7 place-items-center rounded-full transition', kind === 'filter' ? 'hover:bg-accent/15' : 'hover:bg-fill')}
       >
         {kind === 'off' ? <RotateCcw size={13} /> : <X size={14} strokeWidth={2.6} />}
       </button>
@@ -59,7 +59,7 @@ function AddFilter({ label, children }: { label: string; children: (close: () =>
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
-        <button type="button" className={cn(pillBase, 'pr-3 text-ink-2 ring-1 ring-line hover:bg-card hover:text-ink')}>
+        <button type="button" className={cn(pillBase, 'pr-3 text-ink-2 ring-1 ring-ink/45 hover:bg-card hover:text-ink')}>
           {label}
           <ChevronDown size={14} />
         </button>
@@ -204,7 +204,7 @@ export function FilterBar({ state, chips, onChange }: { state: SearchState; chip
         <button
           type="button"
           onClick={() => setFilter({ seafood: true })}
-          className={cn(pillBase, 'pr-3.5 text-ink-2 ring-1 ring-line hover:bg-card hover:text-ink')}
+          className={cn(pillBase, 'pr-3.5 text-ink-2 ring-1 ring-ink/45 hover:bg-card hover:text-ink')}
         >
           <Fish size={14} />
           {t.filters.seafood}
@@ -214,12 +214,12 @@ export function FilterBar({ state, chips, onChange }: { state: SearchState; chip
         <AddFilter label={t.filters.diet}>
           {(close) => (
             <div className="flex flex-col">
-              {(['vegetarian', 'vegan', 'pungentFree'] as const).map((option) => (
+              {DIETS.map((option) => (
                 <button
                   key={option}
                   type="button"
                   onClick={() => {
-                    setFilter(option === 'pungentFree' ? { diet: 'vegetarian', noPungent: true } : { diet: option })
+                    setFilter({ diet: option, noPungent: undefined })
                     close()
                   }}
                   className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-left text-[14px] font-medium transition hover:bg-fill"

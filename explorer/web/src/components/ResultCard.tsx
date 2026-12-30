@@ -103,7 +103,7 @@ export function ResultCard({ result, grouped, index }: { result: Result; grouped
       className="rise group relative min-w-0 rounded-card bg-card p-2 elev-card transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:elev-lift"
     >
       <Link to={`/dish/${result.dish}?r=${result.id}`} className="flex gap-3.5 rounded-[22px] sm:block">
-        <div className="relative size-[104px] shrink-0 overflow-hidden rounded-[18px] bg-fill sm:aspect-[4/3] sm:size-auto sm:w-full sm:rounded-tile">
+        <div className="framed relative size-[104px] shrink-0 overflow-hidden rounded-[18px] bg-fill sm:aspect-[4/3] sm:size-auto sm:w-full sm:rounded-tile">
           <Photo
             src={result.photo}
             alt={title}
@@ -126,6 +126,11 @@ export function ResultCard({ result, grouped, index }: { result: Result; grouped
               <span className="inline-flex items-center gap-1">
                 <Leaf size={14} aria-hidden="true" />
                 {t.diets[result.diet]}
+                {result.caution.length > 0 && (
+                  <span className="text-ink-3" title={result.caution.map((c) => t.cautionName(c.name[lang], t.cautions[c.why])).join('\n')}>
+                    · {t.results.dietCheck}
+                  </span>
+                )}
               </span>
             )}
             {grouped && result.dish_recipes > 1 && (
