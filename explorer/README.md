@@ -94,6 +94,16 @@ Also on the page:
   from the text CLIP reads. The calorie limit uses the per-serving number shown on the card.
 - Leaving an ingredient out (不要香菜, "without pork", a peanut allergy) also leaves out what is made with it
   (sausages and lard for pork) and dishes named after it.
+- Refusals the rules miss (`understand.py`): 香菜不要, 豬肉不吃, 牛肉以外的麵, 免香菜, 蛋就不用了, "minus the egg",
+  "hold the pork". The rules left such words in the text CLIP reads, which then looked for the very food refused.
+  When a word of refusal is still there, or one was taken away without a food to leave out while a food is still in
+  that text, Claude (Opus 5.6, low effort, structured output) is asked which foods are refused and what is left of the
+  request. The sentence is then written the way the rules read it (麵，不要牛肉) and read again, so limits, boosts and
+  chips work as before; the chip shows a small sparkle. Only foods the site knows are kept, and the rest must use the
+  sentence's own words, so Claude can leave a food out but cannot add a wish. Answers are remembered per sentence; any
+  failure (no credentials, no network, more than 15 s) keeps the rules' reading. On 14 such sentences in Chinese and
+  English, the top 10 recipes held 75 of 140 with the refused food by the rules alone and none with Claude; it takes
+  about a second. None of the 91 labelled queries asks Claude, so the evaluation is the rules' alone.
 - Model: "auto" reads Chinese text and photos with Chinese-CLIP and English text with OpenAI CLIP, which is
   what the evaluation found best for each language. Choosing a model on the page uses it for both.
 
@@ -265,11 +275,12 @@ alone. The taste tags help where a source describes the dish (辣的湯麵: nDCG
 does (Q彈有嚼勁的 finds no 肉圓). Eighteen English and twelve taste queries are too few to read much into small
 differences, and the rules were written while looking at these queries, so the numbers are on the kind side.
 
-`dataset/.venv/bin/python -m unittest explorer.test_engine` checks how sentences are read, what is left out, the
-numbers per serving, vegetarian labels, the English steps, and what the chat sends (without calling the Claude API);
+`dataset/.venv/bin/python -m unittest explorer.test_engine explorer.test_diary explorer.test_env explorer.test_understand` checks how sentences are read, what is left out, the
+numbers per serving, vegetarian labels, the English steps, what the chat sends, and when Claude is asked to read a
+refusal and what of its answer is kept (all without calling the Claude API);
 `npm test` in `explorer/web` checks the page's own logic (amounts, the address, the two languages, which dish a
-search is about, and how cook mode reads times and ingredients out of a step, `src/lib/cook.ts`). Of the 1,358
-steps, 431 name a time and 1,057 name at least one ingredient; the ingredient match is by text, so it can miss one
+search is about, and how cook mode reads times and ingredients out of a step, `src/lib/cook.ts`). Of the 1,807
+steps, 559 name a time and 1,396 name at least one ingredient; the ingredient match is by text, so it can miss one
 or list one an earlier step already used.
 
 ## Files
@@ -280,10 +291,12 @@ or list one an earlier step already used.
 | `chat.py` | The chat box: search, then Claude answers from what was found |
 | `diary.py` | Accounts, a day's needs, the food diary, suggestions, passport stamps |
 | `estimate.py` | Claude's estimate of a meal from a photo |
+| `understand.py` | Claude reads the refusals the rules miss (香菜不要, "minus the egg") |
 | `ink.py` | Recipe photos drawn as engravings (版畫模式) |
+| `env.py` | Reads the Claude API key from `.env` (`.env.example` is the template) |
 | `server.py` | FastAPI: `/api/search`, `/api/recipe/{id}`, `/api/dish/{id}`, `/api/fridge`, `/api/meta`, `/api/eval`, `/api/space`, `/api/space/atlas.jpg`, `/api/chat`, `/api/auth/…`, `/api/me/…`, `/photos/…` (`?style=ink`), the page |
 | `static/` | The page, built from `web/` (React, Tailwind): `npm install && npm run build` in `explorer/web` |
 | `evaluate.py`, `eval_queries.json`, `eval_taste_queries.json`, `eval_results.md` | Evaluation |
-| `test_engine.py`, `test_diary.py` | Tests |
+| `test_engine.py`, `test_diary.py`, `test_env.py`, `test_understand.py` | Tests |
 
 Nutrition per recipe comes from `dataset/scripts/nutrition.py` (part 5), see `dataset/README.md`.

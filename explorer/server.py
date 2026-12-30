@@ -21,6 +21,7 @@ from functools import lru_cache
 from fastapi import Cookie, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
@@ -30,6 +31,7 @@ from .engine import DATASET, DEFAULT_MODEL, MODELS, Engine
 from .env import load_env
 from .estimate import EstimateError, Estimator
 from . import ink
+from .understand import Reader
 
 HERE = pathlib.Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -45,6 +47,7 @@ DAY = "public, max-age=86400"
 
 load_env(HERE / ".env")  # before the Claude clients are made (they are made on first use)
 engine = Engine()
+engine.reader = Reader()  # Claude reads the refusals the rules miss (understand.py); without credentials, the rules alone
 chat = Chat(engine)
 diary = Diary(engine)
 estimator = Estimator()
@@ -165,7 +168,9 @@ async def search(
     if photo_of and photo_of not in engine.index:
         raise HTTPException(404, f"no recipe {photo_of}")
     try:
-        return engine.search(
+        # in a thread: reading a sentence may wait about a second for Claude
+        return await run_in_threadpool(
+            engine.search,
             text=text, image=data, photo_of=photo_of or None, model=model,
             text_weight=min(max(text_weight, 0.0), 1.0), text_photo_share=min(max(text_photo_share, 0.0), 1.0),
             filters=json.loads(filters or "{}"), ignore=json.loads(ignore or "[]"),

@@ -194,6 +194,7 @@ export const zh = {
 
   filters: {
     time: '時間', people: '人數', kcal: '熱量', seafood: '海鮮', exclude: '不要…',
+    byClaude: '由 Claude 從句子讀出',
     timeOption: (m: number) => `${m} 分鐘內`,
     peopleOption: (n: number) => `${n} 人以上`,
     kcalOption: (k: number) => `每份 ≤ ${k} kcal`,

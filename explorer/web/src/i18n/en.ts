@@ -199,6 +199,7 @@ export const en: Dict = {
 
   filters: {
     time: 'Time', people: 'People', kcal: 'Calories', seafood: 'Seafood', exclude: 'Without…',
+    byClaude: 'Read from the sentence by Claude',
     timeOption: (m: number) => `≤ ${m} min`,
     peopleOption: (n: number) => `${n}+ people`,
     kcalOption: (k: number) => `≤ ${k} kcal`,
